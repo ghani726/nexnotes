@@ -201,8 +201,8 @@ export type UserIntegrationWhereInput = {
   AND?: Prisma.UserIntegrationWhereInput | Prisma.UserIntegrationWhereInput[]
   OR?: Prisma.UserIntegrationWhereInput[]
   NOT?: Prisma.UserIntegrationWhereInput | Prisma.UserIntegrationWhereInput[]
-  id?: Prisma.StringFilter<"UserIntegration"> | string
-  userID?: Prisma.StringFilter<"UserIntegration"> | string
+  id?: Prisma.UuidFilter<"UserIntegration"> | string
+  userID?: Prisma.UuidFilter<"UserIntegration"> | string
   provider?: Prisma.EnumIntegrationProviderFilter<"UserIntegration"> | $Enums.IntegrationProvider
   accessToken?: Prisma.StringFilter<"UserIntegration"> | string
   refreshToken?: Prisma.StringNullableFilter<"UserIntegration"> | string | null
@@ -232,7 +232,7 @@ export type UserIntegrationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UserIntegrationWhereInput | Prisma.UserIntegrationWhereInput[]
   OR?: Prisma.UserIntegrationWhereInput[]
   NOT?: Prisma.UserIntegrationWhereInput | Prisma.UserIntegrationWhereInput[]
-  userID?: Prisma.StringFilter<"UserIntegration"> | string
+  userID?: Prisma.UuidFilter<"UserIntegration"> | string
   provider?: Prisma.EnumIntegrationProviderFilter<"UserIntegration"> | $Enums.IntegrationProvider
   accessToken?: Prisma.StringFilter<"UserIntegration"> | string
   refreshToken?: Prisma.StringNullableFilter<"UserIntegration"> | string | null
@@ -262,8 +262,8 @@ export type UserIntegrationScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserIntegrationScalarWhereWithAggregatesInput | Prisma.UserIntegrationScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserIntegrationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserIntegrationScalarWhereWithAggregatesInput | Prisma.UserIntegrationScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"UserIntegration"> | string
-  userID?: Prisma.StringWithAggregatesFilter<"UserIntegration"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"UserIntegration"> | string
+  userID?: Prisma.UuidWithAggregatesFilter<"UserIntegration"> | string
   provider?: Prisma.EnumIntegrationProviderWithAggregatesFilter<"UserIntegration"> | $Enums.IntegrationProvider
   accessToken?: Prisma.StringWithAggregatesFilter<"UserIntegration"> | string
   refreshToken?: Prisma.StringNullableWithAggregatesFilter<"UserIntegration"> | string | null
@@ -356,16 +356,6 @@ export type UserIntegrationUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type UserIntegrationListRelationFilter = {
-  every?: Prisma.UserIntegrationWhereInput
-  some?: Prisma.UserIntegrationWhereInput
-  none?: Prisma.UserIntegrationWhereInput
-}
-
-export type UserIntegrationOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type UserIntegrationUserIDProviderCompoundUniqueInput = {
   userID: string
   provider: $Enums.IntegrationProvider
@@ -403,6 +393,20 @@ export type UserIntegrationMinOrderByAggregateInput = {
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type UserIntegrationListRelationFilter = {
+  every?: Prisma.UserIntegrationWhereInput
+  some?: Prisma.UserIntegrationWhereInput
+  none?: Prisma.UserIntegrationWhereInput
+}
+
+export type UserIntegrationOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type EnumIntegrationProviderFieldUpdateOperationsInput = {
+  set?: $Enums.IntegrationProvider
 }
 
 export type UserIntegrationCreateNestedManyWithoutUserInput = {
@@ -445,10 +449,6 @@ export type UserIntegrationUncheckedUpdateManyWithoutUserNestedInput = {
   update?: Prisma.UserIntegrationUpdateWithWhereUniqueWithoutUserInput | Prisma.UserIntegrationUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.UserIntegrationUpdateManyWithWhereWithoutUserInput | Prisma.UserIntegrationUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.UserIntegrationScalarWhereInput | Prisma.UserIntegrationScalarWhereInput[]
-}
-
-export type EnumIntegrationProviderFieldUpdateOperationsInput = {
-  set?: $Enums.IntegrationProvider
 }
 
 export type UserIntegrationCreateWithoutUserInput = {
@@ -503,8 +503,8 @@ export type UserIntegrationScalarWhereInput = {
   AND?: Prisma.UserIntegrationScalarWhereInput | Prisma.UserIntegrationScalarWhereInput[]
   OR?: Prisma.UserIntegrationScalarWhereInput[]
   NOT?: Prisma.UserIntegrationScalarWhereInput | Prisma.UserIntegrationScalarWhereInput[]
-  id?: Prisma.StringFilter<"UserIntegration"> | string
-  userID?: Prisma.StringFilter<"UserIntegration"> | string
+  id?: Prisma.UuidFilter<"UserIntegration"> | string
+  userID?: Prisma.UuidFilter<"UserIntegration"> | string
   provider?: Prisma.EnumIntegrationProviderFilter<"UserIntegration"> | $Enums.IntegrationProvider
   accessToken?: Prisma.StringFilter<"UserIntegration"> | string
   refreshToken?: Prisma.StringNullableFilter<"UserIntegration"> | string | null

@@ -1,7 +1,7 @@
 "use client";
 
 import HandleOutsideClick from "@/utils/HandleOutsideClick";
-import { UserRound } from "lucide-react";
+import { UserCircleIcon } from "@solar-icons/react/linear";
 import { useState } from "react";
 
 const FullNameInput = ({
@@ -49,10 +49,10 @@ const FullNameInput = ({
                     className={`peer input-box pl-12 pr-4 ${(isClicked || validate) && validateValue() && "input-box-error"}`}
                     placeholder=" "
                 />
-                <UserRound
+                <UserCircleIcon
                     size={20}
                     className={`input-box-icon ${(isClicked || validate) && validateValue() && "input-box-icon-error"}`}
-                ></UserRound>
+                ></UserCircleIcon>
 
                 <label
                     htmlFor="fullNameInput"

@@ -1,9 +1,11 @@
-import { Prisma, PrismaClient } from "@prisma/client";
-import { PrismaPg } from '@prisma/adapter-pg'
+import { Prisma, PrismaClient } from "@/generated/prisma/client.js";
+import { PrismaPg } from "@prisma/adapter-pg";
 import env from "@/config/env.js";
-const adapter = new PrismaPg({ connectionString: env.Database_Connection_String })
+const adapter = new PrismaPg({
+    connectionString: env.Database_Connection_String,
+});
 
-export const db = new PrismaClient({adapter});
+export const db = new PrismaClient({ adapter });
 
 export const connectDB = async () => {
     try {
@@ -20,7 +22,6 @@ export const connectDB = async () => {
 // Type for database transactions
 export type DBClient = Prisma.TransactionClient | typeof db;
 
-
 export const disconnectDB = async () => {
     try {
         await db.$disconnect();
@@ -29,3 +30,7 @@ export const disconnectDB = async () => {
         console.error("PostgreSQL disconnection failed:", error);
     }
 };
+
+export const runTransaction = async <T>(
+    callback: (tx: Prisma.TransactionClient) => Promise<T>,
+): Promise<T> => db.$transaction((tx) => callback(tx));

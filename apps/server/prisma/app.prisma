@@ -14,15 +14,22 @@ enum TaskPriority {
     HIGH
 }
 
+
+enum IntegrationProvider {
+  GOOGLE_DRIVE
+  DROPBOX
+  ONEDRIVE
+}
+
 // 4. COLLECTION TABLE
 model Collection {
-    id        String   @id @default(uuid())
+    id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
     name      String
 
     color     Int      @default(0)
     icon      Int      @default(0)
 
-    userID    String
+    userID    String   @db.Uuid
     user      User     @relation("UserCollections", fields: [userID], references: [id], onDelete: Cascade)
 
     notes     Note[]
@@ -35,7 +42,7 @@ model Collection {
 
 // 5. NOTES MODEL
 model Note {
-    id         String       @id @default(uuid())
+    id         String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
     title      String
     content    String?      @db.Text
     color      Int          @default(0)          // Stores a number (0, 1, 2, 3...) for note styling/themes
@@ -56,10 +63,10 @@ model Note {
     createdAt  DateTime     @default(now())
     updatedAt  DateTime     @updatedAt
 
-    userID     String
+    userID     String       @db.Uuid
     user       User         @relation("NoteOwner", fields: [userID], references: [id], onDelete: Cascade)
 
-    collectionID String?     // Optional so a note can exist without a collection
+    collectionID String?    @db.Uuid // Optional so a note can exist without a collection
     collection   Collection? @relation(fields: [collectionID], references: [id], onDelete: SetNull)
 
     tasks      Task[]
@@ -71,7 +78,7 @@ model Note {
 
 // 6. TASKS MODEL
 model Task {
-    id          String       @id @default(uuid())
+    id          String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
     title       String
     isCompleted Boolean      @default(false)
     dueDate     DateTime?
@@ -79,8 +86,8 @@ model Task {
     createdAt   DateTime     @default(now())
     updatedAt   DateTime     @updatedAt
 
-    userID      String
-    noteId      String?
+    userID      String       @db.Uuid
+    noteId      String?      @db.Uuid
 
     user        User         @relation("TaskOwner", fields: [userID], references: [id], onDelete: Cascade)
     note        Note?        @relation(fields: [noteId], references: [id], onDelete: Cascade)
@@ -91,10 +98,10 @@ model Task {
 
 // 7. SHARED NOTES MODEL (Join Table)
 model SharedNote {
-    id           String      @id @default(uuid())
-    noteId       String
-    sharedById   String
-    sharedWithId String
+    id           String      @id @default(dbgenerated("uuidv7()")) @db.Uuid
+    noteId       String      @db.Uuid
+    sharedById   String      @db.Uuid
+    sharedWithId String      @db.Uuid
 
     permission   Permission  @default(VIEWER)
     status       ShareStatus @default(PENDING)
@@ -109,4 +116,26 @@ model SharedNote {
 
     @@index([sharedWithId, status, createdAt]) // With user
     @@index([sharedById, createdAt]) // by user
+}
+
+
+// 8. USER INTEGRATIONS MODEL
+model UserIntegration {
+  id           String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userID       String    @db.Uuid
+  provider     IntegrationProvider       // 1 = Google Drive, 2 = Dropbox, etc.
+
+  accessToken  String    // Encrypted OAuth access token
+  refreshToken String?   // Encrypted OAuth refresh token
+  expiresAt    DateTime?
+  scopes       Json      @default("[]") // Permissions granted by the user
+
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  // Relations
+  user         User      @relation(fields: [userID], references: [id], onDelete: Cascade)
+
+  // Constraints
+  @@unique([userID, provider])
 }

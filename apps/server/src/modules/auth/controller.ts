@@ -79,7 +79,6 @@ const Register = async (req: IRequest, res: Response) => {
     // 9. Send response
     return res.status(201).json({
         success: true,
-        status: 201,
         message: "Account created successfully.",
         data: {
             user: {
@@ -164,7 +163,6 @@ const Login = async (req: IRequest, res: Response) => {
     // 9. Send response
     return res.status(200).json({
         success: true,
-        status: 200,
         message: "Signed in successfully.",
         data: {
             user: {
@@ -252,7 +250,6 @@ const RefreshToken = async (req: Request, res: Response) => {
     // 10. Send response
     return res.status(200).json({
         success: true,
-        status: 200,
         message: "Access token refreshed.",
         data: {
             token: result.accessToken,
@@ -291,7 +288,6 @@ const Logout = async (req: IRequest, res: Response) => {
     // 5. Send response
     return res.status(200).json({
         success: true,
-        status: 200,
         message: "Logged out successfully.",
     });
 };
@@ -303,7 +299,6 @@ const LogoutAll = async (req: IRequest, res: Response) => {
     // 2. Send response
     return res.status(200).json({
         success: true,
-        status: 200,
         message: "Logged out successfully from all devices.",
     });
 };
@@ -313,7 +308,6 @@ const VerifyToken = async (req: Request, res: Response) => {
     AuthService.VerifyToken(token);
     return res.status(200).json({
         success: true,
-        status: 200,
         message: "Token is valid.",
     });
 };

@@ -225,8 +225,8 @@ export type MfaFactorWhereInput = {
   AND?: Prisma.MfaFactorWhereInput | Prisma.MfaFactorWhereInput[]
   OR?: Prisma.MfaFactorWhereInput[]
   NOT?: Prisma.MfaFactorWhereInput | Prisma.MfaFactorWhereInput[]
-  id?: Prisma.StringFilter<"MfaFactor"> | string
-  userID?: Prisma.StringFilter<"MfaFactor"> | string
+  id?: Prisma.UuidFilter<"MfaFactor"> | string
+  userID?: Prisma.UuidFilter<"MfaFactor"> | string
   secretEncrypted?: Prisma.StringFilter<"MfaFactor"> | string
   confirmedAt?: Prisma.DateTimeNullableFilter<"MfaFactor"> | Date | string | null
   lastUsedStep?: Prisma.IntNullableFilter<"MfaFactor"> | number | null
@@ -282,8 +282,8 @@ export type MfaFactorScalarWhereWithAggregatesInput = {
   AND?: Prisma.MfaFactorScalarWhereWithAggregatesInput | Prisma.MfaFactorScalarWhereWithAggregatesInput[]
   OR?: Prisma.MfaFactorScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MfaFactorScalarWhereWithAggregatesInput | Prisma.MfaFactorScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"MfaFactor"> | string
-  userID?: Prisma.StringWithAggregatesFilter<"MfaFactor"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"MfaFactor"> | string
+  userID?: Prisma.UuidWithAggregatesFilter<"MfaFactor"> | string
   secretEncrypted?: Prisma.StringWithAggregatesFilter<"MfaFactor"> | string
   confirmedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MfaFactor"> | Date | string | null
   lastUsedStep?: Prisma.IntNullableWithAggregatesFilter<"MfaFactor"> | number | null

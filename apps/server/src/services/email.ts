@@ -1,48 +1,27 @@
 import env from "@/config/env.js";
-import nodemailer from "nodemailer";
+import resend from "@/config/resend.js";
+import { AppError } from "@/utils/AppError.js";
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        type: "OAuth2",
-        user: env.GOOGLE_USER,
-        clientId: env.GOOGLE_CLIENT_ID,
-        clientSecret: env.GOOGLE_CLIENT_SECRET,
-        refreshToken: env.GOOGLE_REFRESH_TOKEN,
-    },
-});
-
-// Verify the connection configuration
-transporter.verify((error, success) => {
-    if (error) {
-        console.error("Error connecting to email server:", error);
-    } else {
-        console.log("Email server is ready to send messages");
-    }
-});
-
-interface EmailOptions {
+interface Email {
     to: string;
     subject: string;
-    text?: string;
-    html?: string;
+    html: string;
 }
 
-const sendEmail = async ({ to, subject, text, html }: EmailOptions) => {
-    try {
-        const info = await transporter.sendMail({
-            from: `"Your Name" <${env.GOOGLE_USER}>`, // sender address
-            to, // list of receivers
-            subject, // Subject line
-            text, // plain text body
-            html, // html body
-        });
+export const sendEmail = async ({ to, subject, html }: Email) => {
+    const { data, error } = await resend.emails.send({
+        from: env.EMAIL_FROM,
+        to,
+        subject,
+        html,
+    });
 
-        console.log("Message sent: %s", info.messageId);
-    } catch (error) {
-        console.error("Error sending email:", error);
-        throw error
-    }
+    if (error)
+        throw new AppError(
+            "An error occurred while sending the email.",
+            error.message,
+            error.statusCode ?? 500,
+        );
+
+    return data;
 };
-
-export default sendEmail;

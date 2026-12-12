@@ -28,6 +28,7 @@ export type SessionMinAggregateOutputType = {
   id: string | null
   userID: string | null
   token: string | null
+  isPermanent: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +37,7 @@ export type SessionMaxAggregateOutputType = {
   id: string | null
   userID: string | null
   token: string | null
+  isPermanent: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +46,7 @@ export type SessionCountAggregateOutputType = {
   id: number
   userID: number
   token: number
+  isPermanent: number
   deviceInfo: number
   createdAt: number
   updatedAt: number
@@ -55,6 +58,7 @@ export type SessionMinAggregateInputType = {
   id?: true
   userID?: true
   token?: true
+  isPermanent?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -63,6 +67,7 @@ export type SessionMaxAggregateInputType = {
   id?: true
   userID?: true
   token?: true
+  isPermanent?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -71,6 +76,7 @@ export type SessionCountAggregateInputType = {
   id?: true
   userID?: true
   token?: true
+  isPermanent?: true
   deviceInfo?: true
   createdAt?: true
   updatedAt?: true
@@ -153,6 +159,7 @@ export type SessionGroupByOutputType = {
   id: string
   userID: string
   token: string
+  isPermanent: boolean
   deviceInfo: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
@@ -180,9 +187,10 @@ export type SessionWhereInput = {
   AND?: Prisma.SessionWhereInput | Prisma.SessionWhereInput[]
   OR?: Prisma.SessionWhereInput[]
   NOT?: Prisma.SessionWhereInput | Prisma.SessionWhereInput[]
-  id?: Prisma.StringFilter<"Session"> | string
-  userID?: Prisma.StringFilter<"Session"> | string
+  id?: Prisma.UuidFilter<"Session"> | string
+  userID?: Prisma.UuidFilter<"Session"> | string
   token?: Prisma.StringFilter<"Session"> | string
+  isPermanent?: Prisma.BoolFilter<"Session"> | boolean
   deviceInfo?: Prisma.JsonNullableFilter<"Session">
   createdAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Session"> | Date | string
@@ -193,6 +201,7 @@ export type SessionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userID?: Prisma.SortOrder
   token?: Prisma.SortOrder
+  isPermanent?: Prisma.SortOrder
   deviceInfo?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -205,7 +214,8 @@ export type SessionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SessionWhereInput | Prisma.SessionWhereInput[]
   OR?: Prisma.SessionWhereInput[]
   NOT?: Prisma.SessionWhereInput | Prisma.SessionWhereInput[]
-  userID?: Prisma.StringFilter<"Session"> | string
+  userID?: Prisma.UuidFilter<"Session"> | string
+  isPermanent?: Prisma.BoolFilter<"Session"> | boolean
   deviceInfo?: Prisma.JsonNullableFilter<"Session">
   createdAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Session"> | Date | string
@@ -216,6 +226,7 @@ export type SessionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userID?: Prisma.SortOrder
   token?: Prisma.SortOrder
+  isPermanent?: Prisma.SortOrder
   deviceInfo?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -228,9 +239,10 @@ export type SessionScalarWhereWithAggregatesInput = {
   AND?: Prisma.SessionScalarWhereWithAggregatesInput | Prisma.SessionScalarWhereWithAggregatesInput[]
   OR?: Prisma.SessionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SessionScalarWhereWithAggregatesInput | Prisma.SessionScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"Session"> | string
-  userID?: Prisma.StringWithAggregatesFilter<"Session"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"Session"> | string
+  userID?: Prisma.UuidWithAggregatesFilter<"Session"> | string
   token?: Prisma.StringWithAggregatesFilter<"Session"> | string
+  isPermanent?: Prisma.BoolWithAggregatesFilter<"Session"> | boolean
   deviceInfo?: Prisma.JsonNullableWithAggregatesFilter<"Session">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Session"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Session"> | Date | string
@@ -239,6 +251,7 @@ export type SessionScalarWhereWithAggregatesInput = {
 export type SessionCreateInput = {
   id?: string
   token: string
+  isPermanent?: boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -249,6 +262,7 @@ export type SessionUncheckedCreateInput = {
   id?: string
   userID: string
   token: string
+  isPermanent?: boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -257,6 +271,7 @@ export type SessionUncheckedCreateInput = {
 export type SessionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
+  isPermanent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -267,6 +282,7 @@ export type SessionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userID?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
+  isPermanent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -276,6 +292,7 @@ export type SessionCreateManyInput = {
   id?: string
   userID: string
   token: string
+  isPermanent?: boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -284,6 +301,7 @@ export type SessionCreateManyInput = {
 export type SessionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
+  isPermanent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -293,6 +311,7 @@ export type SessionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userID?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
+  isPermanent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -312,6 +331,7 @@ export type SessionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userID?: Prisma.SortOrder
   token?: Prisma.SortOrder
+  isPermanent?: Prisma.SortOrder
   deviceInfo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -321,6 +341,7 @@ export type SessionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userID?: Prisma.SortOrder
   token?: Prisma.SortOrder
+  isPermanent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -329,6 +350,7 @@ export type SessionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userID?: Prisma.SortOrder
   token?: Prisma.SortOrder
+  isPermanent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -378,6 +400,7 @@ export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
 export type SessionCreateWithoutUserInput = {
   id?: string
   token: string
+  isPermanent?: boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -386,6 +409,7 @@ export type SessionCreateWithoutUserInput = {
 export type SessionUncheckedCreateWithoutUserInput = {
   id?: string
   token: string
+  isPermanent?: boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -421,9 +445,10 @@ export type SessionScalarWhereInput = {
   AND?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
   OR?: Prisma.SessionScalarWhereInput[]
   NOT?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
-  id?: Prisma.StringFilter<"Session"> | string
-  userID?: Prisma.StringFilter<"Session"> | string
+  id?: Prisma.UuidFilter<"Session"> | string
+  userID?: Prisma.UuidFilter<"Session"> | string
   token?: Prisma.StringFilter<"Session"> | string
+  isPermanent?: Prisma.BoolFilter<"Session"> | boolean
   deviceInfo?: Prisma.JsonNullableFilter<"Session">
   createdAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Session"> | Date | string
@@ -432,6 +457,7 @@ export type SessionScalarWhereInput = {
 export type SessionCreateManyUserInput = {
   id?: string
   token: string
+  isPermanent?: boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -440,6 +466,7 @@ export type SessionCreateManyUserInput = {
 export type SessionUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
+  isPermanent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -448,6 +475,7 @@ export type SessionUpdateWithoutUserInput = {
 export type SessionUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
+  isPermanent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -456,6 +484,7 @@ export type SessionUncheckedUpdateWithoutUserInput = {
 export type SessionUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
+  isPermanent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deviceInfo?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -467,6 +496,7 @@ export type SessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   userID?: boolean
   token?: boolean
+  isPermanent?: boolean
   deviceInfo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -477,6 +507,7 @@ export type SessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   userID?: boolean
   token?: boolean
+  isPermanent?: boolean
   deviceInfo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -487,6 +518,7 @@ export type SessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   userID?: boolean
   token?: boolean
+  isPermanent?: boolean
   deviceInfo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -497,12 +529,13 @@ export type SessionSelectScalar = {
   id?: boolean
   userID?: boolean
   token?: boolean
+  isPermanent?: boolean
   deviceInfo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userID" | "token" | "deviceInfo" | "createdAt" | "updatedAt", ExtArgs["result"]["session"]>
+export type SessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userID" | "token" | "isPermanent" | "deviceInfo" | "createdAt" | "updatedAt", ExtArgs["result"]["session"]>
 export type SessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -522,6 +555,7 @@ export type $SessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     userID: string
     token: string
+    isPermanent: boolean
     deviceInfo: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
@@ -952,6 +986,7 @@ export interface SessionFieldRefs {
   readonly id: Prisma.FieldRef<"Session", 'String'>
   readonly userID: Prisma.FieldRef<"Session", 'String'>
   readonly token: Prisma.FieldRef<"Session", 'String'>
+  readonly isPermanent: Prisma.FieldRef<"Session", 'Boolean'>
   readonly deviceInfo: Prisma.FieldRef<"Session", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Session", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Session", 'DateTime'>

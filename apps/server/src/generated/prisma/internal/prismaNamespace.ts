@@ -401,13 +401,13 @@ export const ModelName = {
   Note: 'Note',
   Task: 'Task',
   SharedNote: 'SharedNote',
+  UserIntegration: 'UserIntegration',
   User: 'User',
   Session: 'Session',
   AuthChallenge: 'AuthChallenge',
   MfaFactor: 'MfaFactor',
   MfaRecoveryCode: 'MfaRecoveryCode',
-  UserAccount: 'UserAccount',
-  UserIntegration: 'UserIntegration'
+  UserAccount: 'UserAccount'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "collection" | "note" | "task" | "sharedNote" | "user" | "session" | "authChallenge" | "mfaFactor" | "mfaRecoveryCode" | "userAccount" | "userIntegration"
+    modelProps: "collection" | "note" | "task" | "sharedNote" | "userIntegration" | "user" | "session" | "authChallenge" | "mfaFactor" | "mfaRecoveryCode" | "userAccount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -720,6 +720,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.SharedNoteCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.SharedNoteCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserIntegration: {
+      payload: Prisma.$UserIntegrationPayload<ExtArgs>
+      fields: Prisma.UserIntegrationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserIntegrationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserIntegrationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
+        }
+        findFirst: {
+          args: Prisma.UserIntegrationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserIntegrationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
+        }
+        findMany: {
+          args: Prisma.UserIntegrationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>[]
+        }
+        create: {
+          args: Prisma.UserIntegrationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
+        }
+        createMany: {
+          args: Prisma.UserIntegrationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserIntegrationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>[]
+        }
+        delete: {
+          args: Prisma.UserIntegrationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
+        }
+        update: {
+          args: Prisma.UserIntegrationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserIntegrationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserIntegrationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserIntegrationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserIntegrationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
+        }
+        aggregate: {
+          args: Prisma.UserIntegrationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserIntegration>
+        }
+        groupBy: {
+          args: Prisma.UserIntegrationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserIntegrationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserIntegrationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserIntegrationCountAggregateOutputType> | number
         }
       }
     }
@@ -1167,80 +1241,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    UserIntegration: {
-      payload: Prisma.$UserIntegrationPayload<ExtArgs>
-      fields: Prisma.UserIntegrationFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.UserIntegrationFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.UserIntegrationFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
-        }
-        findFirst: {
-          args: Prisma.UserIntegrationFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.UserIntegrationFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
-        }
-        findMany: {
-          args: Prisma.UserIntegrationFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>[]
-        }
-        create: {
-          args: Prisma.UserIntegrationCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
-        }
-        createMany: {
-          args: Prisma.UserIntegrationCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.UserIntegrationCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>[]
-        }
-        delete: {
-          args: Prisma.UserIntegrationDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
-        }
-        update: {
-          args: Prisma.UserIntegrationUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
-        }
-        deleteMany: {
-          args: Prisma.UserIntegrationDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.UserIntegrationUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.UserIntegrationUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>[]
-        }
-        upsert: {
-          args: Prisma.UserIntegrationUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserIntegrationPayload>
-        }
-        aggregate: {
-          args: Prisma.UserIntegrationAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateUserIntegration>
-        }
-        groupBy: {
-          args: Prisma.UserIntegrationGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserIntegrationGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.UserIntegrationCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserIntegrationCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -1343,6 +1343,21 @@ export const SharedNoteScalarFieldEnum = {
 export type SharedNoteScalarFieldEnum = (typeof SharedNoteScalarFieldEnum)[keyof typeof SharedNoteScalarFieldEnum]
 
 
+export const UserIntegrationScalarFieldEnum = {
+  id: 'id',
+  userID: 'userID',
+  provider: 'provider',
+  accessToken: 'accessToken',
+  refreshToken: 'refreshToken',
+  expiresAt: 'expiresAt',
+  scopes: 'scopes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserIntegrationScalarFieldEnum = (typeof UserIntegrationScalarFieldEnum)[keyof typeof UserIntegrationScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
@@ -1362,6 +1377,7 @@ export const SessionScalarFieldEnum = {
   id: 'id',
   userID: 'userID',
   token: 'token',
+  isPermanent: 'isPermanent',
   deviceInfo: 'deviceInfo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1416,21 +1432,6 @@ export const UserAccountScalarFieldEnum = {
 export type UserAccountScalarFieldEnum = (typeof UserAccountScalarFieldEnum)[keyof typeof UserAccountScalarFieldEnum]
 
 
-export const UserIntegrationScalarFieldEnum = {
-  id: 'id',
-  userID: 'userID',
-  provider: 'provider',
-  accessToken: 'accessToken',
-  refreshToken: 'refreshToken',
-  expiresAt: 'expiresAt',
-  scopes: 'scopes',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type UserIntegrationScalarFieldEnum = (typeof UserIntegrationScalarFieldEnum)[keyof typeof UserIntegrationScalarFieldEnum]
-
-
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1439,19 +1440,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1577,6 +1578,20 @@ export type ListEnumShareStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$
 
 
 /**
+ * Reference to a field of type 'IntegrationProvider'
+ */
+export type EnumIntegrationProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IntegrationProvider'>
+    
+
+
+/**
+ * Reference to a field of type 'IntegrationProvider[]'
+ */
+export type ListEnumIntegrationProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IntegrationProvider[]'>
+    
+
+
+/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -1615,20 +1630,6 @@ export type EnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'AuthProvider[]'
  */
 export type ListEnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthProvider[]'>
-    
-
-
-/**
- * Reference to a field of type 'IntegrationProvider'
- */
-export type EnumIntegrationProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IntegrationProvider'>
-    
-
-
-/**
- * Reference to a field of type 'IntegrationProvider[]'
- */
-export type ListEnumIntegrationProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IntegrationProvider[]'>
     
 
 
@@ -1800,13 +1801,13 @@ export type GlobalOmitConfig = {
   note?: Prisma.NoteOmit
   task?: Prisma.TaskOmit
   sharedNote?: Prisma.SharedNoteOmit
+  userIntegration?: Prisma.UserIntegrationOmit
   user?: Prisma.UserOmit
   session?: Prisma.SessionOmit
   authChallenge?: Prisma.AuthChallengeOmit
   mfaFactor?: Prisma.MfaFactorOmit
   mfaRecoveryCode?: Prisma.MfaRecoveryCodeOmit
   userAccount?: Prisma.UserAccountOmit
-  userIntegration?: Prisma.UserIntegrationOmit
 }
 
 /* Types for Logging */

@@ -177,8 +177,8 @@ export type MfaRecoveryCodeWhereInput = {
   AND?: Prisma.MfaRecoveryCodeWhereInput | Prisma.MfaRecoveryCodeWhereInput[]
   OR?: Prisma.MfaRecoveryCodeWhereInput[]
   NOT?: Prisma.MfaRecoveryCodeWhereInput | Prisma.MfaRecoveryCodeWhereInput[]
-  id?: Prisma.StringFilter<"MfaRecoveryCode"> | string
-  mfaFactorId?: Prisma.StringFilter<"MfaRecoveryCode"> | string
+  id?: Prisma.UuidFilter<"MfaRecoveryCode"> | string
+  mfaFactorId?: Prisma.UuidFilter<"MfaRecoveryCode"> | string
   codeHash?: Prisma.StringFilter<"MfaRecoveryCode"> | string
   usedAt?: Prisma.DateTimeNullableFilter<"MfaRecoveryCode"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"MfaRecoveryCode"> | Date | string
@@ -200,7 +200,7 @@ export type MfaRecoveryCodeWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.MfaRecoveryCodeWhereInput | Prisma.MfaRecoveryCodeWhereInput[]
   OR?: Prisma.MfaRecoveryCodeWhereInput[]
   NOT?: Prisma.MfaRecoveryCodeWhereInput | Prisma.MfaRecoveryCodeWhereInput[]
-  mfaFactorId?: Prisma.StringFilter<"MfaRecoveryCode"> | string
+  mfaFactorId?: Prisma.UuidFilter<"MfaRecoveryCode"> | string
   usedAt?: Prisma.DateTimeNullableFilter<"MfaRecoveryCode"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"MfaRecoveryCode"> | Date | string
   mfaFactor?: Prisma.XOR<Prisma.MfaFactorScalarRelationFilter, Prisma.MfaFactorWhereInput>
@@ -221,8 +221,8 @@ export type MfaRecoveryCodeScalarWhereWithAggregatesInput = {
   AND?: Prisma.MfaRecoveryCodeScalarWhereWithAggregatesInput | Prisma.MfaRecoveryCodeScalarWhereWithAggregatesInput[]
   OR?: Prisma.MfaRecoveryCodeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MfaRecoveryCodeScalarWhereWithAggregatesInput | Prisma.MfaRecoveryCodeScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"MfaRecoveryCode"> | string
-  mfaFactorId?: Prisma.StringWithAggregatesFilter<"MfaRecoveryCode"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"MfaRecoveryCode"> | string
+  mfaFactorId?: Prisma.UuidWithAggregatesFilter<"MfaRecoveryCode"> | string
   codeHash?: Prisma.StringWithAggregatesFilter<"MfaRecoveryCode"> | string
   usedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MfaRecoveryCode"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MfaRecoveryCode"> | Date | string
@@ -403,8 +403,8 @@ export type MfaRecoveryCodeScalarWhereInput = {
   AND?: Prisma.MfaRecoveryCodeScalarWhereInput | Prisma.MfaRecoveryCodeScalarWhereInput[]
   OR?: Prisma.MfaRecoveryCodeScalarWhereInput[]
   NOT?: Prisma.MfaRecoveryCodeScalarWhereInput | Prisma.MfaRecoveryCodeScalarWhereInput[]
-  id?: Prisma.StringFilter<"MfaRecoveryCode"> | string
-  mfaFactorId?: Prisma.StringFilter<"MfaRecoveryCode"> | string
+  id?: Prisma.UuidFilter<"MfaRecoveryCode"> | string
+  mfaFactorId?: Prisma.UuidFilter<"MfaRecoveryCode"> | string
   codeHash?: Prisma.StringFilter<"MfaRecoveryCode"> | string
   usedAt?: Prisma.DateTimeNullableFilter<"MfaRecoveryCode"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"MfaRecoveryCode"> | Date | string

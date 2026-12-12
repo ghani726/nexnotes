@@ -2,7 +2,6 @@ import { ConflictError, UnauthorizedError } from "@/utils/AppError.js";
 import { db, type DBClient } from "@/config/db.js";
 import env from "@/config/env.js";
 import type { ISession, IToken, IUser } from "@packages/types/auth.js";
-import jwt from "jsonwebtoken";
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import { NotFoundError } from "@/utils/AppError.js";
@@ -39,24 +38,24 @@ const DeleteUser = async (userID: string, client: DBClient = db) =>
 const CreateSession = async (newData: ISession, client: DBClient = db) =>
     await client.session.create({ data: newData });
 
-    const UpdateSession = async (
-        newData: {
-            userID: string;
-            sessionID: string;
-            oldToken?: string;
-            token: string;
-            expiresAt: string;
+const UpdateSession = async (
+    newData: {
+        userID: string;
+        sessionID: string;
+        oldToken?: string;
+        token: string;
+        expiresAt: string;
+    },
+    client: DBClient = db,
+) =>
+    await client.session.update({
+        where: {
+            id: newData.sessionID,
+            userID: newData.userID,
+            ...(newData.oldToken && { token: newData.oldToken }),
         },
-        client: DBClient = db,
-    ) =>
-        await client.session.update({
-            where: {
-                id: newData.sessionID,
-                userID: newData.userID,
-                ...(newData.oldToken && { token: newData.oldToken }),
-            },
-            data: { token: newData.token, expiresAt: newData.expiresAt },
-        });
+        data: { token: newData.token, expiresAt: newData.expiresAt },
+    });
 
 const FindSession = async (
     userID: string,
@@ -119,45 +118,6 @@ const HashToken = (token: string): string =>
 const CompareTokenHash = (token: string, hash: string): boolean =>
     HashToken(token) === hash;
 
-const GenerateRefreshToken = async (userID: string, sessionID: string) => {
-    const refreshToken = jwt.sign(
-        { id: userID, sessionID: sessionID },
-        env.REFRESH_JWT_KEY,
-        {
-            expiresIn: "7d",
-        },
-    );
-    const refreshTokenHash = await HashToken(refreshToken);
-    const endTime = await VerifyToken(refreshToken).exp;
-    const expiresAt = new Date(endTime).toISOString();
-    return { refreshToken, refreshTokenHash, expiresAt };
-};
-
-const GenerateAccessToken = (userID: string, sessionID: string) => {
-    const accessToken = jwt.sign(
-        { id: userID, sessionID: sessionID },
-        env.ACCESS_JWT_KEY,
-        {
-            expiresIn: "10m",
-        },
-    );
-    return accessToken;
-};
-
-const VerifyToken = (token: string, isAccess = false) => {
-    let decodedToken = null;
-    try {
-        if (isAccess) decodedToken = jwt.verify(token, env.ACCESS_JWT_KEY);
-        else decodedToken = jwt.verify(token, env.REFRESH_JWT_KEY);
-    } catch {
-        throw new UnauthorizedError(
-            "You have been logged out successfully.",
-            "Invalid Token.",
-        );
-    }
-    return decodedToken as IToken;
-};
-
 const AuthService = {
     userCheck,
     HashPassword,
@@ -178,11 +138,6 @@ const AuthService = {
     FindSessions,
     DeleteSession,
     DeleteSessions,
-
-    // Tokens
-    GenerateRefreshToken,
-    GenerateAccessToken,
-    VerifyToken,
 };
 
 export default AuthService;

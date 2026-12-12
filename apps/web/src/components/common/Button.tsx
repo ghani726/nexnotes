@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { LoaderIcon } from "@solar-icons/react/linear";
 import { ReactNode } from "react";
 
 const Button = ({
@@ -53,8 +53,9 @@ const Button = ({
             disabled={isSubmitting}
             className={`${styles.join(" ")} ${className ? className : ""}`}
         >
+            
             {isSubmitting && (
-                <LoaderCircle size={20} className="animate-spin"></LoaderCircle>
+                <LoaderIcon size={20} className="animate-spin"></LoaderIcon>
             )}
             {children}
         </button>

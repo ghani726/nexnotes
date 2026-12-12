@@ -34,6 +34,15 @@ export const TaskPriority = {
 export type TaskPriority = (typeof TaskPriority)[keyof typeof TaskPriority]
 
 
+export const IntegrationProvider = {
+  GOOGLE_DRIVE: 'GOOGLE_DRIVE',
+  DROPBOX: 'DROPBOX',
+  ONEDRIVE: 'ONEDRIVE'
+} as const
+
+export type IntegrationProvider = (typeof IntegrationProvider)[keyof typeof IntegrationProvider]
+
+
 export const AuthChallengePurpose = {
   MFA_LOGIN: 'MFA_LOGIN',
   PASSWORD_RESET: 'PASSWORD_RESET',
@@ -52,12 +61,3 @@ export const AuthProvider = {
 } as const
 
 export type AuthProvider = (typeof AuthProvider)[keyof typeof AuthProvider]
-
-
-export const IntegrationProvider = {
-  GOOGLE_DRIVE: 'GOOGLE_DRIVE',
-  DROPBOX: 'DROPBOX',
-  ONEDRIVE: 'ONEDRIVE'
-} as const
-
-export type IntegrationProvider = (typeof IntegrationProvider)[keyof typeof IntegrationProvider]

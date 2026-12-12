@@ -1,2 +1,2 @@
-export * from "./src/auth"
-export * from "./src/common"
+export * from "./src/auth.js"
+export * from "./src/common.js"

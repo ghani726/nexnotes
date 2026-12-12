@@ -1,83 +1,44 @@
-// Base Error Class
 export class AppError extends Error {
-    public readonly statusCode?: number;
-    public readonly success: boolean = false;
-    public readonly isLoggedIn?: boolean;
-    public readonly error?: string;
+    public readonly statusCode: number;
+    public readonly error: string;
 
-    constructor(
-        message: string,
-        error?: string,
-        isLoggedIn?: boolean,
-        statusCode?: number,
-    ) {
+    constructor(message: string, error = "UNKNOWN", statusCode = 500) {
         super(message);
         this.statusCode = statusCode;
-        this.isLoggedIn = isLoggedIn;
-        this.error = error || "An internal server error occurred.";
+        this.error = error;
 
         Object.setPrototypeOf(this, new.target.prototype);
         Error.captureStackTrace(this, this.constructor);
     }
 }
 
-// Specific Error Classes
 export class NotFoundError extends AppError {
-    constructor(
-        message = "Resource not found",
-        error?: string,
-        isLoggedIn = true,
-    ) {
-        super(message, error, isLoggedIn, 404);
+    constructor(message = "Resource not found", error?: string) {
+        super(message, error, 404);
     }
 }
-
 export class UnprocessableEntityError extends AppError {
-    constructor(
-        message = "Unprocessable entity",
-        error?: string,
-        isLoggedIn = true,
-    ) {
-        super(message, error, isLoggedIn, 422);
+    constructor(message = "Unprocessable entity", error?: string) {
+        super(message, error, 422);
     }
 }
-
 export class UnauthorizedError extends AppError {
-    constructor(
-        message = "Unauthorized access",
-        error?: string,
-        isLoggedIn = false,
-    ) {
-        super(message, error, isLoggedIn, 401);
+    constructor(message = "Unauthorized access", error?: string) {
+        super(message, error, 401);
     }
 }
-
 export class ConflictError extends AppError {
-    constructor(
-        message = "Conflict occurred",
-        error?: string,
-        isLoggedIn = false,
-    ) {
-        super(message, error, isLoggedIn, 409);
+    constructor(message = "Conflict occurred", error?: string) {
+        super(message, error, 409);
     }
 }
-
 export class BadRequestError extends AppError {
-    constructor(
-        message = "Bad request",
-        error?: string,
-        isLoggedIn = true,
-    ) {
-        super(message, error, isLoggedIn, 400);
+    constructor(message = "Bad request", error?: string) {
+        super(message, error, 400);
     }
 }
-
 export class ForbiddenError extends AppError {
-    constructor(
-        message = "Access forbidden",
-        error?: string,
-        isLoggedIn = true,
-    ) {
-        super(message, error, isLoggedIn, 403);
+    constructor(message = "Access forbidden", error?: string) {
+        super(message, error, 403);
     }
 }

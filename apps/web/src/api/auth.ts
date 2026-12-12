@@ -1,74 +1,20 @@
-"use server";
+// "use server";
 
 import api from "@/config/api";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-export const Login_Action = async (newData: object) => {
-    const { data } = await api.post("/auth/login", newData);
+export const Login_Action = async (newData: object) =>
+    (await api.post("/auth/login", newData)).data;
 
-    if (data.success) {
-        const cookieStore = await cookies();
-        cookieStore.set({
-            name: "token",
-            value: data.data.refreshToken,
-            httpOnly: true,
-            sameSite: "strict",
-            path: "/",
-            maxAge: 7 * 24 * 60 * 60,
-        });
-
-        // Clear sensitive token before sending back to frontend component if needed
-        data.data.refreshToken = null;
-    }
-
-    return data;
-};
-
-export const Register_Action = async (newData: object) => {
-    const { data } = await api.post("/auth/register", newData);
-
-    if (data.success) {
-        const cookieStore = await cookies();
-        cookieStore.set({
-            name: "token",
-            value: data.data.refreshToken,
-            httpOnly: true,
-            sameSite: "strict",
-            path: "/",
-            maxAge: 7 * 24 * 60 * 60,
-        });
-
-        data.data.refreshToken = null;
-    }
-
-    return data;
-};
+export const Register_Action = async (newData: object) =>
+    (await api.post("/auth/register", newData)).data;
 
 export const Refresh_Action = async (
     includeUser: boolean = false,
     rotateRefreshToken: boolean = true,
 ) => {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-
     const url = `/auth/refresh?includeUser=${includeUser}&rotateRefreshToken=${rotateRefreshToken}`;
-    const { data } = await api.post(url, { token });
-
-    if (data.success && data.data.refreshToken) {
-        cookieStore.set({
-            name: "token",
-            value: data.data.refreshToken,
-            httpOnly: true,
-            sameSite: "strict",
-            path: "/",
-            maxAge: 7 * 24 * 60 * 60,
-        });
-
-        data.data.refreshToken = null;
-    }
-
-    return data;
+    return (await api.post(url)).data;
 };
 
 export const Logout_Action = async ({
@@ -82,7 +28,6 @@ export const Logout_Action = async ({
     isAll?: boolean;
     sessionID?: string;
 }) => {
-    const cookieStore = await cookies();
 
     const url = isAll
         ? "/auth/logout/all"
@@ -94,7 +39,7 @@ export const Logout_Action = async ({
     });
 
     if (data.success && (!isSpecific || isAll)) {
-        cookieStore.delete("token");
+        // cookieStore.delete("token");
         redirect("/login");
     }
     return data;

@@ -1,10 +1,9 @@
 import env from "@/config/env.js";
 import { connectDB, disconnectDB } from "@/config/db.js";
-import app from "@/app.js";
+import type { Express } from "express";
 
-// connectDB
 // Start server
-const startServer = async () => {
+const startServer = async (app: Express) => {
     try {
         // Connect to database first
         await connectDB();
@@ -51,4 +50,4 @@ const startServer = async () => {
     }
 };
 
-startServer();
+export default startServer;

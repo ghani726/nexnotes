@@ -205,7 +205,7 @@ export type UserWhereInput = {
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  id?: Prisma.StringFilter<"User"> | string
+  id?: Prisma.UuidFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   userName?: Prisma.StringNullableFilter<"User"> | string | null
   fullName?: Prisma.StringNullableFilter<"User"> | string | null
@@ -292,7 +292,7 @@ export type UserScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   userName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   fullName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
@@ -538,6 +538,20 @@ export type UserUpdateOneRequiredWithoutReceivedSharesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedSharesInput, Prisma.UserUpdateWithoutReceivedSharesInput>, Prisma.UserUncheckedUpdateWithoutReceivedSharesInput>
 }
 
+export type UserCreateNestedOneWithoutUserIntegrationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserIntegrationsInput, Prisma.UserUncheckedCreateWithoutUserIntegrationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserIntegrationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUserIntegrationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserIntegrationsInput, Prisma.UserUncheckedCreateWithoutUserIntegrationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserIntegrationsInput
+  upsert?: Prisma.UserUpsertWithoutUserIntegrationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserIntegrationsInput, Prisma.UserUpdateWithoutUserIntegrationsInput>, Prisma.UserUncheckedUpdateWithoutUserIntegrationsInput>
+}
+
 export type UserCreateNestedOneWithoutSessionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
@@ -592,20 +606,6 @@ export type UserUpdateOneRequiredWithoutUserAccountsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutUserAccountsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserAccountsInput, Prisma.UserUpdateWithoutUserAccountsInput>, Prisma.UserUncheckedUpdateWithoutUserAccountsInput>
-}
-
-export type UserCreateNestedOneWithoutUserIntegrationsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutUserIntegrationsInput, Prisma.UserUncheckedCreateWithoutUserIntegrationsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserIntegrationsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutUserIntegrationsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutUserIntegrationsInput, Prisma.UserUncheckedCreateWithoutUserIntegrationsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserIntegrationsInput
-  upsert?: Prisma.UserUpsertWithoutUserIntegrationsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserIntegrationsInput, Prisma.UserUpdateWithoutUserIntegrationsInput>, Prisma.UserUncheckedUpdateWithoutUserIntegrationsInput>
 }
 
 export type UserCreateWithoutCollectionsInput = {
@@ -1108,6 +1108,106 @@ export type UserUncheckedUpdateWithoutReceivedSharesInput = {
   userIntegrations?: Prisma.UserIntegrationUncheckedUpdateManyWithoutUserNestedInput
 }
 
+export type UserCreateWithoutUserIntegrationsInput = {
+  id?: string
+  email: string
+  userName?: string | null
+  fullName?: string | null
+  password?: string | null
+  avatarUrl?: string | null
+  emailVerified?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  collections?: Prisma.CollectionCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  sentShares?: Prisma.SharedNoteCreateNestedManyWithoutSharedByInput
+  receivedShares?: Prisma.SharedNoteCreateNestedManyWithoutSharedWithInput
+  authChallenges?: Prisma.AuthChallengeCreateNestedManyWithoutUserInput
+  mfaFactor?: Prisma.MfaFactorCreateNestedOneWithoutUserInput
+  userAccounts?: Prisma.UserAccountCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutUserIntegrationsInput = {
+  id?: string
+  email: string
+  userName?: string | null
+  fullName?: string | null
+  password?: string | null
+  avatarUrl?: string | null
+  emailVerified?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  collections?: Prisma.CollectionUncheckedCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  sentShares?: Prisma.SharedNoteUncheckedCreateNestedManyWithoutSharedByInput
+  receivedShares?: Prisma.SharedNoteUncheckedCreateNestedManyWithoutSharedWithInput
+  authChallenges?: Prisma.AuthChallengeUncheckedCreateNestedManyWithoutUserInput
+  mfaFactor?: Prisma.MfaFactorUncheckedCreateNestedOneWithoutUserInput
+  userAccounts?: Prisma.UserAccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutUserIntegrationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserIntegrationsInput, Prisma.UserUncheckedCreateWithoutUserIntegrationsInput>
+}
+
+export type UserUpsertWithoutUserIntegrationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUserIntegrationsInput, Prisma.UserUncheckedUpdateWithoutUserIntegrationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserIntegrationsInput, Prisma.UserUncheckedCreateWithoutUserIntegrationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUserIntegrationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUserIntegrationsInput, Prisma.UserUncheckedUpdateWithoutUserIntegrationsInput>
+}
+
+export type UserUpdateWithoutUserIntegrationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  collections?: Prisma.CollectionUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  sentShares?: Prisma.SharedNoteUpdateManyWithoutSharedByNestedInput
+  receivedShares?: Prisma.SharedNoteUpdateManyWithoutSharedWithNestedInput
+  authChallenges?: Prisma.AuthChallengeUpdateManyWithoutUserNestedInput
+  mfaFactor?: Prisma.MfaFactorUpdateOneWithoutUserNestedInput
+  userAccounts?: Prisma.UserAccountUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUserIntegrationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  collections?: Prisma.CollectionUncheckedUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  sentShares?: Prisma.SharedNoteUncheckedUpdateManyWithoutSharedByNestedInput
+  receivedShares?: Prisma.SharedNoteUncheckedUpdateManyWithoutSharedWithNestedInput
+  authChallenges?: Prisma.AuthChallengeUncheckedUpdateManyWithoutUserNestedInput
+  mfaFactor?: Prisma.MfaFactorUncheckedUpdateOneWithoutUserNestedInput
+  userAccounts?: Prisma.UserAccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -1506,106 +1606,6 @@ export type UserUncheckedUpdateWithoutUserAccountsInput = {
   authChallenges?: Prisma.AuthChallengeUncheckedUpdateManyWithoutUserNestedInput
   mfaFactor?: Prisma.MfaFactorUncheckedUpdateOneWithoutUserNestedInput
   userIntegrations?: Prisma.UserIntegrationUncheckedUpdateManyWithoutUserNestedInput
-}
-
-export type UserCreateWithoutUserIntegrationsInput = {
-  id?: string
-  email: string
-  userName?: string | null
-  fullName?: string | null
-  password?: string | null
-  avatarUrl?: string | null
-  emailVerified?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  collections?: Prisma.CollectionCreateNestedManyWithoutUserInput
-  notes?: Prisma.NoteCreateNestedManyWithoutUserInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  sentShares?: Prisma.SharedNoteCreateNestedManyWithoutSharedByInput
-  receivedShares?: Prisma.SharedNoteCreateNestedManyWithoutSharedWithInput
-  authChallenges?: Prisma.AuthChallengeCreateNestedManyWithoutUserInput
-  mfaFactor?: Prisma.MfaFactorCreateNestedOneWithoutUserInput
-  userAccounts?: Prisma.UserAccountCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutUserIntegrationsInput = {
-  id?: string
-  email: string
-  userName?: string | null
-  fullName?: string | null
-  password?: string | null
-  avatarUrl?: string | null
-  emailVerified?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  collections?: Prisma.CollectionUncheckedCreateNestedManyWithoutUserInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutUserInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  sentShares?: Prisma.SharedNoteUncheckedCreateNestedManyWithoutSharedByInput
-  receivedShares?: Prisma.SharedNoteUncheckedCreateNestedManyWithoutSharedWithInput
-  authChallenges?: Prisma.AuthChallengeUncheckedCreateNestedManyWithoutUserInput
-  mfaFactor?: Prisma.MfaFactorUncheckedCreateNestedOneWithoutUserInput
-  userAccounts?: Prisma.UserAccountUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutUserIntegrationsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutUserIntegrationsInput, Prisma.UserUncheckedCreateWithoutUserIntegrationsInput>
-}
-
-export type UserUpsertWithoutUserIntegrationsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutUserIntegrationsInput, Prisma.UserUncheckedUpdateWithoutUserIntegrationsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutUserIntegrationsInput, Prisma.UserUncheckedCreateWithoutUserIntegrationsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutUserIntegrationsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutUserIntegrationsInput, Prisma.UserUncheckedUpdateWithoutUserIntegrationsInput>
-}
-
-export type UserUpdateWithoutUserIntegrationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  collections?: Prisma.CollectionUpdateManyWithoutUserNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  sentShares?: Prisma.SharedNoteUpdateManyWithoutSharedByNestedInput
-  receivedShares?: Prisma.SharedNoteUpdateManyWithoutSharedWithNestedInput
-  authChallenges?: Prisma.AuthChallengeUpdateManyWithoutUserNestedInput
-  mfaFactor?: Prisma.MfaFactorUpdateOneWithoutUserNestedInput
-  userAccounts?: Prisma.UserAccountUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutUserIntegrationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  collections?: Prisma.CollectionUncheckedUpdateManyWithoutUserNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  sentShares?: Prisma.SharedNoteUncheckedUpdateManyWithoutSharedByNestedInput
-  receivedShares?: Prisma.SharedNoteUncheckedUpdateManyWithoutSharedWithNestedInput
-  authChallenges?: Prisma.AuthChallengeUncheckedUpdateManyWithoutUserNestedInput
-  mfaFactor?: Prisma.MfaFactorUncheckedUpdateOneWithoutUserNestedInput
-  userAccounts?: Prisma.UserAccountUncheckedUpdateManyWithoutUserNestedInput
 }
 
 

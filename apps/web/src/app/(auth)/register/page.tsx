@@ -1,5 +1,6 @@
 import RegisterForm from "@/app/(auth)/register/form";
 import ThemeSwitcher from "@/components/web/ThemeSwitcher";
+import env from "@/config/env";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Create an Account on NexNotes",
         description: "Set up your free NexNotes workspace today.",
-        url: "https://nexnotes.com/register",
+        url: `${env.Frontend_URL}/register`,
         siteName: "NexNotes",
         images: [
             {

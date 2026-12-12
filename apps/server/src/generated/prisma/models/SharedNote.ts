@@ -198,10 +198,10 @@ export type SharedNoteWhereInput = {
   AND?: Prisma.SharedNoteWhereInput | Prisma.SharedNoteWhereInput[]
   OR?: Prisma.SharedNoteWhereInput[]
   NOT?: Prisma.SharedNoteWhereInput | Prisma.SharedNoteWhereInput[]
-  id?: Prisma.StringFilter<"SharedNote"> | string
-  noteId?: Prisma.StringFilter<"SharedNote"> | string
-  sharedById?: Prisma.StringFilter<"SharedNote"> | string
-  sharedWithId?: Prisma.StringFilter<"SharedNote"> | string
+  id?: Prisma.UuidFilter<"SharedNote"> | string
+  noteId?: Prisma.UuidFilter<"SharedNote"> | string
+  sharedById?: Prisma.UuidFilter<"SharedNote"> | string
+  sharedWithId?: Prisma.UuidFilter<"SharedNote"> | string
   permission?: Prisma.EnumPermissionFilter<"SharedNote"> | $Enums.Permission
   status?: Prisma.EnumShareStatusFilter<"SharedNote"> | $Enums.ShareStatus
   createdAt?: Prisma.DateTimeFilter<"SharedNote"> | Date | string
@@ -231,9 +231,9 @@ export type SharedNoteWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SharedNoteWhereInput | Prisma.SharedNoteWhereInput[]
   OR?: Prisma.SharedNoteWhereInput[]
   NOT?: Prisma.SharedNoteWhereInput | Prisma.SharedNoteWhereInput[]
-  noteId?: Prisma.StringFilter<"SharedNote"> | string
-  sharedById?: Prisma.StringFilter<"SharedNote"> | string
-  sharedWithId?: Prisma.StringFilter<"SharedNote"> | string
+  noteId?: Prisma.UuidFilter<"SharedNote"> | string
+  sharedById?: Prisma.UuidFilter<"SharedNote"> | string
+  sharedWithId?: Prisma.UuidFilter<"SharedNote"> | string
   permission?: Prisma.EnumPermissionFilter<"SharedNote"> | $Enums.Permission
   status?: Prisma.EnumShareStatusFilter<"SharedNote"> | $Enums.ShareStatus
   createdAt?: Prisma.DateTimeFilter<"SharedNote"> | Date | string
@@ -261,10 +261,10 @@ export type SharedNoteScalarWhereWithAggregatesInput = {
   AND?: Prisma.SharedNoteScalarWhereWithAggregatesInput | Prisma.SharedNoteScalarWhereWithAggregatesInput[]
   OR?: Prisma.SharedNoteScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SharedNoteScalarWhereWithAggregatesInput | Prisma.SharedNoteScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"SharedNote"> | string
-  noteId?: Prisma.StringWithAggregatesFilter<"SharedNote"> | string
-  sharedById?: Prisma.StringWithAggregatesFilter<"SharedNote"> | string
-  sharedWithId?: Prisma.StringWithAggregatesFilter<"SharedNote"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"SharedNote"> | string
+  noteId?: Prisma.UuidWithAggregatesFilter<"SharedNote"> | string
+  sharedById?: Prisma.UuidWithAggregatesFilter<"SharedNote"> | string
+  sharedWithId?: Prisma.UuidWithAggregatesFilter<"SharedNote"> | string
   permission?: Prisma.EnumPermissionWithAggregatesFilter<"SharedNote"> | $Enums.Permission
   status?: Prisma.EnumShareStatusWithAggregatesFilter<"SharedNote"> | $Enums.ShareStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SharedNote"> | Date | string
@@ -577,10 +577,10 @@ export type SharedNoteScalarWhereInput = {
   AND?: Prisma.SharedNoteScalarWhereInput | Prisma.SharedNoteScalarWhereInput[]
   OR?: Prisma.SharedNoteScalarWhereInput[]
   NOT?: Prisma.SharedNoteScalarWhereInput | Prisma.SharedNoteScalarWhereInput[]
-  id?: Prisma.StringFilter<"SharedNote"> | string
-  noteId?: Prisma.StringFilter<"SharedNote"> | string
-  sharedById?: Prisma.StringFilter<"SharedNote"> | string
-  sharedWithId?: Prisma.StringFilter<"SharedNote"> | string
+  id?: Prisma.UuidFilter<"SharedNote"> | string
+  noteId?: Prisma.UuidFilter<"SharedNote"> | string
+  sharedById?: Prisma.UuidFilter<"SharedNote"> | string
+  sharedWithId?: Prisma.UuidFilter<"SharedNote"> | string
   permission?: Prisma.EnumPermissionFilter<"SharedNote"> | $Enums.Permission
   status?: Prisma.EnumShareStatusFilter<"SharedNote"> | $Enums.ShareStatus
   createdAt?: Prisma.DateTimeFilter<"SharedNote"> | Date | string

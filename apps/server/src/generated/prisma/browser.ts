@@ -38,6 +38,11 @@ export type Task = Prisma.TaskModel
  */
 export type SharedNote = Prisma.SharedNoteModel
 /**
+ * Model UserIntegration
+ * 
+ */
+export type UserIntegration = Prisma.UserIntegrationModel
+/**
  * Model User
  * 
  */
@@ -67,8 +72,3 @@ export type MfaRecoveryCode = Prisma.MfaRecoveryCodeModel
  * 
  */
 export type UserAccount = Prisma.UserAccountModel
-/**
- * Model UserIntegration
- * 
- */
-export type UserIntegration = Prisma.UserIntegrationModel

@@ -1,7 +1,7 @@
 import { db, type DBClient } from "@/config/db.js";
 import { UnprocessableEntityError } from "@/utils/AppError.js";
 import type { INote } from "@packages/types/notes.js";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/generated/prisma/client.js";
 
 type Create = Pick<
     INote,

@@ -177,8 +177,8 @@ export type AuthChallengeWhereInput = {
   AND?: Prisma.AuthChallengeWhereInput | Prisma.AuthChallengeWhereInput[]
   OR?: Prisma.AuthChallengeWhereInput[]
   NOT?: Prisma.AuthChallengeWhereInput | Prisma.AuthChallengeWhereInput[]
-  id?: Prisma.StringFilter<"AuthChallenge"> | string
-  userID?: Prisma.StringFilter<"AuthChallenge"> | string
+  id?: Prisma.UuidFilter<"AuthChallenge"> | string
+  userID?: Prisma.UuidFilter<"AuthChallenge"> | string
   purpose?: Prisma.EnumAuthChallengePurposeFilter<"AuthChallenge"> | $Enums.AuthChallengePurpose
   tokenHash?: Prisma.StringFilter<"AuthChallenge"> | string
   createdAt?: Prisma.DateTimeFilter<"AuthChallenge"> | Date | string
@@ -200,7 +200,7 @@ export type AuthChallengeWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AuthChallengeWhereInput | Prisma.AuthChallengeWhereInput[]
   OR?: Prisma.AuthChallengeWhereInput[]
   NOT?: Prisma.AuthChallengeWhereInput | Prisma.AuthChallengeWhereInput[]
-  userID?: Prisma.StringFilter<"AuthChallenge"> | string
+  userID?: Prisma.UuidFilter<"AuthChallenge"> | string
   purpose?: Prisma.EnumAuthChallengePurposeFilter<"AuthChallenge"> | $Enums.AuthChallengePurpose
   createdAt?: Prisma.DateTimeFilter<"AuthChallenge"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -221,8 +221,8 @@ export type AuthChallengeScalarWhereWithAggregatesInput = {
   AND?: Prisma.AuthChallengeScalarWhereWithAggregatesInput | Prisma.AuthChallengeScalarWhereWithAggregatesInput[]
   OR?: Prisma.AuthChallengeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AuthChallengeScalarWhereWithAggregatesInput | Prisma.AuthChallengeScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"AuthChallenge"> | string
-  userID?: Prisma.StringWithAggregatesFilter<"AuthChallenge"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"AuthChallenge"> | string
+  userID?: Prisma.UuidWithAggregatesFilter<"AuthChallenge"> | string
   purpose?: Prisma.EnumAuthChallengePurposeWithAggregatesFilter<"AuthChallenge"> | $Enums.AuthChallengePurpose
   tokenHash?: Prisma.StringWithAggregatesFilter<"AuthChallenge"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AuthChallenge"> | Date | string
@@ -407,8 +407,8 @@ export type AuthChallengeScalarWhereInput = {
   AND?: Prisma.AuthChallengeScalarWhereInput | Prisma.AuthChallengeScalarWhereInput[]
   OR?: Prisma.AuthChallengeScalarWhereInput[]
   NOT?: Prisma.AuthChallengeScalarWhereInput | Prisma.AuthChallengeScalarWhereInput[]
-  id?: Prisma.StringFilter<"AuthChallenge"> | string
-  userID?: Prisma.StringFilter<"AuthChallenge"> | string
+  id?: Prisma.UuidFilter<"AuthChallenge"> | string
+  userID?: Prisma.UuidFilter<"AuthChallenge"> | string
   purpose?: Prisma.EnumAuthChallengePurposeFilter<"AuthChallenge"> | $Enums.AuthChallengePurpose
   tokenHash?: Prisma.StringFilter<"AuthChallenge"> | string
   createdAt?: Prisma.DateTimeFilter<"AuthChallenge"> | Date | string

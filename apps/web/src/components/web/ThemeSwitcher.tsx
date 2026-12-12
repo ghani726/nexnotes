@@ -1,6 +1,6 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
+import { DisplayIcon, MoonIcon, Sun2Icon } from "@solar-icons/react/linear";
 import { useEffect, useState } from "react";
 
 const ThemeSwitcher = ({
@@ -65,13 +65,13 @@ const ThemeSwitcher = ({
                     style={{ transform: `translateX(0%)` }}
                 ></div>
                 <button className={iconClass}>
-                    <Monitor size={20} />
+                    <DisplayIcon size={20}/>
                 </button>
                 <button className={iconClass}>
-                    <Sun size={20} />
+                    <Sun2Icon size={20}/>
                 </button>
                 <button className={iconClass}>
-                    <Moon size={20} />
+                    <MoonIcon size={20}/>
                 </button>
             </div>
         );
@@ -94,7 +94,7 @@ const ThemeSwitcher = ({
                     slider === 0 && "text-contrast font-semibold"
                 }`}
             >
-                <Monitor size={20} />
+                <DisplayIcon size={20} />
             </button>
             <button
                 suppressHydrationWarning={true}
@@ -104,7 +104,7 @@ const ThemeSwitcher = ({
                     slider === 1 && "text-contrast font-semibold"
                 }`}
             >
-                <Sun size={20} />
+                <Sun2Icon size={20} />
             </button>
             <button
                 suppressHydrationWarning={true}
@@ -114,7 +114,7 @@ const ThemeSwitcher = ({
                     slider === 2 && "text-contrast font-semibold"
                 }`}
             >
-                <Moon size={20} />
+                <MoonIcon size={20} />
             </button>
         </div>
     );

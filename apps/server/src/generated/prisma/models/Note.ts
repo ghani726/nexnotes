@@ -285,7 +285,7 @@ export type NoteWhereInput = {
   AND?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[]
   OR?: Prisma.NoteWhereInput[]
   NOT?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[]
-  id?: Prisma.StringFilter<"Note"> | string
+  id?: Prisma.UuidFilter<"Note"> | string
   title?: Prisma.StringFilter<"Note"> | string
   content?: Prisma.StringNullableFilter<"Note"> | string | null
   color?: Prisma.IntFilter<"Note"> | number
@@ -298,8 +298,8 @@ export type NoteWhereInput = {
   publicId?: Prisma.StringNullableFilter<"Note"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Note"> | Date | string
-  userID?: Prisma.StringFilter<"Note"> | string
-  collectionID?: Prisma.StringNullableFilter<"Note"> | string | null
+  userID?: Prisma.UuidFilter<"Note"> | string
+  collectionID?: Prisma.UuidNullableFilter<"Note"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   collection?: Prisma.XOR<Prisma.CollectionNullableScalarRelationFilter, Prisma.CollectionWhereInput> | null
   tasks?: Prisma.TaskListRelationFilter
@@ -345,8 +345,8 @@ export type NoteWhereUniqueInput = Prisma.AtLeast<{
   isPublic?: Prisma.BoolFilter<"Note"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Note"> | Date | string
-  userID?: Prisma.StringFilter<"Note"> | string
-  collectionID?: Prisma.StringNullableFilter<"Note"> | string | null
+  userID?: Prisma.UuidFilter<"Note"> | string
+  collectionID?: Prisma.UuidNullableFilter<"Note"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   collection?: Prisma.XOR<Prisma.CollectionNullableScalarRelationFilter, Prisma.CollectionWhereInput> | null
   tasks?: Prisma.TaskListRelationFilter
@@ -380,7 +380,7 @@ export type NoteScalarWhereWithAggregatesInput = {
   AND?: Prisma.NoteScalarWhereWithAggregatesInput | Prisma.NoteScalarWhereWithAggregatesInput[]
   OR?: Prisma.NoteScalarWhereWithAggregatesInput[]
   NOT?: Prisma.NoteScalarWhereWithAggregatesInput | Prisma.NoteScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"Note"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"Note"> | string
   title?: Prisma.StringWithAggregatesFilter<"Note"> | string
   content?: Prisma.StringNullableWithAggregatesFilter<"Note"> | string | null
   color?: Prisma.IntWithAggregatesFilter<"Note"> | number
@@ -393,8 +393,8 @@ export type NoteScalarWhereWithAggregatesInput = {
   publicId?: Prisma.StringNullableWithAggregatesFilter<"Note"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Note"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Note"> | Date | string
-  userID?: Prisma.StringWithAggregatesFilter<"Note"> | string
-  collectionID?: Prisma.StringNullableWithAggregatesFilter<"Note"> | string | null
+  userID?: Prisma.UuidWithAggregatesFilter<"Note"> | string
+  collectionID?: Prisma.UuidNullableWithAggregatesFilter<"Note"> | string | null
 }
 
 export type NoteCreateInput = {
@@ -807,7 +807,7 @@ export type NoteScalarWhereInput = {
   AND?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
   OR?: Prisma.NoteScalarWhereInput[]
   NOT?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
-  id?: Prisma.StringFilter<"Note"> | string
+  id?: Prisma.UuidFilter<"Note"> | string
   title?: Prisma.StringFilter<"Note"> | string
   content?: Prisma.StringNullableFilter<"Note"> | string | null
   color?: Prisma.IntFilter<"Note"> | number
@@ -820,8 +820,8 @@ export type NoteScalarWhereInput = {
   publicId?: Prisma.StringNullableFilter<"Note"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Note"> | Date | string
-  userID?: Prisma.StringFilter<"Note"> | string
-  collectionID?: Prisma.StringNullableFilter<"Note"> | string | null
+  userID?: Prisma.UuidFilter<"Note"> | string
+  collectionID?: Prisma.UuidNullableFilter<"Note"> | string | null
 }
 
 export type NoteCreateWithoutTasksInput = {

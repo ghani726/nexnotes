@@ -17,12 +17,6 @@ enum AuthProvider {
   MICROSOFT
 }
 
-enum IntegrationProvider {
-  GOOGLE_DRIVE
-  DROPBOX
-  ONEDRIVE
-}
-
 
 // =========================================================
 // ------------------------> TABLE <------------------------
@@ -31,7 +25,7 @@ enum IntegrationProvider {
 
 // 1. USERS MODEL
 model User {
-  id              String   @id @default(uuid())
+  id              String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
   email           String   @unique
   userName        String?  @unique
   fullName        String?
@@ -57,9 +51,10 @@ model User {
 
 // 2. SESSIONS MODEL
 model Session {
-  id        String   @id @default(uuid())
-  userID    String
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userID    String   @db.Uuid
   token     String   @unique // Stores the SHA-512 Hash of actual token
+  isPermanent Boolean @default(false)
   deviceInfo   Json?    // <-- Stores your device info object
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt @default(now())
@@ -69,8 +64,8 @@ model Session {
 
 // 3. AuthChallenges model
 model AuthChallenge {
-  id        String               @id @default(uuid())
-  userID    String
+  id        String               @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userID    String               @db.Uuid
 
   purpose   AuthChallengePurpose
   tokenHash String               @unique
@@ -85,8 +80,8 @@ model AuthChallenge {
 // 4. MFA Factor
 
 model MfaFactor {
-  id              String    @id @default(uuid())
-  userID          String    @unique
+  id              String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userID          String    @unique @db.Uuid
 
   secretEncrypted String
   confirmedAt     DateTime?
@@ -102,8 +97,8 @@ model MfaFactor {
 
 // 5. MFA Recovery Codes
 model MfaRecoveryCode {
-  id          String    @id @default(uuid())
-  mfaFactorId String
+  id          String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  mfaFactorId String    @db.Uuid
 
   codeHash    String    @unique
   usedAt      DateTime?
@@ -118,8 +113,8 @@ model MfaRecoveryCode {
 
 // 6. Account like Google, Apple, exact
 model UserAccount {
-  id                String   @id @default(uuid())
-  userID            String
+  id                String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userID            String   @db.Uuid
   provider          AuthProvider
   providerAccountId String   
   createdAt         DateTime @default(now()) 
@@ -128,26 +123,4 @@ model UserAccount {
 
   @@unique([provider, providerAccountId])
   @@index([userID])
-}
-
-
-// 7. USER INTEGRATIONS MODEL
-model UserIntegration {
-  id           String    @id @default(uuid())
-  userID       String
-  provider     IntegrationProvider       // 1 = Google Drive, 2 = Dropbox, etc.
-
-  accessToken  String    // Encrypted OAuth access token
-  refreshToken String?   // Encrypted OAuth refresh token
-  expiresAt    DateTime?
-  scopes       Json      @default("[]") // Permissions granted by the user
-
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-
-  // Relations
-  user         User      @relation(fields: [userID], references: [id], onDelete: Cascade)
-
-  // Constraints
-  @@unique([userID, provider])
 }

@@ -177,8 +177,8 @@ export type UserAccountWhereInput = {
   AND?: Prisma.UserAccountWhereInput | Prisma.UserAccountWhereInput[]
   OR?: Prisma.UserAccountWhereInput[]
   NOT?: Prisma.UserAccountWhereInput | Prisma.UserAccountWhereInput[]
-  id?: Prisma.StringFilter<"UserAccount"> | string
-  userID?: Prisma.StringFilter<"UserAccount"> | string
+  id?: Prisma.UuidFilter<"UserAccount"> | string
+  userID?: Prisma.UuidFilter<"UserAccount"> | string
   provider?: Prisma.EnumAuthProviderFilter<"UserAccount"> | $Enums.AuthProvider
   providerAccountId?: Prisma.StringFilter<"UserAccount"> | string
   createdAt?: Prisma.DateTimeFilter<"UserAccount"> | Date | string
@@ -200,7 +200,7 @@ export type UserAccountWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UserAccountWhereInput | Prisma.UserAccountWhereInput[]
   OR?: Prisma.UserAccountWhereInput[]
   NOT?: Prisma.UserAccountWhereInput | Prisma.UserAccountWhereInput[]
-  userID?: Prisma.StringFilter<"UserAccount"> | string
+  userID?: Prisma.UuidFilter<"UserAccount"> | string
   provider?: Prisma.EnumAuthProviderFilter<"UserAccount"> | $Enums.AuthProvider
   providerAccountId?: Prisma.StringFilter<"UserAccount"> | string
   createdAt?: Prisma.DateTimeFilter<"UserAccount"> | Date | string
@@ -222,8 +222,8 @@ export type UserAccountScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserAccountScalarWhereWithAggregatesInput | Prisma.UserAccountScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserAccountScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserAccountScalarWhereWithAggregatesInput | Prisma.UserAccountScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"UserAccount"> | string
-  userID?: Prisma.StringWithAggregatesFilter<"UserAccount"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"UserAccount"> | string
+  userID?: Prisma.UuidWithAggregatesFilter<"UserAccount"> | string
   provider?: Prisma.EnumAuthProviderWithAggregatesFilter<"UserAccount"> | $Enums.AuthProvider
   providerAccountId?: Prisma.StringWithAggregatesFilter<"UserAccount"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserAccount"> | Date | string
@@ -413,8 +413,8 @@ export type UserAccountScalarWhereInput = {
   AND?: Prisma.UserAccountScalarWhereInput | Prisma.UserAccountScalarWhereInput[]
   OR?: Prisma.UserAccountScalarWhereInput[]
   NOT?: Prisma.UserAccountScalarWhereInput | Prisma.UserAccountScalarWhereInput[]
-  id?: Prisma.StringFilter<"UserAccount"> | string
-  userID?: Prisma.StringFilter<"UserAccount"> | string
+  id?: Prisma.UuidFilter<"UserAccount"> | string
+  userID?: Prisma.UuidFilter<"UserAccount"> | string
   provider?: Prisma.EnumAuthProviderFilter<"UserAccount"> | $Enums.AuthProvider
   providerAccountId?: Prisma.StringFilter<"UserAccount"> | string
   createdAt?: Prisma.DateTimeFilter<"UserAccount"> | Date | string

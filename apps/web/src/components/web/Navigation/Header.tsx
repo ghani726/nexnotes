@@ -1,6 +1,6 @@
 import Button from "@/components/common/Button";
 import ThemeSwitcher from "@/components/web/ThemeSwitcher";
-import { Menu } from "lucide-react";
+import { Widget3Icon } from "@solar-icons/react/linear";
 import Link from "next/link";
 // import { useState } from "react";
 
@@ -41,7 +41,7 @@ const Header = () => {
                         className="sm:hidden h-10"
                         type="Secondary"
                     >
-                        <Menu size={20}></Menu>
+                        <Widget3Icon size={20}></Widget3Icon>
                     </Button>
                 </div>
             </div>

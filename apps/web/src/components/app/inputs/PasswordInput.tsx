@@ -1,7 +1,7 @@
 "use client";
 
 import HandleOutsideClick from "@/utils/HandleOutsideClick";
-import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
+import { EyeIcon, EyeOffIcon, LockIcon, ShieldCheckIcon } from "@solar-icons/react/linear";
 import { useState } from "react";
 
 const PasswordInput = ({
@@ -60,21 +60,21 @@ const PasswordInput = ({
                     onChange={(e) => setPassword(e.target.value)}
                 />
                 {type === "simple" ? (
-                    <Lock
+                    <LockIcon
                         size={20}
                         className={`input-box-icon ${hasPasswordError && "input-box-label-error"}`}
-                    ></Lock>
+                    ></LockIcon>
                 ) : (
-                    <ShieldCheck
+                    <ShieldCheckIcon
                         size={20}
                         className={`input-box-icon ${hasPasswordError && "input-box-label-error"}`}
-                    ></ShieldCheck>
+                    ></ShieldCheckIcon>
                 )}
                 <button
                     className={`input-box-icon-password ${hasPasswordError && "input-box-label-error"}`}
                     onClick={() => setPasswordHidden((prev) => !prev)}
                 >
-                    {passwordHidden ? <Eye size={20} /> : <EyeOff size={20} />}
+                    {passwordHidden ? <EyeIcon size={20} /> : <EyeOffIcon size={20} />}
                 </button>
                 <label
                     htmlFor={`${label}Input`}

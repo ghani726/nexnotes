@@ -229,11 +229,11 @@ export type CollectionWhereInput = {
   AND?: Prisma.CollectionWhereInput | Prisma.CollectionWhereInput[]
   OR?: Prisma.CollectionWhereInput[]
   NOT?: Prisma.CollectionWhereInput | Prisma.CollectionWhereInput[]
-  id?: Prisma.StringFilter<"Collection"> | string
+  id?: Prisma.UuidFilter<"Collection"> | string
   name?: Prisma.StringFilter<"Collection"> | string
   color?: Prisma.IntFilter<"Collection"> | number
   icon?: Prisma.IntFilter<"Collection"> | number
-  userID?: Prisma.StringFilter<"Collection"> | string
+  userID?: Prisma.UuidFilter<"Collection"> | string
   createdAt?: Prisma.DateTimeFilter<"Collection"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Collection"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -260,7 +260,7 @@ export type CollectionWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Collection"> | string
   color?: Prisma.IntFilter<"Collection"> | number
   icon?: Prisma.IntFilter<"Collection"> | number
-  userID?: Prisma.StringFilter<"Collection"> | string
+  userID?: Prisma.UuidFilter<"Collection"> | string
   createdAt?: Prisma.DateTimeFilter<"Collection"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Collection"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -286,11 +286,11 @@ export type CollectionScalarWhereWithAggregatesInput = {
   AND?: Prisma.CollectionScalarWhereWithAggregatesInput | Prisma.CollectionScalarWhereWithAggregatesInput[]
   OR?: Prisma.CollectionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CollectionScalarWhereWithAggregatesInput | Prisma.CollectionScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"Collection"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"Collection"> | string
   name?: Prisma.StringWithAggregatesFilter<"Collection"> | string
   color?: Prisma.IntWithAggregatesFilter<"Collection"> | number
   icon?: Prisma.IntWithAggregatesFilter<"Collection"> | number
-  userID?: Prisma.StringWithAggregatesFilter<"Collection"> | string
+  userID?: Prisma.UuidWithAggregatesFilter<"Collection"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Collection"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Collection"> | Date | string
 }
@@ -603,11 +603,11 @@ export type CollectionScalarWhereInput = {
   AND?: Prisma.CollectionScalarWhereInput | Prisma.CollectionScalarWhereInput[]
   OR?: Prisma.CollectionScalarWhereInput[]
   NOT?: Prisma.CollectionScalarWhereInput | Prisma.CollectionScalarWhereInput[]
-  id?: Prisma.StringFilter<"Collection"> | string
+  id?: Prisma.UuidFilter<"Collection"> | string
   name?: Prisma.StringFilter<"Collection"> | string
   color?: Prisma.IntFilter<"Collection"> | number
   icon?: Prisma.IntFilter<"Collection"> | number
-  userID?: Prisma.StringFilter<"Collection"> | string
+  userID?: Prisma.UuidFilter<"Collection"> | string
   createdAt?: Prisma.DateTimeFilter<"Collection"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Collection"> | Date | string
 }

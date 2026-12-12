@@ -1,7 +1,7 @@
 "use client";
 
 import HandleOutsideClick from "@/utils/HandleOutsideClick";
-import { AtSign, Mail } from "lucide-react";
+import { LetterIcon, MentionCircleIcon } from "@solar-icons/react/linear";
 import { useState } from "react";
 
 const UsernameOrEmailInput = ({
@@ -61,17 +61,17 @@ const UsernameOrEmailInput = ({
     const showIcon = () => {
         if (type === "email")
             return (
-                <Mail
+                <LetterIcon
                     size={20}
                     className={`input-box-icon ${(isClicked || validate) && validateFirstField() && "input-box-icon-error"}`}
-                ></Mail>
+                ></LetterIcon>
             );
         else
             return (
-                <AtSign
+                <MentionCircleIcon
                     size={20}
                     className={`input-box-icon ${(isClicked || validate) && validateFirstField() && "input-box-icon-error"}`}
-                ></AtSign>
+                ></MentionCircleIcon>
             );
     };
 

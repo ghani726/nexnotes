@@ -7,7 +7,7 @@ import deviceInfo from "@/middlewares/deviceInfo.js";
 import requireSecret from "@/middlewares/requireSecret.js";
 import MainRoute from "@/routes.js";
 import error from "@/middlewares/error.js";
-
+import startServer from "@/server.js";
 const app = express();
 
 app.use(express.json());
@@ -26,4 +26,6 @@ app.use(deviceInfo as RequestHandler);
 app.use("/api/v1", MainRoute);
 app.use(error);
 
-export default app;
+startServer(app)
+
+export default app

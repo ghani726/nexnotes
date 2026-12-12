@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Script from "next/script";
 import { Toaster } from "react-hot-toast";
+import env from "@/config/env";
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://nexnotes.com"),
+    metadataBase: new URL(env.Frontend_URL),
     title: {
         default: "NexNotes - A Notes App",
         template: "%s | NexNotes",

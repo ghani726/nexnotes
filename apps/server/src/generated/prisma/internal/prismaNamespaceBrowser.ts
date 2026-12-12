@@ -55,13 +55,13 @@ export const ModelName = {
   Note: 'Note',
   Task: 'Task',
   SharedNote: 'SharedNote',
+  UserIntegration: 'UserIntegration',
   User: 'User',
   Session: 'Session',
   AuthChallenge: 'AuthChallenge',
   MfaFactor: 'MfaFactor',
   MfaRecoveryCode: 'MfaRecoveryCode',
-  UserAccount: 'UserAccount',
-  UserIntegration: 'UserIntegration'
+  UserAccount: 'UserAccount'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -143,6 +143,21 @@ export const SharedNoteScalarFieldEnum = {
 export type SharedNoteScalarFieldEnum = (typeof SharedNoteScalarFieldEnum)[keyof typeof SharedNoteScalarFieldEnum]
 
 
+export const UserIntegrationScalarFieldEnum = {
+  id: 'id',
+  userID: 'userID',
+  provider: 'provider',
+  accessToken: 'accessToken',
+  refreshToken: 'refreshToken',
+  expiresAt: 'expiresAt',
+  scopes: 'scopes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserIntegrationScalarFieldEnum = (typeof UserIntegrationScalarFieldEnum)[keyof typeof UserIntegrationScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
@@ -162,6 +177,7 @@ export const SessionScalarFieldEnum = {
   id: 'id',
   userID: 'userID',
   token: 'token',
+  isPermanent: 'isPermanent',
   deviceInfo: 'deviceInfo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -216,21 +232,6 @@ export const UserAccountScalarFieldEnum = {
 export type UserAccountScalarFieldEnum = (typeof UserAccountScalarFieldEnum)[keyof typeof UserAccountScalarFieldEnum]
 
 
-export const UserIntegrationScalarFieldEnum = {
-  id: 'id',
-  userID: 'userID',
-  provider: 'provider',
-  accessToken: 'accessToken',
-  refreshToken: 'refreshToken',
-  expiresAt: 'expiresAt',
-  scopes: 'scopes',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type UserIntegrationScalarFieldEnum = (typeof UserIntegrationScalarFieldEnum)[keyof typeof UserIntegrationScalarFieldEnum]
-
-
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -239,19 +240,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

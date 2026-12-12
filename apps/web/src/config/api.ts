@@ -1,7 +1,5 @@
 import env from "@/config/env";
 import axios from "axios";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 
 const api = axios.create({
     baseURL: env.BackEnd_URL,
@@ -28,11 +26,6 @@ api.interceptors.response.use(
         ) {
             errorMessage = "No internet connection. Try again later.";
         } else errorMessage = err?.response?.data?.message || err.message;
-
-        if (err?.response?.status === 401) {
-            const cookieStore = await cookies();
-            cookieStore.delete("token");
-        }
 
         return {
             data: err?.response?.data || {

@@ -18,7 +18,6 @@ const Create = async (req: IRequest, res: Response) => {
     // 2. Send response
     return res.status(201).json({
         success: true,
-        status: 201,
         message: "Note created successfully.",
         data: {
             noteTitle: note.title,
