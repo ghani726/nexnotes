@@ -4,16 +4,18 @@ import Button from "@/components/common/Button";
 import ThemeSwitcher from "@/components/web/ThemeSwitcher";
 import Logout from "@/utils/Logout";
 import {
-    Trash,
-    Users2,
-    CheckCircle2,
-    UserRound,
-    Notebook,
-    Menu,
-    Archive,
-    LogOut,
-    HelpCircle,
-} from "lucide-react";
+    ArchiveDownMinimalisticIcon,
+    ChatRoundQuestionMarkIcon,
+    CheckCircleIcon,
+    LogoutIcon,
+    NotebookIcon,
+    PanelLeftCloseIcon,
+    PanelLeftOpenIcon,
+    TrashBinTrashIcon,
+    UserCircleIcon,
+    UsersGroupRoundedIcon,
+} from "@solar-icons/react/linear";
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -48,7 +50,12 @@ const Sidebar = () => {
         {
             to: "/app",
             number: 0,
-            icon: <Notebook className={iconClass} size={iconSize}></Notebook>,
+            icon: (
+                <NotebookIcon
+                    className={iconClass}
+                    size={iconSize}
+                ></NotebookIcon>
+            ),
             name: "Notes",
         },
         {
@@ -56,35 +63,55 @@ const Sidebar = () => {
             number: 1,
 
             icon: (
-                <CheckCircle2
+                <CheckCircleIcon
                     className={iconClass}
                     size={iconSize}
-                ></CheckCircle2>
+                ></CheckCircleIcon>
             ),
             name: "Tasks",
         },
         {
             to: "/app/shared",
             number: 2,
-            icon: <Users2 className={iconClass} size={iconSize}></Users2>,
+            icon: (
+                <UsersGroupRoundedIcon
+                    className={iconClass}
+                    size={iconSize}
+                ></UsersGroupRoundedIcon>
+            ),
             name: "Shared",
         },
         {
             to: "/app/trash",
             number: 3,
-            icon: <Trash className={iconClass} size={iconSize}></Trash>,
+            icon: (
+                <TrashBinTrashIcon
+                    className={iconClass}
+                    size={iconSize}
+                ></TrashBinTrashIcon>
+            ),
             name: "Trash",
         },
         {
             to: "/app/archived",
             number: 4,
-            icon: <Archive className={iconClass} size={iconSize}></Archive>,
+            icon: (
+                <ArchiveDownMinimalisticIcon
+                    className={iconClass}
+                    size={iconSize}
+                ></ArchiveDownMinimalisticIcon>
+            ),
             name: "Archived",
         },
         {
             to: "/app/you",
             number: 5,
-            icon: <UserRound className={iconClass} size={iconSize}></UserRound>,
+            icon: (
+                <UserCircleIcon
+                    className={iconClass}
+                    size={iconSize}
+                ></UserCircleIcon>
+            ),
             name: "You",
         },
     ];
@@ -104,10 +131,14 @@ const Sidebar = () => {
                 isSquare={hide}
                 onClick={() => setHide((prev) => !prev)}
             >
-                <Menu></Menu>
+                {hide ? (
+                    <PanelLeftOpenIcon></PanelLeftOpenIcon>
+                ) : (
+                    <PanelLeftCloseIcon></PanelLeftCloseIcon>
+                )}
                 {!hide && <p className="">Close</p>}
             </Button>
-            
+
             {/* Main Navigation */}
             <nav className={navClass}>
                 <div
@@ -145,7 +176,9 @@ const Sidebar = () => {
                     href={"/guide"}
                     className={navElementClass(9)}
                 >
-                    <HelpCircle size={iconSize}></HelpCircle>
+                    <ChatRoundQuestionMarkIcon
+                        size={iconSize}
+                    ></ChatRoundQuestionMarkIcon>
                     <p className={labelClass}>Help</p>
                 </Link>
                 <button
@@ -153,7 +186,7 @@ const Sidebar = () => {
                     onClick={() => Logout(router, true)}
                     className={`${navElementClass(9)} hover:text-status-error-text hover:bg-status-error-subtle`}
                 >
-                    <LogOut size={iconSize}></LogOut>
+                    <LogoutIcon size={iconSize}></LogoutIcon>
                     <p className={labelClass}>Logout</p>
                 </button>
             </nav>
