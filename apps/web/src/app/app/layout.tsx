@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { Refresh_Action } from "@/api/auth";
 import AuthProvider from "@/components/app/providers/Auth";
-import RefreshProvider from "@/components/app/providers/Refresh";
 import Sidebar from "@/components/app/navigation/Sidebar";
 import Navbar from "@/components/app/navigation/Navbar";
 
@@ -22,7 +21,6 @@ const AppLayout = async ({ children }: { children: ReactNode }) => {
 
     return (
         <AuthProvider user={res?.user}>
-            <RefreshProvider></RefreshProvider>
             <div className="flex h-dvh w-full">
                 <Sidebar></Sidebar>
                 {/* Main Content */}
