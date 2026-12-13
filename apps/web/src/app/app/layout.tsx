@@ -21,7 +21,7 @@ const AppLayout = async ({ children }: { children: ReactNode }) => {
     if (!res.success) redirect("/login");
 
     return (
-        <AuthProvider user={res?.user} accessToken={res?.data.token}>
+        <AuthProvider user={res?.user}>
             <RefreshProvider></RefreshProvider>
             <div className="flex h-dvh w-full">
                 <Sidebar></Sidebar>

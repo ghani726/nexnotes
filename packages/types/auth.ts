@@ -1,30 +1,26 @@
+import { AuthChallengePurpose } from "../../apps/server/src/generated/prisma/client";
+import { JsonValue } from "../../apps/server/src/generated/prisma/internal/prismaNamespaceBrowser";
+
 export interface IUser {
     id?: string;
+    fullName: string | null;
     email: string;
     userName?: string | null;
-    fullName?: string | null;
     password?: string | null;
     avatarUrl?: string | null;
-    isEmailVerified?: boolean;
-    isGoogleLinked?: boolean;
-    createdAt?: string | Date;
-    updatedAt?: string | Date;
+    emailVerified?: Date | string | null;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
 }
 
 export interface ISession {
     id?: string;
     userID: string;
     token: string;
-    deviceInfo?: IDevice;
-    expiresAt: string | Date;
+    isPermanent: boolean;
+    deviceInfo?: IDevice | JsonValue | null;
     createdAt?: string | Date;
-}
-
-export interface IToken {
-    id: string;
-    sessionID: string;
-    iat: number;
-    exp: number;
+    updatedAt?: string | Date;
 }
 
 export interface IDevice {
@@ -32,4 +28,13 @@ export interface IDevice {
     browser: string;
     os: string;
     device: string;
+    location: string;
+}
+
+export interface IAuthChallenge {
+    id: string;
+    userID: string
+    tokenHash: string;
+    purpose: AuthChallengePurpose;
+    createdAt?: Date | string;
 }

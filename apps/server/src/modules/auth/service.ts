@@ -1,10 +1,9 @@
 import { ConflictError, UnauthorizedError } from "@/utils/AppError.js";
 import { db, type DBClient } from "@/config/db.js";
-import env from "@/config/env.js";
-import type { ISession, IToken, IUser } from "@packages/types/auth.js";
+import type { ISession, IUser } from "@packages/types/auth.js";
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
-import { NotFoundError } from "@/utils/AppError.js";
+import { AuthChallengePurpose } from "@/generated/prisma/browser.js";
 
 interface IUserCheck {
     userName: string;
@@ -32,6 +31,23 @@ const FindUser = async (userID: string, client: DBClient = db) =>
 const DeleteUser = async (userID: string, client: DBClient = db) =>
     await client.user.delete({ where: { id: userID } });
 
+const userCheck = async (
+    { userName, email, isLogin }: IUserCheck,
+    client: DBClient = db,
+) => {
+    // 1. Find the user
+    const existingUser = await client.user.findFirst({
+        where: { OR: [{ email: email ?? "" }, { userName: userName ?? "" }] },
+    });
+
+    if (!existingUser && isLogin)
+        throw new UnauthorizedError("Invalid credentials.");
+    else if (existingUser && !isLogin)
+        throw new ConflictError(
+            "An account already exists with provided details.",
+        );
+    return existingUser;
+};
 // #endregion
 
 // #region => Session CRUD
@@ -44,7 +60,6 @@ const UpdateSession = async (
         sessionID: string;
         oldToken?: string;
         token: string;
-        expiresAt: string;
     },
     client: DBClient = db,
 ) =>
@@ -54,17 +69,11 @@ const UpdateSession = async (
             userID: newData.userID,
             ...(newData.oldToken && { token: newData.oldToken }),
         },
-        data: { token: newData.token, expiresAt: newData.expiresAt },
+        data: { token: newData.token },
     });
 
-const FindSession = async (
-    userID: string,
-    sessionID: string,
-    client: DBClient = db,
-) =>
-    await client.session.findUnique({
-        where: { id: sessionID, userID: userID },
-    });
+const FindSession = async (sessionID: string, client: DBClient = db) =>
+    await client.session.findUnique({ where: { id: sessionID } });
 
 const FindSessions = async (userID: string, client: DBClient = db) =>
     await client.session.findMany({ where: { userID: userID } });
@@ -80,33 +89,27 @@ const DeleteSessions = async (userID: string, client: DBClient = db) =>
 
 // #endregion
 
-const userCheck = async (
-    { userName, email, isLogin }: IUserCheck,
+// #region => AuthChallenges
+const CreateAuthChallenge = async (
+    newData: {
+        userID: string;
+        tokenHash: string;
+        purpose: AuthChallengePurpose;
+    },
     client: DBClient = db,
-) => {
-    // 1. Find the user
-    const existingUser = await client.user.findFirst({
-        where: {
-            OR: [{ email: email }, { userName: userName }],
-        },
-    });
+) => await client.authChallenge.create({ data: newData });
 
-    // 2. If register controller
-    if (existingUser && existingUser.email === email && !isLogin) {
-        throw new ConflictError("This email is already registered.");
-    } else if (existingUser && existingUser.userName === userName && !isLogin) {
-        throw new ConflictError(
-            "This username is already taken. Try something else.",
-        );
+const FindAuthChallenge = async (tokenHash: string, client: DBClient = db) =>
+    await client.authChallenge.findUnique({ where: { tokenHash } });
 
-        // 3. If login controller
-    } else if (!existingUser && isLogin) {
-        throw new NotFoundError("No user found with this email or username.");
-    }
+const DeleteAuthChallenge = async (
+    userID: string,
+    tokenHash: string,
+    client: DBClient = db,
+) => await client.authChallenge.delete({ where: { userID, tokenHash } });
+// #endregion
 
-    return existingUser;
-};
-
+// #region => Password & Token Hashing
 const HashPassword = async (value: string) => await bcrypt.hash(value, 12);
 
 const ComparePasswordHash = async (value: string, hash: string) =>
@@ -117,9 +120,10 @@ const HashToken = (token: string): string =>
 
 const CompareTokenHash = (token: string, hash: string): boolean =>
     HashToken(token) === hash;
+// #endregion
 
 const AuthService = {
-    userCheck,
+    // Password & Token
     HashPassword,
     ComparePasswordHash,
     HashToken,
@@ -130,6 +134,7 @@ const AuthService = {
     UpdateUser,
     FindUser,
     DeleteUser,
+    userCheck,
 
     // Session
     CreateSession,
@@ -138,6 +143,11 @@ const AuthService = {
     FindSessions,
     DeleteSession,
     DeleteSessions,
+
+    // AuthChallenges
+    CreateAuthChallenge,
+    FindAuthChallenge,
+    DeleteAuthChallenge,
 };
 
 export default AuthService;

@@ -1,9 +1,9 @@
 "use client";
 // import { Home, PieChart, Wallet, Ellipsis, Receipt } from "lucide-react";
-import { Users2, CheckCircle2, UserRound, Notebook } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CheckCircleIcon, NotebookIcon, UserCircleIcon, UsersGroupRoundedIcon } from "@solar-icons/react/linear";
 const Navbar = () => {
     const [slider, setSlider] = useState(0);
 
@@ -22,30 +22,30 @@ const Navbar = () => {
         {
             to: "/app",
             number: 0,
-            icon: <Notebook className={iconClass} size={iconSize}></Notebook>,
+            icon: <NotebookIcon className={iconClass} size={iconSize}></NotebookIcon>,
             name: "Notes",
         },
         {
             to: "/app/tasks",
             number: 1,
             icon: (
-                <CheckCircle2
+                <CheckCircleIcon
                     className={iconClass}
                     size={iconSize}
-                ></CheckCircle2>
+                ></CheckCircleIcon>
             ),
             name: "Tasks",
         },
         {
             to: "/app/shared",
             number: 2,
-            icon: <Users2 className={iconClass} size={iconSize}></Users2>,
+            icon: <UsersGroupRoundedIcon className={iconClass} size={iconSize}></UsersGroupRoundedIcon>,
             name: "Shared",
         },
         {
             to: "/app/you",
             number: 3,
-            icon: <UserRound className={iconClass} size={iconSize}></UserRound>,
+            icon: <UserCircleIcon className={iconClass} size={iconSize}></UserCircleIcon>,
             name: "You",
         },
     ];

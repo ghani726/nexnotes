@@ -46,7 +46,8 @@ export type IntegrationProvider = (typeof IntegrationProvider)[keyof typeof Inte
 export const AuthChallengePurpose = {
   MFA_LOGIN: 'MFA_LOGIN',
   PASSWORD_RESET: 'PASSWORD_RESET',
-  EMAIL_VERIFICATION: 'EMAIL_VERIFICATION'
+  EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
+  LOGOUT_ALL: 'LOGOUT_ALL'
 } as const
 
 export type AuthChallengePurpose = (typeof AuthChallengePurpose)[keyof typeof AuthChallengePurpose]

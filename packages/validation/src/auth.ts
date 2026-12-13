@@ -4,7 +4,7 @@ import {
     fullNameSchema,
     passwordSchema,
     userNameSchema,
-} from "./common.js";
+} from "./common.ts";
 
 export const registerSchema = z
     .object({
