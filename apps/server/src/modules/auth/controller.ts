@@ -14,6 +14,7 @@ interface IBody {
     email: string;
     userName: string;
     password: string;
+    remember?: boolean;
 }
 
 const Register = async (req: IRequest, res: Response) => {
@@ -40,30 +41,10 @@ const Register = async (req: IRequest, res: Response) => {
         password: hashedPassword,
     });
 
-    // 5. Generate a new email verification token
-    const token = crypto.randomBytes(64).toString("base64url");
-    const tokenHash = AuthService.HashToken(token);
-    await AuthService.CreateAuthChallenge({
-        userID: user.id!,
-        tokenHash: tokenHash,
-        purpose: "EMAIL_VERIFICATION",
-    });
+    // 5. Send email verification email
+    await AuthUtils.sendEmailVerificationEmail(user);
 
-    try {
-        // 6. Send email verification email
-        await AuthUtils.sendEmailVerificationEmail(
-            user.email,
-            token,
-            user.fullName ?? "User",
-        );
-    } catch (error) {
-        console.error(
-            `Error sending email verification email with user_id: ${user.id}\n`,
-            error,
-        );
-    }
-
-    // 7. Send response
+    // 6. Send response
     return res.status(201).json({
         success: true,
         message: "Account created successfully.",
@@ -71,7 +52,7 @@ const Register = async (req: IRequest, res: Response) => {
 };
 
 const Login = async (req: IRequest, res: Response) => {
-    const { email, userName, password } = req.body as IBody;
+    const { email, userName, password, remember } = req.body as IBody;
 
     // 1. Validate the email using external API
     const isDisposable = await AuthUtils.emailCheck(email);
@@ -99,7 +80,42 @@ const Login = async (req: IRequest, res: Response) => {
             "Invalid details. Please provide correct ones.",
         );
 
-    // 9. Send response
+    // 5. If email is not verified, run this block
+    if (!user?.emailVerified) {
+        // 5.1 Delete any existing email verification challenges for the user
+        await AuthService.DeleteAuthChallenges(user!.id, "EMAIL_VERIFICATION");
+
+        // 5.2 Send a new email verification email
+        await AuthUtils.sendEmailVerificationEmail(user!);
+
+        // 5.3 Return error to the user
+        throw new UnauthorizedError(
+            "Your email is not verified. Please check your inbox for the verification email link to verify your email.",
+            "EMAIL_NOT_VERIFIED",
+        );
+    }
+
+    // 6. Create a new session for the user
+    const token = crypto.randomBytes(64).toString("hex");
+    const tokenHash = AuthService.HashToken(token);
+    const session = await AuthService.CreateSession({
+        userID: user!.id,
+        token: tokenHash,
+        isPermanent: remember ?? false,
+        deviceInfo: req.deviceInfo,
+    });
+    const sessionToken = `${session.id}.${token}`;
+
+    // 7. Set the token in the cookie
+    res.cookie("__Host-nn_session", sessionToken, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "lax",
+        path: "/",
+        ...(remember && { maxAge: 30 * 24 * 60 * 60 * 1000 }),
+    });
+
+    // 8. Send response
     return res.status(200).json({
         success: true,
         message: "Signed in successfully.",
@@ -149,12 +165,23 @@ const LogoutAll = async (req: IRequest, res: Response) => {
     });
 };
 
-const VerifyToken = async (req: Request, res: Response) => {
-    const { token } = req.body as { token: string };
-    // AuthService.VerifyToken(token);
+const Auth_Me = async (req: IRequest, res: Response) => {
+    // 1. Get User from middleware
+    const user = req.user;
+
+    // 2. Send response
+    res.setHeader("Cache-Control", "private, no-store"); // Prevent caching of sensitive user data
     return res.status(200).json({
         success: true,
-        message: "Token is valid.",
+        message: "Authenticated successfully.",
+        data: {
+            user: {
+                fullName: user.fullName,
+                email: user.email,
+                userName: user.userName,
+                avatarUrl: user.avatarUrl,
+            },
+        },
     });
 };
 
@@ -227,8 +254,8 @@ const AuthController = {
     Login,
     Logout,
     LogoutAll,
-    VerifyToken,
     VerifyEmail,
+    Auth_Me,
 };
 
 export default AuthController;

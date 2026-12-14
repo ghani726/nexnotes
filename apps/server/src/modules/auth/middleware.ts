@@ -37,7 +37,7 @@ const Register = async (req: Request, res: Response, next: NextFunction) => {
 const Login = async (req: Request, res: Response, next: NextFunction) => {
     // 1. Destructure data from response body
     const { email, userName, password }: Record<string, string> = req.body;
-    
+
     // 2. If both are not provided, return error
     if (!email?.trim() && !userName?.trim()) {
         throw new NotFoundError("Email or Username is required.");

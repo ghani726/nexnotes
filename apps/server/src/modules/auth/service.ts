@@ -102,11 +102,29 @@ const CreateAuthChallenge = async (
 const FindAuthChallenge = async (tokenHash: string, client: DBClient = db) =>
     await client.authChallenge.findUnique({ where: { tokenHash } });
 
+const FindAuthChallenges = async (
+    userID: string,
+    purpose: AuthChallengePurpose,
+    client: DBClient = db,
+) =>
+    await client.authChallenge.findMany({
+        where: { userID, ...(purpose && { purpose }) },
+    });
+
 const DeleteAuthChallenge = async (
     userID: string,
     tokenHash: string,
     client: DBClient = db,
 ) => await client.authChallenge.delete({ where: { userID, tokenHash } });
+
+const DeleteAuthChallenges = async (
+    userID: string,
+    purpose: AuthChallengePurpose,
+    client: DBClient = db,
+) =>
+    await client.authChallenge.deleteMany({
+        where: { userID, ...(purpose && { purpose }) },
+    });
 // #endregion
 
 // #region => Password & Token Hashing
@@ -147,7 +165,9 @@ const AuthService = {
     // AuthChallenges
     CreateAuthChallenge,
     FindAuthChallenge,
+    FindAuthChallenges,
     DeleteAuthChallenge,
+    DeleteAuthChallenges,
 };
 
 export default AuthService;

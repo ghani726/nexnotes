@@ -1,13 +1,20 @@
 import { sendEmail } from "@/config/resend.js";
+import AuthService from "@/modules/auth/service.js";
+import { IUser } from "@packages/types/auth.js";
+import crypto from "node:crypto";
 
 const escapeHtml = (value: string) =>
-    value.replace(/[&<>"']/g, (char) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-    })[char]!);
+    value.replace(
+        /[&<>"']/g,
+        (char) =>
+            ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+            })[char]!,
+    );
 
 const emailCheck = async (email: string) => {
     try {
@@ -26,9 +33,23 @@ const emailCheck = async (email: string) => {
     }
 };
 
-const sendEmailVerificationEmail = async (email: string, token: string, fullName: string) => {
+const sendEmailVerificationEmail = async (user: IUser) => {
+    // 1. Generate a new email verification token
+    const token = crypto.randomBytes(64).toString("base64url");
+
+    // 2. Hash the token
+    const tokenHash = AuthService.HashToken(token);
+
+    // 3. Save the token hash in the database
+    await AuthService.CreateAuthChallenge({
+        userID: user.id!,
+        tokenHash: tokenHash,
+        purpose: "EMAIL_VERIFICATION",
+    });
+
+    // 4. Email content and link
     const verificationLink = `${process.env.FRONTEND_URL}/verify-email?token=${token}`;
-    const safeFullName = escapeHtml(fullName);
+    const safeFullName = escapeHtml(user.fullName ?? "User");
     const emailContent = `<!doctype html>
 <html lang="en">
     <head>
@@ -46,7 +67,7 @@ const sendEmailVerificationEmail = async (email: string, token: string, fullName
             font-family: Arial, Helvetica, sans-serif;
         "
     >
-        <!-- Preheader -->
+        <!-- Pre-header -->
         <div
             style="
                 display: none;
@@ -303,17 +324,25 @@ const sendEmailVerificationEmail = async (email: string, token: string, fullName
     </body>
 </html>
 `;
-    await sendEmail({
-        to: email,
-        subject: "Verify Your Email",
-        html: emailContent,
-    });
-};
 
+    // 5. Send the email
+    try {
+        await sendEmail({
+            to: user.email,
+            subject: "Verify Your Email",
+            html: emailContent,
+        });
+    } catch (error) {
+        console.error(
+            `Error sending email verification email with user_id: ${user.id}\n`,
+            error,
+        );
+    }
+};
 
 const AuthUtils = {
     emailCheck,
-    sendEmailVerificationEmail
+    sendEmailVerificationEmail,
 };
 
 export default AuthUtils;
