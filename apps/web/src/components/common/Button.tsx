@@ -1,6 +1,7 @@
 "use client";
 
 import { LoaderIcon } from "@solar-icons/react/linear";
+import { redirect, useRouter } from "next/navigation";
 import { ReactNode } from "react";
 
 const Button = ({
@@ -14,6 +15,8 @@ const Button = ({
     showBorder = false,
     className,
     isSquare = false,
+    redirectIt,
+    href,
     children,
 }: {
     onClick?: () => void;
@@ -26,6 +29,8 @@ const Button = ({
     showBorder?: boolean;
     isSquare?: boolean;
     className?: string;
+    href?: string;
+    redirectIt?: boolean;
     children: ReactNode;
 }) => {
     const styles = [];
@@ -46,14 +51,23 @@ const Button = ({
     if (showBorder) styles.push("border-main");
     // if (isSquare) styles.push("px-0 aspect-square");
 
+    const router = useRouter();
+
     return (
         <button
             title={title}
-            onClick={() => onClick && onClick()}
+            onClick={() =>
+                href
+                    ? window.location.pathname === href
+                        ? window.location.reload()
+                        : redirectIt
+                          ? redirect(href ?? "/")
+                          : router.push(href ?? "/")
+                    : onClick && onClick()
+            }
             disabled={isSubmitting}
             className={`${styles.join(" ")} ${className ? className : ""}`}
         >
-            
             {isSubmitting && (
                 <LoaderIcon size={20} className="animate-spin"></LoaderIcon>
             )}

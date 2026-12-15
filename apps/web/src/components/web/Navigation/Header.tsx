@@ -17,7 +17,7 @@ const Header = () => {
                     <div className="hidden ms:flex">
                         <ThemeSwitcher></ThemeSwitcher>
                     </div>
-                    <Link href={"/login"}>
+                    <Link href={"/auth/login"}>
                         <Button
                             className="hidden sm:flex hover:bg-transparent bg-transparent"
                             size="S"
@@ -26,7 +26,7 @@ const Header = () => {
                             Sign in
                         </Button>
                     </Link>
-                    <Link href={"/register"}>
+                    <Link href={"/auth/register"}>
                         <Button
                             className="hidden sm:flex"
                             size="S"

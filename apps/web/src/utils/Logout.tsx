@@ -1,6 +1,6 @@
 import { Logout_Action } from "@/api/auth";
 import { AUTH_CHANNEL_NAME, type AuthMessage } from "@/config/auth";
-import useAuthStore from "@/stores/useAuthStore";
+import useDataStore from "@/stores/useDataStore";
 import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
 const Logout = async (
@@ -20,10 +20,7 @@ const Logout = async (
         return "Session ID is required for specific logout.";
 
     if (callServer) {
-        const token = useAuthStore.getState().accessToken;
-        if(!token) return "Access token is required for server logout.";
-        const data = await Logout_Action({
-            token,
+        const { data } = await Logout_Action({
             isSpecific,
             isAll,
             sessionID,
@@ -33,13 +30,13 @@ const Logout = async (
 
     const channel = new BroadcastChannel(AUTH_CHANNEL_NAME);
 
-    useAuthStore.getState().logout();
+    useDataStore.getState().logout();
 
     channel.postMessage({
         type: "LOGOUT",
     } satisfies AuthMessage);
 
-    router.replace("/login");
+    router.replace("/auth/login");
 };
 
 export default Logout;

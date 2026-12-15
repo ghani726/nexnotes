@@ -113,9 +113,9 @@ const FindAuthChallenges = async (
 
 const DeleteAuthChallenge = async (
     userID: string,
-    tokenHash: string,
+    id: string,
     client: DBClient = db,
-) => await client.authChallenge.delete({ where: { userID, tokenHash } });
+) => await client.authChallenge.delete({ where: { userID, id } });
 
 const DeleteAuthChallenges = async (
     userID: string,

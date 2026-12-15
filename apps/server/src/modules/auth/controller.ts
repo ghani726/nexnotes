@@ -17,7 +17,7 @@ interface IBody {
     remember?: boolean;
 }
 
-const Register = async (req: IRequest, res: Response) => {
+const Register = async (req: Request, res: Response) => {
     const { fullName, email, userName, password } = req.body as IBody;
 
     // 1. Validate the email using external API

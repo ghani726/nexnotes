@@ -85,7 +85,7 @@ const UsernameOrEmailInput = ({
                 <input
                     ref={obj?.ref || null}
                     id={label}
-                    type="text"
+                    type={type === "username" ? "text": "email"}
                     value={value}
                     onFocus={() => setIsClicked(true)}
                     onClick={() => {

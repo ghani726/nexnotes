@@ -5,14 +5,11 @@ import VerifyUser from "@/middlewares/verifyUser.js";
 
 const AuthRoutes = Router();
 
-AuthRoutes.post(
-    "/register",
-    AM.Register,
-    AC.Register as unknown as RequestHandler,
-);
+AuthRoutes.post("/register", AM.Register, AC.Register);
 AuthRoutes.post("/login", AM.Login, AC.Login as unknown as RequestHandler);
+AuthRoutes.post("/verify-email", AC.VerifyEmail);
 AuthRoutes.use(VerifyUser as unknown as RequestHandler);
-AuthRoutes.get("/me", AC.Auth_Me as unknown as RequestHandler );
+AuthRoutes.get("/me", AC.Auth_Me as unknown as RequestHandler);
 AuthRoutes.post("/logout", AC.Logout as unknown as RequestHandler);
 AuthRoutes.post("/logout/all", AC.LogoutAll as unknown as RequestHandler);
 

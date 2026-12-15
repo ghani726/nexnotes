@@ -48,7 +48,7 @@ const sendEmailVerificationEmail = async (user: IUser) => {
     });
 
     // 4. Email content and link
-    const verificationLink = `${process.env.FRONTEND_URL}/verify-email?token=${token}`;
+    const verificationLink = `${process.env.FRONTEND_URL}/auth/verify-email?token=${token}`;
     const safeFullName = escapeHtml(user.fullName ?? "User");
     const emailContent = `<!doctype html>
 <html lang="en">
@@ -237,9 +237,9 @@ const sendEmailVerificationEmail = async (user: IUser) => {
                                 <p
                                     style="
                                         margin: 0;
-                                        padding: 12px;
+                                        padding: 16px;
                                         background-color: #f2f0ff;
-                                        border-radius: 48px;
+                                        border-radius: 24px;
                                         color: #5d2bff;
                                         font-size: 12px;
                                         line-height: 1.6;

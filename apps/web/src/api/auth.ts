@@ -3,34 +3,28 @@
 import api from "@/config/api";
 
 export const Login_Action = async (newData: object) =>
-    (await api.post("/auth/login", newData)).data;
+    await api.post("/auth/login", newData);
 
 export const Register_Action = async (newData: object) =>
-    (await api.post("/auth/register", newData)).data;
+    await api.post("/auth/register", newData);
 
 export const Logout_Action = async ({
-    token,
     isSpecific,
     isAll,
     sessionID,
 }: {
-    token: string;
     isSpecific?: boolean;
     isAll?: boolean;
     sessionID?: string;
 }) => {
-
     const url = isAll
         ? "/auth/logout/all"
         : `/auth/logout?type=${isSpecific ? "specific" : "current"}`;
 
-    const { data } = await api.post(url, {
-        token: token,
+    return await api.post(url, {
         ...(isSpecific && { sessionID }),
     });
-
-    return data;
 };
 
-export const Auth_Me_Action = async () =>
-    (await api.get("/auth/me")).data;
+export const Verify_Email_Action = async (token: string) =>
+    await api.post("/auth/verify-email", { token });

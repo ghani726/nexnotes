@@ -1,4 +1,4 @@
-import LoginForm from "@/app/(auth)/login/form";
+import LoginForm from "@/app/auth/login/form";
 import ThemeSwitcher from "@/components/web/ThemeSwitcher";
 import env from "@/config/env";
 import { Metadata } from "next";
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Sign in on NexNotes",
         description: "Sign in to your NexNotes workspace.",
-        url: `${env.Frontend_URL}/login`,
+        url: `${env.Frontend_URL}/auth/login`,
         siteName: "NexNotes",
         images: [
             {

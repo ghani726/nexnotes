@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import type { IUser } from "@packages/types/auth";
-import useAuthStore from "@/stores/useAuthStore";
+import useDataStore from "@/stores/useDataStore";
 
 interface AuthProviderProps {
     children: ReactNode;
@@ -10,14 +10,13 @@ interface AuthProviderProps {
 }
 
 const AuthProvider = ({ children, user }: AuthProviderProps) => {
-    const setUser = useAuthStore((state) => state.setUser);
+    const setUser = useDataStore((state) => state.setUser);
 
     const [initialized, setInitialized] = useState(false);
 
     useEffect(() => {
         // Initialize Zustand.
         setUser(user);
-
         setInitialized(true); // eslint-disable-line
     }, [user, setUser]);
 

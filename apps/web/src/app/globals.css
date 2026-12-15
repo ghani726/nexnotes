@@ -318,8 +318,8 @@
   --status-success-text: var(--color-green-900);
 
   /* Error - Red */
-  --status-error: var(--color-red-300);
-  --status-error-hover: var(--color-red-400);
+  --status-error: var(--color-red-400);
+  --status-error-hover: var(--color-red-500);
   --status-error-subtle: var(--color-red-900);
   --status-error-subtle-hover: var(--color-red-950);
   --status-error-text: var(--color-red-800);
