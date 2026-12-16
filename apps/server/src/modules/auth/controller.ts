@@ -106,7 +106,10 @@ const Login = async (req: IRequest, res: Response) => {
     });
     const sessionToken = `${session.id}.${token}`;
 
-    // 7. Set the token in the cookie
+    // 7. Delete all the auth challenges of PASSWORD_RESET
+    await AuthService.DeleteAuthChallenges(user.id, "PASSWORD_RESET");
+
+    // 8. Set the token in the cookie
     res.cookie("__Host-nn_session", sessionToken, {
         httpOnly: true,
         secure: true,
@@ -115,7 +118,7 @@ const Login = async (req: IRequest, res: Response) => {
         ...(remember && { maxAge: 30 * 24 * 60 * 60 * 1000 }),
     });
 
-    // 8. Send response
+    // 9. Send response
     return res.status(200).json({
         success: true,
         message: "Signed in successfully.",
@@ -253,14 +256,24 @@ const VerifyEmail = async (req: Request, res: Response) => {
         (now.getTime() - challengeCreatedAt.getTime()) / 1000 / 60 / 60;
 
     // 6. If the challenge is expired, return error
-    if (diffInHours > 24)
+    if (diffInHours > 24) {
+        // 6.1 Delete the challenge
+        await AuthService.DeleteAuthChallenge(
+            authChallenge.userID,
+            authChallenge.id,
+        );
+
+        // 6.2 Throw error
         throw new UnauthorizedError(
             "Link has been expired. Please request a new one by logging in.",
             "The provided token has expired.",
         );
+    }
 
     // 7. Find the user associated with the challenge
     const user = await AuthService.FindUser({ id: authChallenge.userID });
+
+    // 8. If no user found, throw error
     if (!user)
         throw new UnauthorizedError(
             "Invalid or expired link. Please request a new one by logging in.",
@@ -268,7 +281,7 @@ const VerifyEmail = async (req: Request, res: Response) => {
         );
 
     await runTransaction(async (tx) => {
-        // 8. Update the user's emailVerified field to the current date
+        // 9. Update the user's emailVerified field to the current date
         await AuthService.UpdateUser(
             user.id,
             {
@@ -278,14 +291,89 @@ const VerifyEmail = async (req: Request, res: Response) => {
             tx,
         );
 
-        // 9. Delete the auth challenge
+        // 10. Delete the auth challenge
         await AuthService.DeleteAuthChallenge(user.id, authChallenge.id, tx);
     });
 
-    // 10. Send response
-    return res.status(200).json({
+    // 11. Send response
+    return res.status(201).json({
         success: true,
         message: "Email verified successfully.",
+    });
+};
+
+const ResetPassword = async (req: Request, res: Response) => {
+    const { token } = req.query;
+
+    // 1. Hash the token
+    const tokenHash = AuthService.HashToken(String(token));
+
+    // 2. Find the challenge with the tokenHash
+    const authChallenge = await AuthService.FindAuthChallenge(tokenHash);
+
+    // 3. If no challenge is found, return error
+    if (!authChallenge)
+        throw new UnauthorizedError(
+            "Invalid or expired link. Please request a new one.",
+            "The provided token does not match any existing auth challenge.",
+        );
+
+    // 4. If the challenge is found, check if it is expired (older than 15 minutes)
+    const challengeCreatedAt = new Date(authChallenge.createdAt);
+    const now = new Date();
+    const diffInMinutes =
+        (now.getTime() - challengeCreatedAt.getTime()) / 1000 / 60;
+
+    // 5. If the challenge is expired, return error
+    if (diffInMinutes > 15)
+        throw new UnauthorizedError(
+            "Link has been expired. Please request a new one.",
+            "The provided token has expired.",
+        );
+
+    // 6. Find the user associated with the challenge
+    const user = await AuthService.FindUser({ id: authChallenge.userID });
+
+    // 7. If user is not found, throw error
+    if (!user)
+        throw new UnauthorizedError(
+            "Invalid or expired link. Please request a new one.",
+            "The user associated with the provided token does not exist.",
+        );
+
+    // 8. If req is GET, return here
+    if (req.method === "GET")
+        return res.status(200).json({
+            success: true,
+            message: "Password reset link is valid.",
+        });
+
+    // 9. Hash the password
+    const { password } = req.body as { password: string };
+    const passwordHash = await AuthService.HashPassword(password);
+
+    await runTransaction(async (tx) => {
+        // 10. Update the user's password
+        await AuthService.UpdateUser(
+            user.id,
+            {
+                ...user,
+                password: passwordHash,
+            },
+            tx,
+        );
+
+        // 11. Delete all the auth challenges of PASSWORD_RESET
+        await AuthService.DeleteAuthChallenges(user.id, "PASSWORD_RESET", tx);
+
+        // 12. Delete all sessions
+        await AuthService.DeleteSessions(user.id);
+    });
+
+    // 13. Send response
+    return res.status(201).json({
+        success: true,
+        message: "Password reset successful.",
     });
 };
 
@@ -296,6 +384,7 @@ const AuthController = {
     LogoutAll,
     VerifyEmail,
     ForgotPassword,
+    ResetPassword,
     Auth_Me,
 };
 

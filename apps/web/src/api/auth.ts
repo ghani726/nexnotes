@@ -36,3 +36,11 @@ export const Verify_Email_Action = async (token: string) =>
 
 export const Forgot_Password_Action = async (email: string) =>
     await api.post("/auth/forgot-password", { email });
+
+export const Reset_Password_GET_Action = async (token: string) =>
+    await api.get(`/auth/reset-password?token=${token}`);
+
+export const Reset_Password_POST_Action = async (
+    token: string,
+    password: string,
+) => await api.post(`/auth/reset-password?token=${token}`, { password });

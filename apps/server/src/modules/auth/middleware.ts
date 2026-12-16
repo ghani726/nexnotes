@@ -1,4 +1,8 @@
-import { NotFoundError, UnprocessableEntityError } from "@/utils/AppError.js";
+import {
+    NotFoundError,
+    UnauthorizedError,
+    UnprocessableEntityError,
+} from "@/utils/AppError.js";
 import { registerSchema } from "@packages/validation/src/auth.js";
 import {
     emailSchema,
@@ -79,13 +83,42 @@ const ForgotPassword = (req: Request, res: Response, next: NextFunction) => {
         throw new UnprocessableEntityError(result.error?.issues[0].message);
 
     // 3. Let the request pass to the controller
-    next()
+    next();
+};
+
+const ResetPassword = (req: Request, res: Response, next: NextFunction) => {
+    const { token } = req.query;
+    
+    // 1. If token is not found, return error
+    if (typeof token !== "string" || !token) {
+        throw new UnprocessableEntityError("Invalid or missing reset token.");
+    }
+    
+    // 2. Validate the token format
+    const TOKEN_REGEX = /^[A-Za-z0-9_-]{86}$/;
+    if (!TOKEN_REGEX.test(token))
+        throw new UnauthorizedError("Invalid verification token.");
+    
+    // 3. If request is a POST request
+    if (req.method === "POST") {
+        const { password } = req.body as { password: string };
+        // 3.1 Validate Password
+        const result = passwordSchema.safeParse(password);
+
+        // 3.2 If not valid throw error
+        if (!result.success)
+            throw new UnprocessableEntityError(result.error?.issues[0].message);
+    }
+
+    // 4. Let the request pass to the controller
+    next();
 };
 
 const AuthMiddleware = {
     Register,
     Login,
-    ForgotPassword
+    ForgotPassword,
+    ResetPassword,
 };
 
 export default AuthMiddleware;
