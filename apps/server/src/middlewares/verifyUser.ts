@@ -74,7 +74,7 @@ const VerifyUser = async (req: IRequest, res: Response, next: NextFunction) => {
         throw new UnauthorizedError("Session expired.");
 
     // 7. Find user associated with the session
-    const user = await AuthService.FindUser(session.userID);
+    const user = await AuthService.FindUser({ id: session.userID });
     if (!user)
         throw new UnauthorizedError(
             "Your account no longer exists.",

@@ -8,6 +8,7 @@ const AuthRoutes = Router();
 AuthRoutes.post("/register", AM.Register, AC.Register);
 AuthRoutes.post("/login", AM.Login, AC.Login as unknown as RequestHandler);
 AuthRoutes.post("/verify-email", AC.VerifyEmail);
+AuthRoutes.post("/forgot-password", AM.ForgotPassword, AC.ForgotPassword);
 AuthRoutes.use(VerifyUser as unknown as RequestHandler);
 AuthRoutes.get("/me", AC.Auth_Me as unknown as RequestHandler);
 AuthRoutes.post("/logout", AC.Logout as unknown as RequestHandler);

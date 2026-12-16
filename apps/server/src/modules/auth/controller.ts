@@ -165,7 +165,7 @@ const LogoutAll = async (req: IRequest, res: Response) => {
     });
 };
 
-const Auth_Me = async (req: IRequest, res: Response) => {
+const Auth_Me = (req: IRequest, res: Response) => {
     // 1. Get User from middleware
     const user = req.user;
 
@@ -185,8 +185,44 @@ const Auth_Me = async (req: IRequest, res: Response) => {
     });
 };
 
-const ForgotPassword = async (req: IRequest, res: Response) => {
+const ForgotPassword = async (req: Request, res: Response) => {
     const { email } = req.body as { email: string };
+
+    // 1. Find the user
+    const user = await AuthService.FindUser({ email });
+
+    // 2. If user was found, then send the password reset email
+    if (user) {
+        // 2.1 Find existing password challenges for the user
+        const oldChallenges = await AuthService.FindAuthChallenges(
+            user!.id,
+            "PASSWORD_RESET",
+        );
+
+        // 2.2 If existing challenges were found, then check if any of them is still valid(not expired yet)
+        let activeChallengeExists = false;
+        if (oldChallenges) {
+            const now = new Date().getTime();
+            for (let i = 0; i < oldChallenges.length; i++) {
+                const createdAt = new Date(oldChallenges[i].createdAt);
+                // If challenge exists then mark the boolean true and exit the loop
+                if (createdAt.getTime() + 15 * 60 * 1000 > now) {
+                    activeChallengeExists = true;
+                    break;
+                }
+            }
+        }
+
+        // 2.3 If no active challenge exists, send a new password reset link to user's email
+        if (!activeChallengeExists)
+            await AuthUtils.sendPasswordResetEmail(user!);
+    }
+
+    return res.status(201).json({
+        success: true,
+        message:
+            "If an account exists with this email address, a password reset link will be sent shortly.",
+    });
 };
 
 const VerifyEmail = async (req: Request, res: Response) => {
@@ -224,7 +260,7 @@ const VerifyEmail = async (req: Request, res: Response) => {
         );
 
     // 7. Find the user associated with the challenge
-    const user = await AuthService.FindUser(authChallenge.userID);
+    const user = await AuthService.FindUser({ id: authChallenge.userID });
     if (!user)
         throw new UnauthorizedError(
             "Invalid or expired link. Please request a new one by logging in.",
@@ -259,6 +295,7 @@ const AuthController = {
     Logout,
     LogoutAll,
     VerifyEmail,
+    ForgotPassword,
     Auth_Me,
 };
 

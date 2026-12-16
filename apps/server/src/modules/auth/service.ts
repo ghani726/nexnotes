@@ -25,8 +25,17 @@ const UpdateUser = async (
         data: newData,
     });
 
-const FindUser = async (userID: string, client: DBClient = db) =>
-    await client.user.findUnique({ where: { id: userID } });
+const FindUser = async (
+    { id, email }: { id?: string; email?: string },
+    client: DBClient = db,
+) => {
+    if (id)
+        return await client.user.findUnique({
+            where: { id, ...(email && { email }) },
+        });
+    else if (email) return await client.user.findUnique({ where: { email } });
+    return null;
+};
 
 const DeleteUser = async (userID: string, client: DBClient = db) =>
     await client.user.delete({ where: { id: userID } });

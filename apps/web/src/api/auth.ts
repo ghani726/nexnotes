@@ -33,3 +33,6 @@ export const Auth_Me_Action = async (sessionToken: string) =>
 
 export const Verify_Email_Action = async (token: string) =>
     await api.post("/auth/verify-email", { token });
+
+export const Forgot_Password_Action = async (email: string) =>
+    await api.post("/auth/forgot-password", { email });

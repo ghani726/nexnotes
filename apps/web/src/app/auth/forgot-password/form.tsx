@@ -6,6 +6,8 @@ import toast from "react-hot-toast";
 import Button from "@/components/common/Button";
 import UsernameOrEmailInput from "@/components/app/inputs/UsernameOrEmail";
 import { emailSchema } from "@packages/validation/src/common";
+import { Forgot_Password_Action } from "@/api/auth";
+import { LetterIcon } from "@solar-icons/react/linear";
 
 const ForgotPasswordForm = () => {
     // 1. States
@@ -16,25 +18,23 @@ const ForgotPasswordForm = () => {
 
     // 3.  Function to handle submit
     const handleSubmit = async () => {
-        // 4. Validate and Prepare the object to send
-
+        // 3.1. Validate and Prepare the object to send
         if (!emailSchema.safeParse(email).success) return setValidate(true);
 
         setIsSubmitting(true);
-        // 5. Make Request
-        // const { data } = await Login_Action();
+        // 3.2. Make Request
+        const { data } = await Forgot_Password_Action(email);
 
         setIsSubmitting(false);
-        // if (!data.success) {
-        //     if (data.error === "EMAIL_NOT_VERIFIED")
-        //         return setShowEmailVerificationBanner(true);
-        //     toast.error(data.message);
-        // }
+
+        // 3.3. If success, mark email sent as true, else show error
+        if (data.success) setEmailSent(true);
+        else toast.error(data.message);
     };
 
-    // 6. Form
+    // 4. Form
     return (
-        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-md p-inset-lg md:p-inset-xl rounded-5xl flex flex-col justify-center items-center gap-relaxed z-5 border-main">
+        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 ms:min-w-md p-inset-lg md:p-inset-xl rounded-5xl flex flex-col justify-center items-center gap-relaxed z-5 border-main">
             {!emailSent && (
                 <>
                     <div className="flex flex-col justify-center items-center gap-tight">
@@ -73,6 +73,40 @@ const ForgotPasswordForm = () => {
                             Sign In
                         </Link>
                     </div>
+                </>
+            )}
+            {emailSent && (
+                <>
+                    <div className="flex flex-col items-center text-center gap-tight">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
+                            <LetterIcon size={30}></LetterIcon>
+                        </div>
+
+                        <h2 className="text-h2 text-brand">Check your email</h2>
+
+                        <p className="text-secondary-text text-body-sm">
+                            If an account exists with that email address, you'll
+                            receive a password reset link shortly.
+                        </p>
+                    </div>
+
+                    <div className="w-full rounded-3xl bg-background p-inset-md text-left">
+                        <p className="text-body-lg">
+                            Didn't receive the email?
+                        </p>
+                        <p className="text-caption text-tertiary-text">
+                            Check your spam folder or request
+                            another after a short wait.
+                        </p>
+                    </div>
+
+                    <Button
+                        isWidthFull={true}
+                        href="/auth/login"
+                        redirectIt={true}
+                    >
+                        Got it
+                    </Button>
                 </>
             )}
         </div>
