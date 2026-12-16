@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Script from "next/script";
-import { Toaster } from "react-hot-toast";
+import ToastProvider from "@/components/common/ToastProvider";
 import env from "@/config/env";
 
 export const metadata: Metadata = {
@@ -68,35 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <body className="min-h-full w-full bg-background text-primary-text max-w-full flex flex-col">
                 {children}
 
-                <Toaster
-                    toastOptions={{
-                        style: {
-                            backgroundColor: "var(--surface)",
-                            color: "var(--text-primary)",
-                            borderRadius: "2rem",
-                            boxShadow: "0 0 10px rgba(0,0,0,0.3)",
-                        },
-                        success: {
-                            iconTheme: {
-                                primary: "var(--status-success)",
-                                secondary: "",
-                            },
-                            style: {
-                                backgroundColor: "var(--status-success-subtle)",
-                            },
-                            // className: "bg-status-success-subtle"
-                        },
-                        error: {
-                            iconTheme: {
-                                primary: "var(--status-error)",
-                                secondary: "",
-                            },
-                            style: {
-                                backgroundColor: "var(--status-error-subtle)",
-                            },
-                        },
-                    }}
-                ></Toaster>
+                <ToastProvider></ToastProvider>
             </body>
         </html>
     );

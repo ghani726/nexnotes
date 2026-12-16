@@ -1,7 +1,6 @@
 import Button from "@/components/common/Button";
 import ThemeSwitcher from "@/components/web/ThemeSwitcher";
 import { Widget3Icon } from "@solar-icons/react/linear";
-import Link from "next/link";
 // import { useState } from "react";
 
 const Header = () => {
@@ -17,24 +16,22 @@ const Header = () => {
                     <div className="hidden ms:flex">
                         <ThemeSwitcher></ThemeSwitcher>
                     </div>
-                    <Link href={"/auth/login"}>
-                        <Button
-                            className="hidden sm:flex hover:bg-transparent bg-transparent"
-                            size="S"
-                            type="Secondary"
-                        >
-                            Sign in
-                        </Button>
-                    </Link>
-                    <Link href={"/auth/register"}>
-                        <Button
-                            className="hidden sm:flex"
-                            size="S"
-                            type="Primary"
-                        >
-                            Get Started
-                        </Button>
-                    </Link>
+                    <Button
+                        href={"/auth/login"}
+                        className="hidden sm:flex hover:bg-transparent bg-transparent"
+                        size="S"
+                        type="Secondary"
+                    >
+                        Sign in
+                    </Button>
+                    <Button
+                        href={"/auth/register"}
+                        className="hidden sm:flex"
+                        size="S"
+                        type="Primary"
+                    >
+                        Get Started
+                    </Button>
                     <Button
                         isSquare={true}
                         size="NULL"

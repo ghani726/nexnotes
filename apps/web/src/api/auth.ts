@@ -26,5 +26,10 @@ export const Logout_Action = async ({
     });
 };
 
+export const Auth_Me_Action = async (sessionToken: string) =>
+    await api.get("/auth/me", {
+        headers: { Cookie: `__Host-nn_session=${sessionToken}` },
+    });
+
 export const Verify_Email_Action = async (token: string) =>
     await api.post("/auth/verify-email", { token });

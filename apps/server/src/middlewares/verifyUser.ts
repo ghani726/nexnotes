@@ -6,6 +6,9 @@ import crypto from "node:crypto";
 
 const VerifyUser = async (req: IRequest, res: Response, next: NextFunction) => {
     const sessionToken = req.cookies["__Host-nn_session"] as string | undefined;
+    const isAuthMeRequest =
+        req.method === "GET" &&
+        req.originalUrl.split("?")[0] === "/api/v1/auth/me";
 
     // 1. If no token is provided, throw error
     if (
@@ -78,8 +81,8 @@ const VerifyUser = async (req: IRequest, res: Response, next: NextFunction) => {
             "The user associated with the session does not exist.",
         );
 
-    // 8. If session is permanent and is older than 1 day, rotate it
-    if (session.isPermanent && now >= lastRotatedAt + DAY) {
+    // 8. Rotate if eligible, except on the initial /auth/me request
+    if (!isAuthMeRequest && session.isPermanent && now >= lastRotatedAt + DAY) {
         // 8.1 Update the session
         const newToken = crypto.randomBytes(64).toString("hex");
         const newTokenHash = AuthService.HashToken(newToken);

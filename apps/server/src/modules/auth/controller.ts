@@ -185,6 +185,10 @@ const Auth_Me = async (req: IRequest, res: Response) => {
     });
 };
 
+const ForgotPassword = async (req: IRequest, res: Response) => {
+    const { email } = req.body as { email: string };
+};
+
 const VerifyEmail = async (req: Request, res: Response) => {
     const { token } = req.body as { token: string };
 

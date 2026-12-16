@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { redirect, useRouter, useSearchParams } from "next/navigation";
 import { Login_Action } from "@/api/auth";
 import toast from "react-hot-toast";
 import Button from "@/components/common/Button";
@@ -16,9 +16,24 @@ import {
 import EmailVerificationDialog from "@/app/auth/EmailVerificationDialog";
 
 const LoginForm = () => {
+    const searchParams = useSearchParams();
+    const router = useRouter();
+    const toastShown = useRef(false);
+
+    useEffect(() => {
+        const message = searchParams.get("message");
+
+        if (message && !toastShown.current) {
+            toastShown.current = true;
+            toast.error(message);
+            router.replace("/auth/login");
+        }
+    }, [searchParams, router]);
+
     // 1. States
     const [first, setFirst] = useState("");
     const [password, setPassword] = useState("");
+    const [remember, setRemember] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [validate, setValidate] = useState(false);
     const [showEmailVerificationBanner, setShowEmailVerificationBanner] =
@@ -27,7 +42,12 @@ const LoginForm = () => {
     // 3.  Function to handle submit
     const handleSubmit = async () => {
         // 4. Validate and Prepare the object to send
-        const finalObj = { password: password, email: "", userName: "" };
+        const finalObj = {
+            password: password,
+            remember: remember,
+            email: "",
+            userName: "",
+        };
         let isValid = false;
 
         if (!passwordSchema.safeParse(password).success) isValid = true;
@@ -41,8 +61,6 @@ const LoginForm = () => {
 
         if (isValid) return setValidate(true);
 
-        console.log("ssssssssss");
-        
         setIsSubmitting(true);
         // 5. Make Request
         const { data } = await Login_Action(finalObj);
@@ -57,16 +75,16 @@ const LoginForm = () => {
 
     // 6. Form
     return (
-        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-md lg:w p-inset-lg md:p-inset-xl rounded-5xl flex flex-col justify-center items-center gap-relaxed z-5 border-main">
+        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-md p-inset-lg md:p-inset-xl rounded-5xl flex flex-col justify-center items-center gap-relaxed z-5 border-main">
             {!showEmailVerificationBanner && (
                 <>
                     <div className="flex flex-col justify-center items-center gap-tight">
-                        <h2 className="text-h2 text-brand">
+                        <h1 className="text-h2 text-brand">
                             Nex
                             <span className="text-primary-text">Notes</span>
-                        </h2>
+                        </h1>
                         <p className="text-body-sm text-tertiary-text">
-                            Sign in into your account
+                            Sign in to your account
                         </p>
                     </div>
                     <div className="inputFields w-full flex flex-col gap-normal">
@@ -81,6 +99,28 @@ const LoginForm = () => {
                             setPassword={setPassword}
                             validate={validate}
                         ></PasswordInput>
+                        <div className="w-full flex justify-between items-center text-body-sm text-secondary-text px-btn-xs">
+                            <label
+                                htmlFor="remember-checkbox"
+                                className="flex gap-tight"
+                            >
+                                <input
+                                    onChange={(e) =>
+                                        setRemember(e.target.checked)
+                                    }
+                                    id="remember-checkbox"
+                                    type="checkbox"
+                                    className="accent-brand"
+                                />
+                                Remember me
+                            </label>
+                            <Link
+                                href="/auth/forgot-password"
+                                className="text-brand text-link"
+                            >
+                                Forgot password?
+                            </Link>
+                        </div>
                     </div>
                     <Button
                         isWidthFull={true}

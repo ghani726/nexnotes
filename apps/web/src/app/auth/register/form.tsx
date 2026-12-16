@@ -46,10 +46,10 @@ const RegisterForm = () => {
             {!showEmailVerificationBanner && (
                 <>
                     <div className="flex flex-col justify-center items-center gap-tight">
-                        <h2 className="text-h2 text-center">
+                        <h1 className="text-h2 text-center">
                             Welcome to <span className="text-brand">Nex</span>
                             Notes
-                        </h2>
+                        </h1>
                         <p className="text-body-sm text-tertiary-text">
                             {"Let's set up your account"}
                         </p>
