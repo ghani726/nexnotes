@@ -3,7 +3,10 @@ import { db, type DBClient } from "@/config/db.js";
 import type { ISession, IUser } from "@packages/types/auth.js";
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
-import { AuthChallengePurpose } from "@/generated/prisma/browser.js";
+import {
+    AuthChallengePurpose,
+    AuthProvider,
+} from "@/generated/prisma/browser.js";
 
 interface IUserCheck {
     userName: string;
@@ -136,6 +139,38 @@ const DeleteAuthChallenges = async (
     });
 // #endregion
 
+// #region => User Account
+const CreateUserAccount = async (
+    newData: {
+        userID: string;
+        providerAccountId: string;
+        provider: AuthProvider;
+    },
+    client: DBClient = db,
+) => await client.userAccount.create({ data: newData });
+
+const FindUserAccount = async (
+    providerAccountId: string,
+    provider: AuthProvider,
+    client: DBClient = db,
+) =>
+    await client.userAccount.findFirst({
+        where: { providerAccountId, provider },
+    });
+
+const FindUserAccounts = async (userID: string, client: DBClient = db) =>
+    await client.userAccount.findMany({ where: { userID } });
+
+const DeleteUserAccount = async (
+    userID: string,
+    id: string,
+    client: DBClient = db,
+) => await client.userAccount.delete({ where: { userID, id } });
+
+const DeleteUserAccounts = async (userID: string, client: DBClient = db) =>
+    await client.userAccount.deleteMany({ where: { userID } });
+// #endregion
+
 // #region => Password & Token Hashing
 const HashPassword = async (value: string) => await bcrypt.hash(value, 12);
 
@@ -177,6 +212,13 @@ const AuthService = {
     FindAuthChallenges,
     DeleteAuthChallenge,
     DeleteAuthChallenges,
+
+    // UserAccount
+    CreateUserAccount,
+    FindUserAccount,
+    FindUserAccounts,
+    DeleteUserAccount,
+    DeleteUserAccounts
 };
 
 export default AuthService;

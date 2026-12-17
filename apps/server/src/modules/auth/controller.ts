@@ -2,12 +2,14 @@ import type { Request, Response } from "express";
 import type { IRequest } from "@/types/request.js";
 import { runTransaction } from "@/config/db.js";
 import {
+    BadRequestError,
     UnauthorizedError,
     UnprocessableEntityError,
 } from "@/utils/AppError.js";
 import AuthService from "@/modules/auth/service.js";
 import AuthUtils from "@/modules/auth/utils.js";
 import crypto from "node:crypto";
+import { verifyGoogleCode } from "@/config/google.js";
 
 interface IBody {
     fullName: string;
@@ -122,15 +124,6 @@ const Login = async (req: IRequest, res: Response) => {
     return res.status(200).json({
         success: true,
         message: "Signed in successfully.",
-        data: {
-            user: {
-                fullName: user!.fullName,
-                email: user!.email,
-                userName: user!.userName,
-                emailVerified: user!.emailVerified,
-                avatarUrl: user!.avatarUrl,
-            },
-        },
     });
 };
 
@@ -377,6 +370,108 @@ const ResetPassword = async (req: Request, res: Response) => {
     });
 };
 
+const Google = async (req: IRequest, res: Response) => {
+    const { code } = req.body as { code: string };
+
+    // 1. If no code was provided, throw error
+    if (typeof code !== "string" || !code)
+        throw new BadRequestError("Invalid Google authorization code.");
+
+    // 2. Verify request came through our expected popup flow.
+    if (req.get("X-Requested-With") !== "XmlHttpRequest") {
+        throw new BadRequestError("Invalid Google authentication request.");
+    }
+
+    // 3. Get the user's data from Google
+    const result = await verifyGoogleCode(code);
+
+    // 4. Find user in our db
+    const userAccount = await AuthService.FindUserAccount(
+        result.googleId,
+        "GOOGLE",
+    );
+
+    // 5. Store userID
+    let userID = userAccount?.userID ?? "";
+
+    // 6. If no userAccount was found, run this block
+    if (!userAccount) {
+        // 6.1 Find the user by email by result
+        const user = await AuthService.FindUser({ email: result.email });
+
+        // 6.2. If user account was found, then run this block
+        if (user) {
+            // 6.2.1 If our user's email is verified and result's email is a gmail, link the google account to user
+            userID = user.id;
+            if (user.emailVerified && result.isGmail)
+                await AuthService.CreateUserAccount({
+                    userID: userID,
+                    providerAccountId: result.googleId,
+                    provider: "GOOGLE",
+                });
+            // 6.2.2 Else throw error
+            else
+                throw new UnprocessableEntityError(
+                    "You already have an account with this email. Sign in with your existing method to link Google.",
+                );
+        }
+
+        // 6.3. If no user was found, just create one
+        else {
+            await runTransaction(async (tx) => {
+                // 6.3.1 Create a new user
+                const newUser = await AuthService.CreateUser(
+                    {
+                        fullName: result.name ?? "",
+                        email: result.email,
+                        emailVerified: new Date().toISOString(),
+                    },
+                    tx,
+                );
+
+                // 6.3.2 Set its userId
+                userID = newUser.id;
+
+                // 6.3.3 Link his google account
+                await AuthService.CreateUserAccount(
+                    {
+                        userID: userID,
+                        providerAccountId: result.googleId,
+                        provider: "GOOGLE",
+                    },
+                    tx,
+                );
+            });
+        }
+    }
+
+    // 7. Create a new session for the user
+    const token = crypto.randomBytes(64).toString("hex");
+    const tokenHash = AuthService.HashToken(token);
+    const session = await AuthService.CreateSession({
+        userID: userID,
+        token: tokenHash,
+        isPermanent: true,
+        deviceInfo: req.deviceInfo,
+    });
+    const sessionToken = `${session.id}.${token}`;
+
+    // 8. Set the token in the cookie
+    res.cookie("__Host-nn_session", sessionToken, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+    });
+
+    // 9. Send response
+    return res.status(200).json({
+        success: true,
+        message: "Signed in successfully.",
+    });
+};
+
 const AuthController = {
     Register,
     Login,
@@ -386,6 +481,7 @@ const AuthController = {
     ForgotPassword,
     ResetPassword,
     Auth_Me,
+    Google,
 };
 
 export default AuthController;

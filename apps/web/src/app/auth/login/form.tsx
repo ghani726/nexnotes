@@ -14,6 +14,7 @@ import {
     userNameSchema,
 } from "@packages/validation/src/common";
 import EmailVerificationDialog from "@/app/auth/EmailVerificationDialog";
+import { GoogleButton } from "@/components/common/GoogleButton";
 
 const LoginForm = () => {
     const searchParams = useSearchParams();
@@ -122,13 +123,21 @@ const LoginForm = () => {
                             </Link>
                         </div>
                     </div>
-                    <Button
-                        isWidthFull={true}
-                        isSubmitting={isSubmitting}
-                        onClick={handleSubmit}
-                    >
-                        Sign In
-                    </Button>
+                    <div className="w-full flex flex-col justify-center items-center gap-tight">
+                        <Button
+                            isWidthFull={true}
+                            isSubmitting={isSubmitting}
+                            onClick={handleSubmit}
+                        >
+                            Sign In
+                        </Button>
+                        <div className="w-full flex gap-normal text-tertiary-text text-body-sm justify-center items-center">
+                            <div className="h-px w-full bg-neutral"></div>
+                            <span>OR</span>
+                            <div className="h-px w-full bg-neutral"></div>
+                        </div>
+                        <GoogleButton></GoogleButton>
+                    </div>
                     <div className="flex justify-center items-center text-body-sm text-secondary-text">
                         <p>{"Don't have an account?"}</p>
                         <pre> </pre>

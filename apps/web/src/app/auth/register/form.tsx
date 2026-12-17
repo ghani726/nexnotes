@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { redirect } from "next/navigation";
+import { GoogleButton } from "@/components/common/GoogleButton";
 
 const RegisterForm = () => {
     // 1. States
@@ -98,13 +99,21 @@ const RegisterForm = () => {
                             validate={validate}
                         ></PasswordInput>
                     </div>
-                    <Button
-                        onClick={handleSubmit}
-                        isWidthFull={true}
-                        isSubmitting={isSubmitting}
-                    >
-                        Create Account
-                    </Button>
+                    <div className="w-full flex flex-col justify-center items-center gap-tight">
+                        <Button
+                            onClick={handleSubmit}
+                            isWidthFull={true}
+                            isSubmitting={isSubmitting}
+                        >
+                            Create Account
+                        </Button>
+                        <div className="w-full flex gap-normal text-tertiary-text text-body-sm justify-center items-center">
+                            <div className="h-px w-full bg-neutral"></div>
+                            <span>OR</span>
+                            <div className="h-px w-full bg-neutral"></div>
+                        </div>
+                        <GoogleButton></GoogleButton>
+                    </div>
                     <div className="flex justify-center items-center text-body-sm text-secondary-text">
                         <p>{"Already have an account?"}</p>
                         <pre> </pre>

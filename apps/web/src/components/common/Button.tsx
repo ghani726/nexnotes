@@ -13,6 +13,7 @@ const Button = ({
     isWidthFull = false,
     showShadow = false,
     showBorder = false,
+    id,
     className,
     isSquare = false,
     redirectIt,
@@ -29,6 +30,7 @@ const Button = ({
     showBorder?: boolean;
     isSquare?: boolean;
     className?: string;
+    id?: string;
     href?: string;
     redirectIt?: boolean;
     children: ReactNode;
@@ -55,6 +57,7 @@ const Button = ({
 
     return (
         <button
+            id={id ?? ""}
             title={title}
             onClick={() =>
                 href

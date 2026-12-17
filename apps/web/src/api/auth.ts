@@ -8,6 +8,19 @@ export const Login_Action = async (newData: object) =>
 export const Register_Action = async (newData: object) =>
     await api.post("/auth/register", newData);
 
+export const Google_Action = async (code: string) =>
+    await api.post(
+        "/auth/google",
+        {
+            code,
+        },
+        {
+            headers: {
+                "X-Requested-With": "XmlHttpRequest",
+            },
+        },
+    );
+
 export const Logout_Action = async ({
     isSpecific,
     isAll,
