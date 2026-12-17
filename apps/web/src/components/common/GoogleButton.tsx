@@ -76,7 +76,10 @@ export const GoogleButton = () => {
             <Script
                 src="https://accounts.google.com/gsi/client"
                 strategy="afterInteractive"
-                onLoad={initializeGoogle}
+                onReady={initializeGoogle}
+                onError={() => {
+                    toast.error("Unable to load Google Sign-In.");
+                }}
             />
 
             <Button
@@ -84,12 +87,11 @@ export const GoogleButton = () => {
                 type="Secondary"
                 onClick={() => clientRef.current?.requestCode()}
                 className="text-primary-text border-main"
-                // className="h-12 w-full rounded-full bg-white text-black hover:bg-brand-hover transition-colors flex items-center justify-center gap-3"
             >
                 <Image
-                    src={"/images/Google_Icon.png"}
+                    src={"/images/Google_Icon_40x41.webp"}
                     alt="Google"
-                    sizes="40x40"
+                    sizes="40x41"
                     width={20}
                     height={20}
                 ></Image>
