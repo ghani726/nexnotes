@@ -14,7 +14,6 @@ AuthRoutes.post("/reset-password", AM.ResetPassword, AC.ResetPassword);
 AuthRoutes.get("/reset-password", AM.ResetPassword, AC.ResetPassword);
 AuthRoutes.use(VerifyUser as unknown as RequestHandler);
 AuthRoutes.get("/me", AC.Auth_Me as unknown as RequestHandler);
-AuthRoutes.post("/logout", AC.Logout as unknown as RequestHandler);
-AuthRoutes.post("/logout/all", AC.LogoutAll as unknown as RequestHandler);
+AuthRoutes.post("/logout", AM.Logout, AC.Logout as unknown as RequestHandler);
 
 export default AuthRoutes;

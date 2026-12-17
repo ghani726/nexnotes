@@ -22,22 +22,16 @@ export const Google_Action = async (code: string) =>
     );
 
 export const Logout_Action = async ({
-    isSpecific,
-    isAll,
+    type,
     sessionID,
 }: {
-    isSpecific?: boolean;
-    isAll?: boolean;
+    type: "all" | "specific" | "current";
     sessionID?: string;
-}) => {
-    const url = isAll
-        ? "/auth/logout/all"
-        : `/auth/logout?type=${isSpecific ? "specific" : "current"}`;
-
-    return await api.post(url, {
-        ...(isSpecific && { sessionID }),
+}) =>
+    await api.post("/auth/logout", {
+        type,
+        ...(type === "specific" && { sessionID }),
     });
-};
 
 export const Auth_Me_Action = async (sessionToken: string) =>
     await api.get("/auth/me", {

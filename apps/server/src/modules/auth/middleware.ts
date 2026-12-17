@@ -88,17 +88,17 @@ const ForgotPassword = (req: Request, res: Response, next: NextFunction) => {
 
 const ResetPassword = (req: Request, res: Response, next: NextFunction) => {
     const { token } = req.query;
-    
+
     // 1. If token is not found, return error
     if (typeof token !== "string" || !token) {
         throw new UnprocessableEntityError("Invalid or missing reset token.");
     }
-    
+
     // 2. Validate the token format
     const TOKEN_REGEX = /^[A-Za-z0-9_-]{86}$/;
     if (!TOKEN_REGEX.test(token))
         throw new UnauthorizedError("Invalid verification token.");
-    
+
     // 3. If request is a POST request
     if (req.method === "POST") {
         const { password } = req.body as { password: string };
@@ -114,9 +114,42 @@ const ResetPassword = (req: Request, res: Response, next: NextFunction) => {
     next();
 };
 
+const Logout = (req: Request, res: Response, next: NextFunction) => {
+    const { type, sessionID } = req.body as {
+        type: "all" | "specific" | "current";
+        sessionID?: string;
+    };
+
+    const uuidRegex =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+    // 1. If type is not string or not required one, throw error
+    if (
+        !type ||
+        typeof type !== "string" ||
+        (type !== "all" && type !== "current" && type !== "specific")
+    )
+        throw new UnprocessableEntityError(
+            "You were logged out successfully.",
+            "Please send a valid 'type'.",
+        );
+
+    // 2. If type is "specific", then make sure sessionID is not empty an is valid
+    if (
+        type === "specific" &&
+        (!sessionID ||
+            typeof sessionID !== "string" ||
+            uuidRegex.test(sessionID))
+    )
+        throw new UnprocessableEntityError(
+            "You were logged out successfully.",
+            "No session id was found in request body or is invalid.",
+        );
+};
 const AuthMiddleware = {
     Register,
     Login,
+    Logout,
     ForgotPassword,
     ResetPassword,
 };

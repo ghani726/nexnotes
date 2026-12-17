@@ -133,31 +133,29 @@ const Logout = async (req: IRequest, res: Response) => {
         sessionID?: string;
     };
 
-    // 3. If type is "specific", then make sure sessionID is not empty
-    if (type === "specific" && !sessionID)
-        throw new UnprocessableEntityError(
-            "You were logged out successfully.",
-            "No session id was found in request body.",
-        );
+    // 1. If type is 'all' delete all sessions.
+    if (type === "all") await AuthService.DeleteSessions(req.user.id!);
+    // 2. If type is 'specific', delete the session
+    else if (type === "specific")
+        await AuthService.DeleteSession(req.user.id!, sessionID!);
+    // 3. If type is current, delete the session + remove the cookie
+    else {
+        // 3.1 Delete the session
+        await AuthService.DeleteSession(req.user.id!, req.sessionID);
 
-    // 4. Delete the session
-    await AuthService.DeleteSession(req.user.id!, sessionID!);
+        // 3.2 Clear the cookie
+        res.clearCookie("__Host-nn_session", {
+            httpOnly: true,
+            secure: true,
+            sameSite: "lax",
+            path: "/",
+        });
+    }
 
-    // 5. Send response
+    // 4. Send response
     return res.status(200).json({
         success: true,
-        message: "Logged out successfully.",
-    });
-};
-
-const LogoutAll = async (req: IRequest, res: Response) => {
-    // 1. Delete all sessions
-    await AuthService.DeleteSessions(req.user.id!);
-
-    // 2. Send response
-    return res.status(200).json({
-        success: true,
-        message: "Logged out successfully from all devices.",
+        message: `Signed out successfully${type === "all" ? " from all devices" : ""}.`,
     });
 };
 
@@ -476,7 +474,6 @@ const AuthController = {
     Register,
     Login,
     Logout,
-    LogoutAll,
     VerifyEmail,
     ForgotPassword,
     ResetPassword,
