@@ -7,6 +7,7 @@ import {
     AuthChallengePurpose,
     AuthProvider,
 } from "@/generated/prisma/browser.js";
+import { Prisma } from "@/generated/prisma/client.js";
 
 interface IUserCheck {
     userName: string;
@@ -63,8 +64,23 @@ const userCheck = async (
 // #endregion
 
 // #region => Session CRUD
-const CreateSession = async (newData: ISession, client: DBClient = db) =>
-    await client.session.create({ data: newData });
+const CreateSession = async (newData: ISession, client: DBClient = db) => {
+    const { deviceInfo, ...sessionData } = newData;
+
+    return client.session.create({
+        data: {
+            ...sessionData,
+            ...(deviceInfo === undefined
+                ? {}
+                : {
+                      deviceInfo:
+                          deviceInfo === null
+                              ? Prisma.DbNull
+                              : (deviceInfo as Prisma.InputJsonValue),
+                  }),
+        },
+    });
+};
 
 const UpdateSession = async (
     newData: {
@@ -218,7 +234,7 @@ const AuthService = {
     FindUserAccount,
     FindUserAccounts,
     DeleteUserAccount,
-    DeleteUserAccounts
+    DeleteUserAccounts,
 };
 
 export default AuthService;

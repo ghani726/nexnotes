@@ -1,2 +1,2 @@
-export * from "./auth"
-export * from "./notes"
+export type  * from "./auth.ts"
+export type * from "./notes.ts"

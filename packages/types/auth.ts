@@ -1,5 +1,5 @@
-import { AuthChallengePurpose } from "../../apps/server/src/generated/prisma/client";
-import { JsonValue } from "../../apps/server/src/generated/prisma/internal/prismaNamespaceBrowser";
+import type { AuthChallengePurpose } from "../../apps/server/src/generated/prisma/client.ts";
+import type { JsonValue } from "../../apps/server/src/generated/prisma/internal/prismaNamespaceBrowser.ts";
 
 export interface IUser {
     id?: string;
