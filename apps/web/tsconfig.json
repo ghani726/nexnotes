@@ -22,7 +22,6 @@
         ],
         "paths": {
             "@/*": ["./src/*"],
-            "@packages/*": ["../../packages/*"]
         },
     },
     "include": [

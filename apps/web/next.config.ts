@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
             },
         },
     },
+    transpilePackages: ["@packages/validation", "@packages/types"],
     
     redirects: async () => {
         return [

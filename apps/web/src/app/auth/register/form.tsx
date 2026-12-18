@@ -6,12 +6,14 @@ import FullNameInput from "@/components/app/inputs/FullName";
 import PasswordInput from "@/components/app/inputs/PasswordInput";
 import UsernameOrEmailInput from "@/components/app/inputs/UsernameOrEmail";
 import Button from "@/components/common/Button";
-import { registerSchema } from "@packages/validation/src/auth";
+// import { registerSchema } from "@packages/validation/src/auth";
 import Link from "next/link";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { redirect } from "next/navigation";
 import { GoogleButton } from "@/components/common/GoogleButton";
+import Input from "@/components/common/Input";
+import { fullNameSchema, registerSchema } from "@packages/validation";
 
 const RegisterForm = () => {
     // 1. States
@@ -56,13 +58,15 @@ const RegisterForm = () => {
                         </p>
                     </div>
                     <div className="inputFields w-full flex flex-col gap-normal">
-                        <FullNameInput
+                        <Input
                             value={form.fullName}
                             setValue={(e) =>
                                 setForm((prev) => ({ ...prev, fullName: e }))
                             }
-                            validate={validate}
-                        ></FullNameInput>
+                            label=""
+                            required={true}
+                            error={fullNameSchema.safeParse(form.fullName).error?.message!}
+                        ></Input>
                         <UsernameOrEmailInput
                             value={form.email}
                             setValue={(e) =>

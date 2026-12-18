@@ -12,7 +12,7 @@ import {
     emailSchema,
     passwordSchema,
     userNameSchema,
-} from "@packages/validation/src/common";
+} from "@packages/validation";
 import EmailVerificationDialog from "@/app/auth/EmailVerificationDialog";
 import { GoogleButton } from "@/components/common/GoogleButton";
 
