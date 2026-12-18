@@ -1,6 +1,5 @@
 "use client";
 
-import HandleOutsideClick from "@/utils/HandleOutsideClick";
 import { LetterIcon, MentionCircleIcon } from "@solar-icons/react/linear";
 import { useState } from "react";
 
@@ -75,23 +74,15 @@ const UsernameOrEmailInput = ({
             );
     };
 
-    const obj = !required
-        ? HandleOutsideClick(() => setIsClicked(false))
-        : null;
-
     return (
         <div className="flex flex-col animate-main gap-tight">
             <div className="relative w-full">
                 <input
-                    ref={obj?.ref || null}
                     id={label}
-                    type={type === "username" ? "text": "email"}
+                    type={type === "username" ? "text" : "email"}
                     value={value}
                     onFocus={() => setIsClicked(true)}
-                    onClick={() => {
-                        setIsClicked(true);
-                        obj?.reset?.();
-                    }}
+                    onClick={() => setIsClicked(true)}
                     onChange={(e) => setValue(e.target.value)}
                     className={`peer input-box pl-12 pr-4 ${(isClicked || validate) && validateFirstField() && "input-box-error"}`}
                     placeholder=" "

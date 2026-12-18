@@ -14,6 +14,7 @@ import { redirect } from "next/navigation";
 import { GoogleButton } from "@/components/common/GoogleButton";
 import Input from "@/components/common/Input";
 import { fullNameSchema, registerSchema } from "@packages/validation";
+import { UserCircleIcon } from "@solar-icons/react/linear";
 
 const RegisterForm = () => {
     // 1. States
@@ -63,9 +64,13 @@ const RegisterForm = () => {
                             setValue={(e) =>
                                 setForm((prev) => ({ ...prev, fullName: e }))
                             }
-                            label=""
-                            required={true}
-                            error={fullNameSchema.safeParse(form.fullName).error?.message!}
+                            label="Full Name"
+                            Icon={UserCircleIcon}
+                            showError={validate}
+                            error={
+                                fullNameSchema.safeParse(form.fullName).error
+                                    ?.issues[0].message
+                            }
                         ></Input>
                         <UsernameOrEmailInput
                             value={form.email}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import type { IUser } from "@packages/types/auth";
+import type { IUser } from "@packages/types";
 import useDataStore from "@/stores/useDataStore";
 
 interface AuthProviderProps {

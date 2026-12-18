@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { IUser } from "@packages/types/auth";
+import type { IUser } from "@packages/types";
 
 interface DataStore {
     user: IUser | null;

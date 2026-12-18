@@ -1,7 +1,11 @@
 "use client";
 
-import HandleOutsideClick from "@/utils/HandleOutsideClick";
-import { EyeIcon, EyeOffIcon, LockIcon, ShieldCheckIcon } from "@solar-icons/react/linear";
+import {
+    EyeIcon,
+    EyeOffIcon,
+    LockIcon,
+    ShieldCheckIcon,
+} from "@solar-icons/react/linear";
 import { useState } from "react";
 
 const PasswordInput = ({
@@ -27,10 +31,6 @@ const PasswordInput = ({
     const passwordReg =
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%*?&_\-\. ])[A-Za-z\d!@#$%*?&_\-\. ]{8,32}$/;
 
-    const obj = !required
-        ? HandleOutsideClick(() => setIsClicked(false))
-        : null;
-
     const validateConfirmPassword = () => {
         if (!password.trim()) return "Please confirm your password";
         if (password !== toConfirm) return "Passwords do not match.";
@@ -46,15 +46,11 @@ const PasswordInput = ({
         <div className="flex flex-col animate-main gap-tight">
             <div className="relative w-full peer">
                 <input
-                    ref={obj?.ref || null}
                     id={`${label}Input`}
                     type={passwordHidden ? "password" : "text"}
                     className={`peer input-box px-btn-3xl ${hasPasswordError && "input-box-error"}`}
-                    onFocus={()=> setIsClicked(true)}
-                    onClick={() => {
-                        setIsClicked(true);
-                        obj?.reset?.();
-                    }}
+                    onFocus={() => setIsClicked(true)}
+                    onClick={() => setIsClicked(true)}
                     placeholder=" "
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -74,7 +70,11 @@ const PasswordInput = ({
                     className={`input-box-icon-password ${hasPasswordError && "input-box-label-error"}`}
                     onClick={() => setPasswordHidden((prev) => !prev)}
                 >
-                    {passwordHidden ? <EyeIcon size={20} /> : <EyeOffIcon size={20} />}
+                    {passwordHidden ? (
+                        <EyeIcon size={20} />
+                    ) : (
+                        <EyeOffIcon size={20} />
+                    )}
                 </button>
                 <label
                     htmlFor={`${label}Input`}
