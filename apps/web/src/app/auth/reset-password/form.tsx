@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import Button from "@/components/common/Button";
-import { passwordSchema } from "@packages/validation/src/common";
+import { passwordSchema } from "@packages/validation";
 import { Forgot_Password_Action, Reset_Password_POST_Action } from "@/api/auth";
 import { LetterIcon, LockIcon } from "@solar-icons/react/linear";
 import PasswordInput from "@/components/app/inputs/PasswordInput";

@@ -5,7 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import Button from "@/components/common/Button";
 import UsernameOrEmailInput from "@/components/app/inputs/UsernameOrEmail";
-import { emailSchema } from "@packages/validation/src/common";
+import { emailSchema } from "@packages/validation";
 import { Forgot_Password_Action } from "@/api/auth";
 import { LetterIcon } from "@solar-icons/react/linear";
 

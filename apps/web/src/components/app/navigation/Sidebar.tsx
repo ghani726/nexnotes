@@ -183,7 +183,7 @@ const Sidebar = () => {
                 </Link>
                 <button
                     title="Logout"
-                    onClick={() => Logout(router, true)}
+                    onClick={() => Logout(router, "current")}
                     className={`${navElementClass(9)} hover:text-status-error-text hover:bg-status-error-subtle`}
                 >
                     <LogoutIcon size={iconSize}></LogoutIcon>
