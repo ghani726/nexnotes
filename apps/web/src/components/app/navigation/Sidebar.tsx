@@ -14,7 +14,7 @@ import {
     TrashBinTrashIcon,
     UserCircleIcon,
     UsersGroupRoundedIcon,
-} from "@solar-icons/react/linear";
+} from "@solar-icons/react/dynamic";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -52,6 +52,7 @@ const Sidebar = () => {
             number: 0,
             icon: (
                 <NotebookIcon
+                    weight={slider === 0 ? "Bold" : "Linear"}
                     className={iconClass}
                     size={iconSize}
                 ></NotebookIcon>
@@ -64,6 +65,7 @@ const Sidebar = () => {
 
             icon: (
                 <CheckCircleIcon
+                    weight={slider === 1 ? "Bold" : "Linear"}
                     className={iconClass}
                     size={iconSize}
                 ></CheckCircleIcon>
@@ -75,6 +77,7 @@ const Sidebar = () => {
             number: 2,
             icon: (
                 <UsersGroupRoundedIcon
+                    weight={slider === 2 ? "Bold" : "Linear"}
                     className={iconClass}
                     size={iconSize}
                 ></UsersGroupRoundedIcon>
@@ -86,6 +89,7 @@ const Sidebar = () => {
             number: 3,
             icon: (
                 <TrashBinTrashIcon
+                    weight={slider === 3 ? "Bold" : "Linear"}
                     className={iconClass}
                     size={iconSize}
                 ></TrashBinTrashIcon>
@@ -97,6 +101,7 @@ const Sidebar = () => {
             number: 4,
             icon: (
                 <ArchiveDownMinimalisticIcon
+                    weight={slider === 4 ? "Bold" : "Linear"}
                     className={iconClass}
                     size={iconSize}
                 ></ArchiveDownMinimalisticIcon>
@@ -108,6 +113,7 @@ const Sidebar = () => {
             number: 5,
             icon: (
                 <UserCircleIcon
+                    weight={slider === 5 ? "Bold" : "Linear"}
                     className={iconClass}
                     size={iconSize}
                 ></UserCircleIcon>

@@ -189,6 +189,7 @@
 
   /* #region --- Tier 2: Inset Padding --- */
 
+  --pad-inset-2xs: var(--space-2xs);
   --pad-inset-xs: var(--space-xs);
   /* Tiny badges or micro-cards. */
   --pad-inset-sm: var(--space-sm);
@@ -635,6 +636,10 @@ dialog[open] {
 /* #endregion */
 
 /* #region --- Inset Padding --- */
+@utility p-inset-2xs {
+  padding: var(--pad-inset-2xs);
+}
+
 @utility p-inset-xs {
   padding: var(--pad-inset-xs);
 }
