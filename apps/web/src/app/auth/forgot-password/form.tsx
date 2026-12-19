@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import Button from "@/components/common/Button";
-import UsernameOrEmailInput from "@/components/app/inputs/UsernameOrEmail";
 import { emailSchema } from "@packages/validation";
 import { Forgot_Password_Action } from "@/api/auth";
 import { LetterIcon } from "@solar-icons/react/linear";
+import Input from "@/components/common/Input";
 
 const ForgotPasswordForm = () => {
     // 1. States
@@ -49,12 +49,18 @@ const ForgotPasswordForm = () => {
                         </p>
                     </div>
                     <div className="inputFields w-full flex flex-col gap-normal">
-                        <UsernameOrEmailInput
+                        <Input
                             value={email}
                             setValue={setEmail}
+                            label="Email"
                             type="email"
-                            validate={validate}
-                        ></UsernameOrEmailInput>
+                            Icon={LetterIcon}
+                            showError={validate}
+                            error={
+                                emailSchema.safeParse(email).error?.issues[0]
+                                    .message
+                            }
+                        ></Input>
                     </div>
                     <Button
                         isWidthFull={true}
@@ -95,8 +101,8 @@ const ForgotPasswordForm = () => {
                             Didn't receive the email?
                         </p>
                         <p className="text-caption text-tertiary-text">
-                            Check your spam folder or request
-                            another after a short wait.
+                            Check your spam folder or request another after a
+                            short wait.
                         </p>
                     </div>
 

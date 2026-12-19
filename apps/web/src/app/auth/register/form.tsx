@@ -2,9 +2,6 @@
 
 import { Register_Action } from "@/api/auth";
 import EmailVerificationDialog from "@/app/auth/EmailVerificationDialog";
-import FullNameInput from "@/components/app/inputs/FullName";
-import PasswordInput from "@/components/app/inputs/PasswordInput";
-import UsernameOrEmailInput from "@/components/app/inputs/UsernameOrEmail";
 import Button from "@/components/common/Button";
 // import { registerSchema } from "@packages/validation/src/auth";
 import Link from "next/link";
@@ -13,8 +10,19 @@ import toast from "react-hot-toast";
 import { redirect } from "next/navigation";
 import { GoogleButton } from "@/components/common/GoogleButton";
 import Input from "@/components/common/Input";
-import { fullNameSchema, registerSchema } from "@packages/validation";
-import { UserCircleIcon } from "@solar-icons/react/linear";
+import {
+    emailSchema,
+    fullNameSchema,
+    registerSchema,
+    userNameSchema,
+} from "@packages/validation";
+import {
+    LetterIcon,
+    LockIcon,
+    MentionCircleIcon,
+    ShieldCheckIcon,
+    UserCircleIcon,
+} from "@solar-icons/react/linear";
 
 const RegisterForm = () => {
     // 1. States
@@ -62,7 +70,10 @@ const RegisterForm = () => {
                         <Input
                             value={form.fullName}
                             setValue={(e) =>
-                                setForm((prev) => ({ ...prev, fullName: e }))
+                                setForm((prev) => ({
+                                    ...prev,
+                                    fullName: e as string,
+                                }))
                             }
                             label="Full Name"
                             Icon={UserCircleIcon}
@@ -72,41 +83,71 @@ const RegisterForm = () => {
                                     ?.issues[0].message
                             }
                         ></Input>
-                        <UsernameOrEmailInput
+                        <Input
                             value={form.email}
                             setValue={(e) =>
-                                setForm((prev) => ({ ...prev, email: e }))
-                            }
-                            type="email"
-                            validate={validate}
-                        ></UsernameOrEmailInput>
-                        <UsernameOrEmailInput
-                            value={form.userName}
-                            setValue={(e) =>
-                                setForm((prev) => ({ ...prev, userName: e }))
-                            }
-                            type="username"
-                            validate={validate}
-                        ></UsernameOrEmailInput>
-                        <PasswordInput
-                            password={form.password}
-                            setPassword={(e) =>
-                                setForm((prev) => ({ ...prev, password: e }))
-                            }
-                            validate={validate}
-                        ></PasswordInput>
-                        <PasswordInput
-                            type="confirm"
-                            password={form.confirmPassword}
-                            setPassword={(e) =>
                                 setForm((prev) => ({
                                     ...prev,
-                                    confirmPassword: e,
+                                    email: e as string,
                                 }))
                             }
-                            toConfirm={form.password}
-                            validate={validate}
-                        ></PasswordInput>
+                            label="Email"
+                            type="email"
+                            Icon={LetterIcon}
+                            showError={validate}
+                            error={
+                                emailSchema.safeParse(form.email).error
+                                    ?.issues[0].message
+                            }
+                        ></Input>
+                        <Input
+                            value={form.userName}
+                            setValue={(e) =>
+                                setForm((prev) => ({
+                                    ...prev,
+                                    userName: e as string,
+                                }))
+                            }
+                            label="Username"
+                            Icon={MentionCircleIcon}
+                            showError={validate}
+                            error={
+                                userNameSchema.safeParse(form.userName).error
+                                    ?.issues[0].message
+                            }
+                        ></Input>
+                        <Input
+                            value={form.password}
+                            setValue={(e) =>
+                                setForm((prev) => ({
+                                    ...prev,
+                                    password: e as string,
+                                }))
+                            }
+                            type="password"
+                            label="Password"
+                            Icon={LockIcon}
+                            showError={validate}
+                            error={""}
+                        ></Input>
+                        <Input
+                            value={form.confirmPassword}
+                            setValue={(e) =>
+                                setForm((prev) => ({
+                                    ...prev,
+                                    confirmPassword: e as string,
+                                }))
+                            }
+                            type="confirmPassword"
+                            label="Confirm Password"
+                            Icon={ShieldCheckIcon}
+                            showError={validate}
+                            error={
+                                form.password !== form.confirmPassword
+                                    ? "Passwords do not match."
+                                    : ""
+                            }
+                        ></Input>
                     </div>
                     <div className="w-full flex flex-col justify-center items-center gap-tight">
                         <Button

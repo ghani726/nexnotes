@@ -6,8 +6,6 @@ import { redirect, useRouter, useSearchParams } from "next/navigation";
 import { Login_Action } from "@/api/auth";
 import toast from "react-hot-toast";
 import Button from "@/components/common/Button";
-import PasswordInput from "@/components/app/inputs/PasswordInput";
-import UsernameOrEmailInput from "@/components/app/inputs/UsernameOrEmail";
 import {
     emailSchema,
     passwordSchema,
@@ -15,6 +13,8 @@ import {
 } from "@packages/validation";
 import EmailVerificationDialog from "@/app/auth/EmailVerificationDialog";
 import { GoogleButton } from "@/components/common/GoogleButton";
+import { LockIcon, MentionCircleIcon } from "@solar-icons/react/linear";
+import Input from "@/components/common/Input";
 
 const LoginForm = () => {
     const searchParams = useSearchParams();
@@ -74,6 +74,12 @@ const LoginForm = () => {
         } else redirect("/app");
     };
 
+    const validateFirst = !first.trim()
+        ? "Email or Username is required"
+        : first.includes("@")
+          ? emailSchema.safeParse(first).error?.issues[0].message
+          : userNameSchema.safeParse(first).error?.issues[0].message;
+
     // 6. Form
     return (
         <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-md p-inset-lg md:p-inset-xl rounded-5xl flex flex-col justify-center items-center gap-relaxed z-5 border-main">
@@ -89,17 +95,23 @@ const LoginForm = () => {
                         </p>
                     </div>
                     <div className="inputFields w-full flex flex-col gap-normal">
-                        <UsernameOrEmailInput
+                        <Input
                             value={first}
                             setValue={setFirst}
-                            type="both"
-                            validate={validate}
-                        ></UsernameOrEmailInput>
-                        <PasswordInput
-                            password={password}
-                            setPassword={setPassword}
-                            validate={validate}
-                        ></PasswordInput>
+                            label="Email or Username"
+                            Icon={MentionCircleIcon}
+                            showError={validate}
+                            error={validateFirst}
+                        ></Input>
+                        <Input
+                            value={password}
+                            setValue={setPassword}
+                            type="password"
+                            label="Password"
+                            Icon={LockIcon}
+                            showError={validate}
+                            error={""}
+                        ></Input>
                         <div className="w-full flex justify-between items-center text-body-sm text-secondary-text px-btn-xs">
                             <label
                                 htmlFor="remember-checkbox"

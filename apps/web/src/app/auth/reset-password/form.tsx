@@ -6,8 +6,12 @@ import toast from "react-hot-toast";
 import Button from "@/components/common/Button";
 import { passwordSchema } from "@packages/validation";
 import { Forgot_Password_Action, Reset_Password_POST_Action } from "@/api/auth";
-import { LetterIcon, LockIcon } from "@solar-icons/react/linear";
-import PasswordInput from "@/components/app/inputs/PasswordInput";
+import {
+    LetterIcon,
+    LockIcon,
+    ShieldCheckIcon,
+} from "@solar-icons/react/linear";
+import Input from "@/components/common/Input";
 
 const ResetPasswordForm = ({
     error,
@@ -59,18 +63,28 @@ const ResetPasswordForm = ({
                         </p>
                     </div>
                     <div className="inputFields w-full flex flex-col gap-normal">
-                        <PasswordInput
-                            password={password}
-                            setPassword={setPassword}
-                            validate={validate}
-                        ></PasswordInput>
-                        <PasswordInput
-                            type="confirm"
-                            password={confirmPassword}
-                            setPassword={setConfirmPassword}
-                            toConfirm={password}
-                            validate={validate}
-                        ></PasswordInput>
+                        <Input
+                            value={password}
+                            setValue={setPassword}
+                            type="password"
+                            label="Password"
+                            Icon={LockIcon}
+                            showError={validate}
+                            error={""}
+                        ></Input>
+                        <Input
+                            value={confirmPassword}
+                            setValue={setConfirmPassword}
+                            type="confirmPassword"
+                            label="Confirm Password"
+                            Icon={ShieldCheckIcon}
+                            showError={validate}
+                            error={
+                                password !== confirmPassword
+                                    ? "Passwords do not match."
+                                    : ""
+                            }
+                        ></Input>
                     </div>
                     <Button
                         isWidthFull={true}
