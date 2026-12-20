@@ -21,7 +21,7 @@ const CreateUser = async (newData: IUser, client: DBClient = db) =>
 
 const UpdateUser = async (
     userID: string,
-    newData: IUser,
+    newData: Partial<IUser>,
     client: DBClient = db,
 ) =>
     await client.user.update({
