@@ -41,6 +41,7 @@ const Register = async (req: Request, res: Response) => {
         email: email,
         userName: userName,
         password: hashedPassword,
+        avatarSource: "AUTO"
     });
 
     // 5. Send email verification email
@@ -423,6 +424,7 @@ const Google = async (req: IRequest, res: Response) => {
                         fullName: result.name ?? "",
                         email: result.email,
                         emailVerified: new Date().toISOString(),
+                        avatarSource: "PROVIDER"
                     },
                     tx,
                 );
