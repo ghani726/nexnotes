@@ -98,7 +98,7 @@ const page = () => {
                             <ShieldCheckIcon></ShieldCheckIcon>
                         </div>
                         <div className="flex flex-col">
-                            <p className="text-body-md">Sign-in & security</p>
+                            <p className="text-body-md">Sign-in & Security</p>
                             <span className="text-body-sm text-secondary-text">
                                 Password, MFA, Connected Accounts
                             </span>
@@ -112,7 +112,7 @@ const page = () => {
                             <MonitorSmartphoneIcon></MonitorSmartphoneIcon>
                         </div>
                         <div className="flex flex-col">
-                            <p className="text-body-md">Active sessions</p>
+                            <p className="text-body-md">Sessions & Devices</p>
                             <span className="text-body-sm text-secondary-text">
                                 Signed-in devices
                             </span>
@@ -140,7 +140,7 @@ const page = () => {
                             <DatabaseIcon></DatabaseIcon>
                         </div>
                         <div className="flex flex-col">
-                            <p className="text-body-md">Data & account</p>
+                            <p className="text-body-md">Data & Account</p>
                             <span className="text-body-sm text-secondary-text">
                                 Export data and account deletion
                             </span>
