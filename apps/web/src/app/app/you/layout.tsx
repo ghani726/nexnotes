@@ -30,11 +30,9 @@ const YouLayout = ({ children }: { children: ReactNode }) => {
             {isMainPage ? (
                 children
             ) : (
-                <div
-                    className="fixed inset-0 z-5 flex h-dvh w-full overflow-hidden bg-background"
-                >
+                <div className="fixed inset-0 z-5 flex h-dvh w-full overflow-hidden bg-background">
                     {/* Header */}
-                    <div className="absolute top-0 bg-linear-to-b from-white dark:from-black to-transparent ms:from-transparent dark:ms:from-transparent flex ms:border-none dark:border-emerald-800 justify-between gap-2 p-3 items-center w-full">
+                    <div className="absolute top-0 bg-linear-to-b from-white dark:from-black to-transparent ms:from-transparent dark:ms:from-transparent flex justify-between gap-2 p-3 items-center w-full">
                         <div className="flex justify-center items-center gap-2">
                             <button
                                 onClick={() => router.replace("/app/you")}
@@ -47,11 +45,8 @@ const YouLayout = ({ children }: { children: ReactNode }) => {
                             </h2>
                         </div>
                     </div>
-                    {/* <div className="w-full h-full justify-start items-center gap-4 flex flex-col px-4 py-20 ms:px-6 ms:pb-6 overflow-auto">
-                        {children}
-                    </div> */}
-                    <main className="flex justify-center w-full min-h-dvh overflow-y-auto">
-                        <div className="w-full lg:max-w-7/10 px-4 md:px-6 py-18 pb-4!">
+                    <main className="flex-1 min-h-0 h-full w-full overflow-y-auto">
+                        <div className="animate-main w-full mx-auto lg:max-w-7/10 p-4 md:p-6 pt-20 md:pt-20">
                             {children}
                         </div>
                     </main>

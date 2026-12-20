@@ -1,6 +1,6 @@
 "use client";
 
-import env from "@/config/env";
+import Drawer from "@/components/common/Drawer";
 import useDataStore from "@/stores/useDataStore";
 import {
     CameraIcon,
@@ -9,17 +9,14 @@ import {
     LetterIcon,
 } from "@solar-icons/react/linear";
 import Link from "next/link";
+import { useState } from "react";
 
 const page = () => {
     const user = useDataStore((state) => state.user);
-    {
-        /* Other Settings */
-    }
+    const [open, setOpen] = useState(false);
+    
     return (
         <div className="flex flex-col w-full gap-tight">
-            {/* <div className="pl-2">
-                <h3 className="text-body-md">Settings</h3>
-            </div> */}
             <div className="flex flex-col rounded-3xl w-full overflow-hidden gap-0.5">
                 <Link
                     href={"/app/you/info"}
