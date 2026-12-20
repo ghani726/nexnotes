@@ -28,7 +28,7 @@ const Sidebar = () => {
     const path = usePathname();
 
     useEffect(() => {
-        if (path.startsWith("/app"))
+        if (path === "/app" || path === "/app/")
             setSlider(0); //eslint-disable-line
         else if (path.startsWith("/app/tasks")) setSlider(1);
         else if (path.startsWith("/app/shared")) setSlider(2);

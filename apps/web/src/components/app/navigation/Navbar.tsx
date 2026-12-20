@@ -88,7 +88,7 @@ const Navbar = () => {
                     <Link
                         key={e.number}
                         title={e.name}
-                        href={"/app"}
+                        href={e.to}
                         onClick={() =>
                             slider !== e.number && setSlider(e.number)
                         }
