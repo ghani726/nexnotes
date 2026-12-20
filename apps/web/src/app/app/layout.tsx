@@ -51,8 +51,8 @@ const AppLayout = async ({ children }: { children: ReactNode }) => {
             <div className="flex h-dvh w-full overflow-hidden">
                 <Sidebar></Sidebar>
                 {/* Main Content */}
-                <main className="flex justify-center w-full min-h-dvh overflow-y-auto">
-                    <div className="animate-main flex-1 w-full lg:max-w-7/10 p-4 md:p-6 pb-20">{children}</div>
+                <main className="flex-1 min-h-0 h-full w-full overflow-y-auto">
+                    <div className="animate-main w-full mx-auto lg:max-w-7/10 p-4 md:p-6 pb-20">{children}</div>
                 </main>
                 <Navbar></Navbar>
             </div>

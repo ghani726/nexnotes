@@ -38,7 +38,7 @@ const YouLayout = ({ children }: { children: ReactNode }) => {
                         <div className="flex justify-center items-center gap-2">
                             <button
                                 onClick={() => router.replace("/app/you")}
-                                className="hover:text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-950 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800  p-3 rounded-full cursor-pointer duration-300 ease-in-out shadow-small"
+                                className="border-main bg-surface hover:bg-neutral-hover p-3 rounded-full cursor-pointer animate-main active:scale-95 shadow-small"
                             >
                                 <ArrowLeftIcon></ArrowLeftIcon>
                             </button>
