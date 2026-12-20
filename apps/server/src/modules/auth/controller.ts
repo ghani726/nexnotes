@@ -3,6 +3,7 @@ import type { IRequest } from "@/types/request.js";
 import { runTransaction } from "@/config/db.js";
 import {
     BadRequestError,
+    ServerError,
     UnauthorizedError,
     UnprocessableEntityError,
 } from "@/utils/AppError.js";
@@ -41,7 +42,7 @@ const Register = async (req: Request, res: Response) => {
         email: email,
         userName: userName,
         password: hashedPassword,
-        avatarSource: "AUTO"
+        avatarSource: "AUTO",
     });
 
     // 5. Send email verification email
@@ -175,6 +176,7 @@ const Auth_Me = (req: IRequest, res: Response) => {
                 email: user.email,
                 userName: user.userName,
                 avatarUrl: user.avatarUrl,
+                avatarSource: user.avatarSource,
             },
         },
     });
@@ -277,7 +279,6 @@ const VerifyEmail = async (req: Request, res: Response) => {
         await AuthService.UpdateUser(
             user.id,
             {
-                ...user,
                 emailVerified: new Date(),
             },
             tx,
@@ -349,7 +350,6 @@ const ResetPassword = async (req: Request, res: Response) => {
         await AuthService.UpdateUser(
             user.id,
             {
-                ...user,
                 password: passwordHash,
             },
             tx,
@@ -384,7 +384,7 @@ const Google = async (req: IRequest, res: Response) => {
     // 3. Get the user's data from Google
     const result = await verifyGoogleCode(code);
 
-    // 4. Find user in our db
+    // 4. Find userAccount in our db with googleID
     const userAccount = await AuthService.FindUserAccount(
         result.googleId,
         "GOOGLE",
@@ -395,19 +395,29 @@ const Google = async (req: IRequest, res: Response) => {
 
     // 6. If no userAccount was found, run this block
     if (!userAccount) {
-        // 6.1 Find the user by email by result
+        // 6.1 Find the user by email from result
         const user = await AuthService.FindUser({ email: result.email });
 
         // 6.2. If user account was found, then run this block
         if (user) {
-            // 6.2.1 If our user's email is verified and result's email is a gmail, link the google account to user
+            // 6.2.1 If our user's email is verified and result's email is a gmail, link the google account to user and update the user's avatarUrl if possible
             userID = user.id;
-            if (user.emailVerified && result.isGmail)
+            if (user.emailVerified && result.isGmail) {
+                // 6.2.1.1 Create the user account
                 await AuthService.CreateUserAccount({
                     userID: userID,
                     providerAccountId: result.googleId,
                     provider: "GOOGLE",
                 });
+
+                // 6.2.1.2 If user's avatarSource is 'AUTO', then set new avatarUrl.
+                if (user.avatarSource === "AUTO")
+                    await AuthService.UpdateUser(user.id, {
+                        avatarUrl: result.picture ?? "",
+                        avatarSource: "PROVIDER",
+                    });
+            }
+
             // 6.2.2 Else throw error
             else
                 throw new UnprocessableEntityError(
@@ -424,7 +434,8 @@ const Google = async (req: IRequest, res: Response) => {
                         fullName: result.name ?? "",
                         email: result.email,
                         emailVerified: new Date().toISOString(),
-                        avatarSource: "PROVIDER"
+                        avatarUrl: result.picture ?? "",
+                        avatarSource: "PROVIDER",
                     },
                     tx,
                 );
@@ -445,7 +456,72 @@ const Google = async (req: IRequest, res: Response) => {
         }
     }
 
-    // 7. Create a new session for the user
+    // 7. If the userAccount was found, then update its email and avatar url, if possible
+    else {
+        // 7.1 Find the user by the 'userAccount's userID.
+        const user = await AuthService.FindUser({ id: userAccount.userID });
+
+        // 7.2 If no user was found, throw error
+        if (!user)
+            throw new ServerError(
+                "Something went wrong while signing you in. Please try again later.",
+            );
+
+        // 7.3 If the current email does not match user's email, run this block
+        if (result.email !== user?.email) {
+            // 7.3.1 Find the user with the new email
+            const otherUser = await AuthService.FindUser({
+                email: result.email,
+            });
+
+            // 7.3.2 If no user was found with result's email, then update the user's email with result's email
+            if (!otherUser)
+                await AuthService.UpdateUser(user.id, {
+                    email: result.email,
+                });
+        }
+
+        // 7.4 If user's avatar source is 'PROVIDER', then run this block.
+        if (user.avatarSource === "PROVIDER") {
+            // 7.4.1 Find all user's userAccounts
+            const userAccounts = await AuthService.FindUserAccounts(user.id);
+
+            // 7.4.2 Store the oldest(smallest as number) date and its id, initialize as current's created date and its id.
+            let oldestDate = new Date(userAccount.createdAt).getTime();
+            let oldestID = userAccount.id;
+
+            // 7.4.3 Loop over the userAccounts to find the oldest one
+            userAccounts.forEach((e) => {
+                // 7.4.3.1 Get the date of the current userAccount(e)
+                const currentDate = new Date(e.createdAt).getTime();
+
+                // 7.4.3.2 If the 'currentDate' is less than 'oldestDate', then update it
+                if (currentDate < oldestDate) {
+                    oldestDate = currentDate;
+                    oldestID = e.id;
+                }
+            });
+
+            // 7.4.4 Find the oldest account
+            const oldestAccount =
+                userAccounts.find((e) => e.id === oldestID) ?? userAccount;
+
+            // 7.4.5 If oldestAccount's provider is Google, then update the user's avatarUrl with new one
+            if (oldestAccount.provider === "GOOGLE" && result.picture)
+                await AuthService.UpdateUser(user.id, {
+                    avatarUrl: result.picture,
+                });
+        }
+
+        // 7.5 If user's avatarSource is 'AUTO', then set new avatarUrl
+        else if (user.avatarSource === "AUTO")
+            await AuthService.UpdateUser(user.id, {
+                avatarUrl: result.picture ?? "",
+                avatarSource: "PROVIDER",
+            });
+    }
+
+    // 8. Create a new session for the user
     const token = crypto.randomBytes(64).toString("hex");
     const tokenHash = AuthService.HashToken(token);
     const session = await AuthService.CreateSession({
@@ -456,7 +532,7 @@ const Google = async (req: IRequest, res: Response) => {
     });
     const sessionToken = `${session.id}.${token}`;
 
-    // 8. Set the token in the cookie
+    // 9. Set the token in the cookie
     res.cookie("__Host-nn_session", sessionToken, {
         httpOnly: true,
         secure: true,
@@ -465,7 +541,7 @@ const Google = async (req: IRequest, res: Response) => {
         maxAge: 30 * 24 * 60 * 60 * 1000,
     });
 
-    // 9. Send response
+    // 10. Send response
     return res.status(200).json({
         success: true,
         message: "Signed in successfully.",
