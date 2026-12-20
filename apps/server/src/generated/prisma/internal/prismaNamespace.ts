@@ -16,10 +16,10 @@
  */
 
 import * as runtime from "@prisma/client/runtime/client"
-import type * as Prisma from "../models.js"
-import { type PrismaClient } from "./class.js"
+import type * as Prisma from "../models.ts"
+import { type PrismaClient } from "./class.ts"
 
-export type * from '../models.js'
+export type * from '../models.ts'
 
 export type DMMF = typeof runtime.DMMF
 
@@ -1365,6 +1365,7 @@ export const UserScalarFieldEnum = {
   fullName: 'fullName',
   password: 'password',
   avatarUrl: 'avatarUrl',
+  avatarSource: 'avatarSource',
   emailVerified: 'emailVerified',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1602,6 +1603,20 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'AvatarSource'
+ */
+export type EnumAvatarSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AvatarSource'>
+    
+
+
+/**
+ * Reference to a field of type 'AvatarSource[]'
+ */
+export type ListEnumAvatarSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AvatarSource[]'>
     
 
 

@@ -18,6 +18,11 @@ enum AuthProvider {
   MICROSOFT
 }
 
+enum AvatarSource {
+  AUTO
+  PROVIDER
+  MANUAL
+}
 
 // =========================================================
 // ------------------------> TABLE <------------------------
@@ -32,6 +37,7 @@ model User {
   fullName        String?
   password        String?  // Stores Password hash, null be default if registered by external service, can be set later
   avatarUrl       String?  // Stores External Service picture URL or custom upload
+  avatarSource    AvatarSource   @default(AUTO) //Tells from where the avatar came from
   emailVerified        DateTime? //By default null, when verified it stores the exact time it was verified.
 
   createdAt       DateTime @default(now())

@@ -10,8 +10,8 @@
  */
 
 import type * as runtime from "@prisma/client/runtime/client"
-import * as $Enums from "./enums.js"
-import type * as Prisma from "./internal/prismaNamespace.js"
+import * as $Enums from "./enums.ts"
+import type * as Prisma from "./internal/prismaNamespace.ts"
 
 
 export type UuidFilter<$PrismaModel = never> = {
@@ -346,6 +346,23 @@ export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedJsonFilter<$PrismaModel>
   _max?: Prisma.NestedJsonFilter<$PrismaModel>
+}
+
+export type EnumAvatarSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.AvatarSource | Prisma.EnumAvatarSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.AvatarSource[] | Prisma.ListEnumAvatarSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AvatarSource[] | Prisma.ListEnumAvatarSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAvatarSourceFilter<$PrismaModel> | $Enums.AvatarSource
+}
+
+export type EnumAvatarSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AvatarSource | Prisma.EnumAvatarSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.AvatarSource[] | Prisma.ListEnumAvatarSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AvatarSource[] | Prisma.ListEnumAvatarSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAvatarSourceWithAggregatesFilter<$PrismaModel> | $Enums.AvatarSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAvatarSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAvatarSourceFilter<$PrismaModel>
 }
 
 export type JsonNullableFilter<$PrismaModel = never> =
@@ -774,6 +791,23 @@ export type NestedJsonFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumAvatarSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.AvatarSource | Prisma.EnumAvatarSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.AvatarSource[] | Prisma.ListEnumAvatarSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AvatarSource[] | Prisma.ListEnumAvatarSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAvatarSourceFilter<$PrismaModel> | $Enums.AvatarSource
+}
+
+export type NestedEnumAvatarSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AvatarSource | Prisma.EnumAvatarSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.AvatarSource[] | Prisma.ListEnumAvatarSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.AvatarSource[] | Prisma.ListEnumAvatarSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumAvatarSourceWithAggregatesFilter<$PrismaModel> | $Enums.AvatarSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAvatarSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAvatarSourceFilter<$PrismaModel>
 }
 
 export type NestedJsonNullableFilter<$PrismaModel = never> =

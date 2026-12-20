@@ -62,3 +62,12 @@ export const AuthProvider = {
 } as const
 
 export type AuthProvider = (typeof AuthProvider)[keyof typeof AuthProvider]
+
+
+export const AvatarSource = {
+  AUTO: 'AUTO',
+  PROVIDER: 'PROVIDER',
+  MANUAL: 'MANUAL'
+} as const
+
+export type AvatarSource = (typeof AvatarSource)[keyof typeof AvatarSource]

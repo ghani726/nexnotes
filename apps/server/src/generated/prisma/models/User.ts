@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.js"
-import type * as Prisma from "../internal/prismaNamespace.js"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model User
@@ -31,6 +31,7 @@ export type UserMinAggregateOutputType = {
   fullName: string | null
   password: string | null
   avatarUrl: string | null
+  avatarSource: $Enums.AvatarSource | null
   emailVerified: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -43,6 +44,7 @@ export type UserMaxAggregateOutputType = {
   fullName: string | null
   password: string | null
   avatarUrl: string | null
+  avatarSource: $Enums.AvatarSource | null
   emailVerified: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,6 +57,7 @@ export type UserCountAggregateOutputType = {
   fullName: number
   password: number
   avatarUrl: number
+  avatarSource: number
   emailVerified: number
   createdAt: number
   updatedAt: number
@@ -69,6 +72,7 @@ export type UserMinAggregateInputType = {
   fullName?: true
   password?: true
   avatarUrl?: true
+  avatarSource?: true
   emailVerified?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +85,7 @@ export type UserMaxAggregateInputType = {
   fullName?: true
   password?: true
   avatarUrl?: true
+  avatarSource?: true
   emailVerified?: true
   createdAt?: true
   updatedAt?: true
@@ -93,6 +98,7 @@ export type UserCountAggregateInputType = {
   fullName?: true
   password?: true
   avatarUrl?: true
+  avatarSource?: true
   emailVerified?: true
   createdAt?: true
   updatedAt?: true
@@ -178,6 +184,7 @@ export type UserGroupByOutputType = {
   fullName: string | null
   password: string | null
   avatarUrl: string | null
+  avatarSource: $Enums.AvatarSource
   emailVerified: Date | null
   createdAt: Date
   updatedAt: Date
@@ -211,6 +218,7 @@ export type UserWhereInput = {
   fullName?: Prisma.StringNullableFilter<"User"> | string | null
   password?: Prisma.StringNullableFilter<"User"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFilter<"User"> | $Enums.AvatarSource
   emailVerified?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -233,6 +241,7 @@ export type UserOrderByWithRelationInput = {
   fullName?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatarSource?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -258,6 +267,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   fullName?: Prisma.StringNullableFilter<"User"> | string | null
   password?: Prisma.StringNullableFilter<"User"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFilter<"User"> | $Enums.AvatarSource
   emailVerified?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -280,6 +290,7 @@ export type UserOrderByWithAggregationInput = {
   fullName?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatarSource?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -298,6 +309,7 @@ export type UserScalarWhereWithAggregatesInput = {
   fullName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   password?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  avatarSource?: Prisma.EnumAvatarSourceWithAggregatesFilter<"User"> | $Enums.AvatarSource
   emailVerified?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -310,6 +322,7 @@ export type UserCreateInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -332,6 +345,7 @@ export type UserUncheckedCreateInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -354,6 +368,7 @@ export type UserUpdateInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -376,6 +391,7 @@ export type UserUncheckedUpdateInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -398,6 +414,7 @@ export type UserCreateManyInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -410,6 +427,7 @@ export type UserUpdateManyMutationInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -422,6 +440,7 @@ export type UserUncheckedUpdateManyInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -439,6 +458,7 @@ export type UserCountOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   password?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  avatarSource?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -451,6 +471,7 @@ export type UserMaxOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   password?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  avatarSource?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -463,6 +484,7 @@ export type UserMinOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   password?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  avatarSource?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -552,6 +574,10 @@ export type UserUpdateOneRequiredWithoutUserIntegrationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserIntegrationsInput, Prisma.UserUpdateWithoutUserIntegrationsInput>, Prisma.UserUncheckedUpdateWithoutUserIntegrationsInput>
 }
 
+export type EnumAvatarSourceFieldUpdateOperationsInput = {
+  set?: $Enums.AvatarSource
+}
+
 export type UserCreateNestedOneWithoutSessionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
@@ -615,6 +641,7 @@ export type UserCreateWithoutCollectionsInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -636,6 +663,7 @@ export type UserUncheckedCreateWithoutCollectionsInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -673,6 +701,7 @@ export type UserUpdateWithoutCollectionsInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -694,6 +723,7 @@ export type UserUncheckedUpdateWithoutCollectionsInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -715,6 +745,7 @@ export type UserCreateWithoutNotesInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -736,6 +767,7 @@ export type UserUncheckedCreateWithoutNotesInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -773,6 +805,7 @@ export type UserUpdateWithoutNotesInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -794,6 +827,7 @@ export type UserUncheckedUpdateWithoutNotesInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -815,6 +849,7 @@ export type UserCreateWithoutTasksInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -836,6 +871,7 @@ export type UserUncheckedCreateWithoutTasksInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -873,6 +909,7 @@ export type UserUpdateWithoutTasksInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -894,6 +931,7 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -915,6 +953,7 @@ export type UserCreateWithoutSentSharesInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -936,6 +975,7 @@ export type UserUncheckedCreateWithoutSentSharesInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -962,6 +1002,7 @@ export type UserCreateWithoutReceivedSharesInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -983,6 +1024,7 @@ export type UserUncheckedCreateWithoutReceivedSharesInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1020,6 +1062,7 @@ export type UserUpdateWithoutSentSharesInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1041,6 +1084,7 @@ export type UserUncheckedUpdateWithoutSentSharesInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1073,6 +1117,7 @@ export type UserUpdateWithoutReceivedSharesInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1094,6 +1139,7 @@ export type UserUncheckedUpdateWithoutReceivedSharesInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1115,6 +1161,7 @@ export type UserCreateWithoutUserIntegrationsInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1136,6 +1183,7 @@ export type UserUncheckedCreateWithoutUserIntegrationsInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1173,6 +1221,7 @@ export type UserUpdateWithoutUserIntegrationsInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1194,6 +1243,7 @@ export type UserUncheckedUpdateWithoutUserIntegrationsInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1215,6 +1265,7 @@ export type UserCreateWithoutSessionsInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1236,6 +1287,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1273,6 +1325,7 @@ export type UserUpdateWithoutSessionsInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1294,6 +1347,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1315,6 +1369,7 @@ export type UserCreateWithoutAuthChallengesInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1336,6 +1391,7 @@ export type UserUncheckedCreateWithoutAuthChallengesInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1373,6 +1429,7 @@ export type UserUpdateWithoutAuthChallengesInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1394,6 +1451,7 @@ export type UserUncheckedUpdateWithoutAuthChallengesInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1415,6 +1473,7 @@ export type UserCreateWithoutMfaFactorInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1436,6 +1495,7 @@ export type UserUncheckedCreateWithoutMfaFactorInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1473,6 +1533,7 @@ export type UserUpdateWithoutMfaFactorInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1494,6 +1555,7 @@ export type UserUncheckedUpdateWithoutMfaFactorInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1515,6 +1577,7 @@ export type UserCreateWithoutUserAccountsInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1536,6 +1599,7 @@ export type UserUncheckedCreateWithoutUserAccountsInput = {
   fullName?: string | null
   password?: string | null
   avatarUrl?: string | null
+  avatarSource?: $Enums.AvatarSource
   emailVerified?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1573,6 +1637,7 @@ export type UserUpdateWithoutUserAccountsInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1594,6 +1659,7 @@ export type UserUncheckedUpdateWithoutUserAccountsInput = {
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarSource?: Prisma.EnumAvatarSourceFieldUpdateOperationsInput | $Enums.AvatarSource
   emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1718,6 +1784,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   fullName?: boolean
   password?: boolean
   avatarUrl?: boolean
+  avatarSource?: boolean
   emailVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1741,6 +1808,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   fullName?: boolean
   password?: boolean
   avatarUrl?: boolean
+  avatarSource?: boolean
   emailVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1753,6 +1821,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   fullName?: boolean
   password?: boolean
   avatarUrl?: boolean
+  avatarSource?: boolean
   emailVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1765,12 +1834,13 @@ export type UserSelectScalar = {
   fullName?: boolean
   password?: boolean
   avatarUrl?: boolean
+  avatarSource?: boolean
   emailVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "userName" | "fullName" | "password" | "avatarUrl" | "emailVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "userName" | "fullName" | "password" | "avatarUrl" | "avatarSource" | "emailVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   collections?: boolean | Prisma.User$collectionsArgs<ExtArgs>
   notes?: boolean | Prisma.User$notesArgs<ExtArgs>
@@ -1808,6 +1878,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     fullName: string | null
     password: string | null
     avatarUrl: string | null
+    avatarSource: $Enums.AvatarSource
     emailVerified: Date | null
     createdAt: Date
     updatedAt: Date
@@ -2250,6 +2321,7 @@ export interface UserFieldRefs {
   readonly fullName: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly avatarUrl: Prisma.FieldRef<"User", 'String'>
+  readonly avatarSource: Prisma.FieldRef<"User", 'AvatarSource'>
   readonly emailVerified: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>

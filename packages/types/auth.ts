@@ -1,4 +1,4 @@
-import type { AuthChallengePurpose } from "../../apps/server/src/generated/prisma/client.ts";
+import type { AuthChallengePurpose, AvatarSource } from "../../apps/server/src/generated/prisma/client.ts";
 import type { JsonValue } from "../../apps/server/src/generated/prisma/internal/prismaNamespaceBrowser.ts";
 
 export interface IUser {
@@ -8,6 +8,7 @@ export interface IUser {
     userName?: string | null;
     password?: string | null;
     avatarUrl?: string | null;
+    avatarSource: AvatarSource;
     emailVerified?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
