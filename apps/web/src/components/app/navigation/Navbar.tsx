@@ -9,6 +9,7 @@ import {
     UserCircleIcon,
     UsersGroupRoundedIcon,
 } from "@solar-icons/react/dynamic";
+import useMediaQuery from "@/utils/useMediaQuery";
 const Navbar = () => {
     const [slider, setSlider] = useState(0);
 
@@ -73,16 +74,21 @@ const Navbar = () => {
             name: "You",
         },
     ];
+
+    const isDesktop = useMediaQuery(); // Returns true if vw is greater than md.
+    const isTopLevelAppRoute = /^\/app(?:\/[^/]+)?\/?$/.test(path); // Returns true if path is '/app/*' and false on everything like '/app/*/*' etc.
+
     return (
         <nav
-            className={`flex p-inset-2xs md:sr-only fixed bottom-3 left-1/2 -translate-x-1/2 rounded-full opacity-100 -translate-y md:-translate-y-full md:opacity-0 transition-all ease-in-out duration-300 justify-center items-center bg-surface dark:bg-gray-800 shadow-large max-h-16 h-14`}
+            inert={isDesktop || !isTopLevelAppRoute}
+            className={`fixed bottom-3 left-1/2 -translate-x-1/2 md:translate-y-full md:pointer-events-none opacity-100 md:opacity-0 animate-main flex p-inset-2xs rounded-full justify-center items-center bg-surface shadow-large max-h-16 h-14`}
         >
             <div className="flex justify-around items-center h-full relative">
                 <div
                     style={{
                         transform: `translateX(${slider * 100}%)`,
                     }}
-                    className="absolute inset-y-0 left-0 animate-main rounded-full h-full w-1/4 bg-brand z-2"
+                    className="absolute inset-y-0 left-0 animate-main rounded-full h-full w-1/4 bg-brand hover:bg-brand-hover cursor-pointer z-2"
                 ></div>
                 {Links.map((e) => (
                     <Link
@@ -92,7 +98,7 @@ const Navbar = () => {
                         onClick={() =>
                             slider !== e.number && setSlider(e.number)
                         }
-                        className={`p-inset-md w-18 h-full flex justify-center items-center rounded-full cursor-pointer animate-main ${slider === e.number ? "text-contrast" : "hover:bg-gray-100 dark:hover:bg-gray-900"}`}
+                        className={`h-full w-18 p-inset-md flex justify-center items-center rounded-full cursor-pointer animate-main focus-visible:outline-brand ${slider === e.number ? "text-contrast" : "hover:bg-brand/10"}`}
                     >
                         {e.icon}
                     </Link>
