@@ -367,9 +367,15 @@ const ResetPassword = async (req: Request, res: Response) => {
 
         // 12. Delete all sessions
         await AuthService.DeleteSessions(user.id);
+
+        // 13. If user's email address is not verified yet, then set it to current date as it has already proved owner ship of email.
+        if (!user.emailVerified)
+            await AuthService.UpdateUser(user.id, {
+                emailVerified: new Date(),
+            });
     });
 
-    // 13. Send response
+    // 14. Send response
     return res.status(201).json({
         success: true,
         message: "Password reset successful.",
@@ -440,7 +446,7 @@ const Google = async (req: IRequest, res: Response) => {
                     {
                         fullName: result.name ?? "",
                         email: result.email,
-                        emailVerified: new Date().toISOString(),
+                        emailVerified: new Date(),
                         avatarUrl: result.picture ?? "",
                         avatarSource: "PROVIDER",
                     },
