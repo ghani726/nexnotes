@@ -21,7 +21,33 @@ export const emailSchema = z
         z.email({
             error: "Please enter a valid email address.",
         }),
-    );
+    )
+    .superRefine((email, ctx) => {
+        const [localPart, domain] = email.toLowerCase().split("@");
+
+        // Gmail: Reject dots and plus aliases.
+        if (domain === "gmail.com") {
+            if (localPart.includes(".") || localPart.includes("+")) {
+                ctx.addIssue({
+                    code: "custom",
+                    message:
+                        "Please enter your Gmail address without dots or a +tag.",
+                });
+            }
+        }
+
+        // Outlook: Reject plus aliases.
+        else if (domain === "outlook.com") {
+            if (localPart.includes("+")) {
+                ctx.addIssue({
+                    code: "custom",
+                    message:
+                        "Please enter your Outlook address without a +tag.",
+                });
+            }
+        }
+    })
+    .transform((email) => email.toLowerCase());
 
 export const userNameSchema = z
     .string("Username is required.")
