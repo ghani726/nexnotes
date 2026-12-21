@@ -1,8 +1,8 @@
 "use client";
 
 import Button from "@/components/common/Button";
-import ThemeSwitcher from "@/components/web/ThemeSwitcher";
 import Logout from "@/utils/Logout";
+import useMediaQuery from "@/utils/useMediaQuery";
 import {
     ArchiveDownMinimalisticIcon,
     ChatRoundQuestionMarkIcon,
@@ -40,7 +40,7 @@ const Sidebar = () => {
     // Classes
     const navElementClass = (num: number) =>
         `p-inset-md w-full flex items-center ${hide ? "justify-center aspect-square rounded-full" : "justify-start rounded-3xl"} gap-snug  cursor-pointer animate-main ${slider === num ? "text-contrast" : "hover:bg-gray-100 dark:hover:bg-gray-900"}`;
-    const navClass = `${hide ? "rounded-full" : "rounded-3xl"} flex-col justify-center items-center gap-tight w-full bg-surface shadow-medium relative border-main`;
+    const navClass = `${hide ? "rounded-full" : "rounded-3xl"} flex-col justify-center items-center gap-tight ${hide ? "w-14" : "w-36"} bg-surface shadow-medium relative border-main`;
     const labelClass = `font-semibold text-sm animate-slide-in-left z-5 ${hide ? "hidden" : "flex"}`;
     const iconClass = "h-5 w-5 z-5 shrink-0";
     const iconSize = 20;
@@ -123,9 +123,13 @@ const Sidebar = () => {
     ];
 
     const router = useRouter();
+    const isDesktop = useMediaQuery(); // Returns true if vw is greater than md.
+    const isTopLevelAppRoute = /^\/app(?:\/[^/]+)?\/?$/.test(path); // Returns true if path is '/app/*' and false on everything like '/app/*/*' etc.
+
     return (
         <aside
-            className={`hidden md:flex flex-col justify-between  items-center h-full p-inset-xs ${hide ? "min-w-18 max-w-18" : "min-w-40"}`}
+            inert={!isDesktop || !isTopLevelAppRoute}
+            className={`fixed flex flex-col justify-between items-start h-full ${hide ? "min-w-18 max-w-18" : "min-w-40"} p-inset-xs gap-normal -translate-x-18 md:translate-x-0 animate-main opacity-0 md:opacity-100 pointer-events-none md:pointer-events-auto`}
         >
             {/* Button to Open & Close Sidebar */}
             <Button
@@ -133,7 +137,7 @@ const Sidebar = () => {
                 showBorder={true}
                 type="Secondary"
                 size="NULL"
-                className="w-full min-h-13"
+                className={`w-full h-14 ${hide ? "max-w-14" : "max-w-36"}`}
                 isSquare={hide}
                 onClick={() => setHide((prev) => !prev)}
             >
@@ -168,12 +172,72 @@ const Sidebar = () => {
                     </Link>
                 ))}
             </nav>
-
-            <ThemeSwitcher
-                isCol={hide}
-                isWidthFull={true}
-                showShadow={true}
-            ></ThemeSwitcher>
+            <nav className={navClass}>
+                <div
+                    style={{
+                        transform: `translateY(${slider * 100}%)`,
+                    }}
+                    className={`absolute cursor-pointer animate-main ${hide ? "rounded-full" : "rounded-3xl"} w-full  bg-brand z-2 ${hide ? "aspect-square" : "h-1/6"}`}
+                ></div>
+                {Links.map((e) => (
+                    <Link
+                        key={e.number}
+                        title={e.name}
+                        href={e.to}
+                        onClick={() =>
+                            slider !== e.number && setSlider(e.number)
+                        }
+                        className={navElementClass(e.number)}
+                    >
+                        {e.icon}
+                        <p className={labelClass}>{e.name}</p>
+                    </Link>
+                ))}
+            </nav>
+            <nav className={navClass}>
+                <div
+                    style={{
+                        transform: `translateY(${slider * 100}%)`,
+                    }}
+                    className={`absolute cursor-pointer animate-main ${hide ? "rounded-full" : "rounded-3xl"} w-full  bg-brand z-2 ${hide ? "aspect-square" : "h-1/6"}`}
+                ></div>
+                {Links.map((e) => (
+                    <Link
+                        key={e.number}
+                        title={e.name}
+                        href={e.to}
+                        onClick={() =>
+                            slider !== e.number && setSlider(e.number)
+                        }
+                        className={navElementClass(e.number)}
+                    >
+                        {e.icon}
+                        <p className={labelClass}>{e.name}</p>
+                    </Link>
+                ))}
+            </nav>
+            <nav className={navClass}>
+                <div
+                    style={{
+                        transform: `translateY(${slider * 100}%)`,
+                    }}
+                    className={`absolute cursor-pointer animate-main ${hide ? "rounded-full" : "rounded-3xl"} w-full  bg-brand z-2 ${hide ? "aspect-square" : "h-1/6"}`}
+                ></div>
+                {Links.map((e) => (
+                    <Link
+                        key={e.number}
+                        title={e.name}
+                        href={e.to}
+                        onClick={() =>
+                            slider !== e.number && setSlider(e.number)
+                        }
+                        className={navElementClass(e.number)}
+                    >
+                        {e.icon}
+                        <p className={labelClass}>{e.name}</p>
+                    </Link>
+                ))}
+            </nav>
 
             {/* Help & Logout */}
             <nav className={navClass}>

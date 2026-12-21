@@ -48,14 +48,14 @@ const AppLayout = async ({ children }: { children: ReactNode }) => {
 
     return (
         <AuthProvider user={data.data.user}>
-            <div className="flex h-dvh w-full overflow-hidden">
-                <Sidebar></Sidebar>
-                {/* Main Content */}
-                <main className="flex-1 min-h-0 h-full w-full overflow-y-auto">
-                    <div className="animate-main w-full mx-auto lg:max-w-7/10 p-4 md:p-6 pb-20">{children}</div>
-                </main>
-                <Navbar></Navbar>
-            </div>
+            <Sidebar></Sidebar>
+            {/* Main Content */}
+            <main className="flex-1 min-h-0 h-dvh w-full overflow-y-auto">
+                <div className="animate-main w-full mx-auto lg:max-w-7/10 p-4 md:p-6 md:pl-22 pb-20">
+                    {children}
+                </div>
+            </main>
+            <Navbar></Navbar>
         </AuthProvider>
     );
 };
