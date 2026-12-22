@@ -1,6 +1,5 @@
 "use client";
-// import { Home, PieChart, Wallet, Ellipsis, Receipt } from "lucide-react";
-import { useEffect, useState } from "react";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -10,17 +9,18 @@ import {
     UsersGroupRoundedIcon,
 } from "@solar-icons/react/dynamic";
 import useMediaQuery from "@/utils/useMediaQuery";
-const Navbar = () => {
-    const [slider, setSlider] = useState(0);
 
+const Navbar = () => {
     const path = usePathname();
-    useEffect(() => {
-        if (path === "/app" || path === "/app/")
-            setSlider(0); //eslint-disable-line
-        else if (path.startsWith("/app/tasks")) setSlider(1);
-        else if (path.startsWith("/app/shared")) setSlider(2);
-        else if (path.startsWith("/app/you")) setSlider(3);
-    }, [path]);
+
+    const slider =
+        path === "/app" || path === "/app/"
+            ? 0
+            : path === "/app/tasks" || path.startsWith("/app/tasks/")
+              ? 1
+              : path === "/app/shared" || path.startsWith("/app/shared/")
+                ? 2
+                : 3;
 
     const iconClass = "h-5 w-5 z-5 shrink-0";
     const iconSize = 24;
@@ -95,9 +95,6 @@ const Navbar = () => {
                         key={e.number}
                         title={e.name}
                         href={e.to}
-                        onClick={() =>
-                            slider !== e.number && setSlider(e.number)
-                        }
                         className={`h-full w-18 p-inset-md flex justify-center items-center rounded-full cursor-pointer animate-main focus-visible:outline-brand ${slider === e.number ? "text-contrast" : "hover:bg-brand/10"}`}
                     >
                         {e.icon}
