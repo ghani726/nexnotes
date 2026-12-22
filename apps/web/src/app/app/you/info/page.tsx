@@ -8,13 +8,15 @@ import {
     MentionCircleIcon,
     LetterIcon,
 } from "@solar-icons/react/linear";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
 const page = () => {
     const user = useDataStore((state) => state.user);
     const [open, setOpen] = useState(false);
-    
+    const [imageError, setImageError] = useState(false);
+
     return (
         <div className="flex flex-col w-full gap-tight">
             <div className="flex flex-col rounded-3xl w-full overflow-hidden gap-0.5">
@@ -29,9 +31,20 @@ const page = () => {
                             </div>
                             <p className="text-body-md">Profile Picture</p>
                         </div>
-                        <div className="flex justify-center items-center h-14 w-14 rounded-full bg-brand text-h3 text-contrast">
-                            {user?.avatarUrl ? (
-                                <div></div>
+                        <div className="relative w-14 aspect-square rounded-full bg-brand text-h2 text-contrast flex justify-center items-center shrink-0 overflow-hidden">
+                            {user?.avatarSource !== "AUTO" &&
+                            typeof user?.avatarUrl === "string" &&
+                            user?.avatarUrl &&
+                            !imageError ? (
+                                <Image
+                                    src={user?.avatarUrl ?? null}
+                                    alt={`${user?.fullName}'s profile picture`}
+                                    sizes="56px"
+                                    fill
+                                    className="object-cover w-full h-full"
+                                    onError={() => setImageError(true)}
+                                    unoptimized
+                                />
                             ) : (
                                 user?.fullName?.[0]
                             )}

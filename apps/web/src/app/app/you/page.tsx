@@ -11,10 +11,13 @@ import {
     Tuning2Icon,
     DatabaseIcon,
 } from "@solar-icons/react/linear";
+import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 const page = () => {
     const user = useDataStore((state) => state.user);
+    const [imageError, setImageError] = useState(false);
     return (
         <div className="flex flex-col items-center justify-start gap-normal">
             {/* User Bar */}
@@ -22,8 +25,23 @@ const page = () => {
                 href={"/app/you/info"}
                 className="flex justify-start items-center p-4 rounded-3xl gap-normal bg-surface w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15 animate-main"
             >
-                <div className="w-14 aspect-square rounded-full bg-brand text-h2 text-contrast flex justify-center items-center shrink-0">
-                    {user?.fullName?.[0]}   
+                <div className="relative w-14 aspect-square rounded-full bg-brand text-h2 text-contrast flex justify-center items-center shrink-0 overflow-hidden">
+                    {user?.avatarSource !== "AUTO" &&
+                    typeof user?.avatarUrl === "string" &&
+                    user?.avatarUrl &&
+                    !imageError ? (
+                        <Image
+                            src={user?.avatarUrl ?? null}
+                            alt={`${user?.fullName}'s profile picture`}
+                            sizes="56px"
+                            fill
+                            className="object-cover w-full h-full"
+                            onError={() => setImageError(true)}
+                            unoptimized
+                        />
+                    ) : (
+                        user?.fullName?.[0]
+                    )}
                 </div>
                 <div className="flex flex-col">
                     <h4 className="text-h4 leading-[1.1]">{user?.fullName}</h4>
