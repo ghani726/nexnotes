@@ -1,11 +1,8 @@
 import { ReactNode } from "react";
 import { redirect } from "next/navigation";
-import AuthProvider from "@/components/app/providers/Auth";
-import Sidebar from "@/components/app/navigation/Sidebar";
-import Navbar from "@/components/app/navigation/Navbar";
-import { Auth_Me_Action } from "@/api/auth";
 import { cookies } from "next/headers";
-import toast from "react-hot-toast";
+import { Auth_Me_Action } from "@/api/auth";
+import AppShell from "@/components/app/AppShell";
 
 const AppLayout = async ({ children }: { children: ReactNode }) => {
     // 1. Get the cookie
@@ -46,18 +43,7 @@ const AppLayout = async ({ children }: { children: ReactNode }) => {
             `/auth/login?message=${encodeURIComponent(data.message ?? "Session expired.")}`,
         );
 
-    return (
-        <AuthProvider user={data.data.user}>
-            <Sidebar></Sidebar>
-            {/* Main Content */}
-            <main className="flex-1 min-h-0 h-dvh w-full overflow-y-auto">
-                <div className="animate-main w-full mx-auto lg:max-w-7/10 p-4 md:p-6 md:pl-22 pb-20">
-                    {children}
-                </div>
-            </main>
-            <Navbar></Navbar>
-        </AuthProvider>
-    );
+    return <AppShell user={data.data.user}>{children}</AppShell>
 };
 
 export default AppLayout;

@@ -19,11 +19,14 @@ import {
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
 
-const Sidebar = () => {
-    const [hide, setHide] = useState(true);
-
+const Sidebar = ({
+    hide,
+    setHide,
+}: {
+    hide: boolean;
+    setHide: (value: boolean | ((value: boolean) => boolean)) => void;
+}) => {
     const path = usePathname();
     const router = useRouter();
     const isDesktop = useMediaQuery();
