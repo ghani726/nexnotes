@@ -10,18 +10,32 @@ import {
     type ReactNode,
 } from "react";
 import { CloseIcon } from "@solar-icons/react/linear/close";
+import Button from "@/components/common/Button";
 
 interface ResponsiveDrawerProps {
     open: boolean;
     onClose: () => void;
     title: string;
     children: ReactNode;
+    header?: {
+        hide?: boolean;
+        hideOnDesktop?: boolean;
+        hideOnMobile?: boolean;
+        hideTitle?: boolean;
+        hideClose?: boolean;
+    };
 }
 
 // Upward drag resistance
 const dampen = (value: number) => Math.max(0, 8 * (Math.log(value + 1) - 2));
 
-const Drawer = ({ open, onClose, title, children }: ResponsiveDrawerProps) => {
+const Drawer = ({
+    open,
+    onClose,
+    title,
+    children,
+    header,
+}: ResponsiveDrawerProps) => {
     const titleId = useId();
     const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -285,21 +299,29 @@ const Drawer = ({ open, onClose, title, children }: ResponsiveDrawerProps) => {
                 </div>
 
                 {/* Header */}
-                <div className="absolute top-6 left-0 px-4 md:px-6 flex justify-between gap-2 items-center w-full">
-                    <h2 className="border-main bg-surface px-6 py-2 rounded-full text-h3 text-brand shadow-small line-clamp-1 wrap-anywhere">
+                <div
+                    className={`${header?.hide ? "hidden" : header?.hideOnMobile ? "hidden md:flex" : header?.hideOnDesktop ? "flex md:hidden" : "flex"} absolute top-6 left-0 px-4 md:px-6 justify-between gap-2 items-center w-full`}
+                >
+                    <h2
+                        className={`border-main bg-surface px-6 py-2 rounded-full text-h3 text-brand shadow-small line-clamp-1 wrap-anywhere ${header?.hideTitle && "hidden"}`}
+                    >
                         {title}
                     </h2>
 
-                    <button
+                    <Button
+                        type="Secondary"
+                        size="NULL"
                         onClick={closeDrawer}
-                        className="border-main bg-surface hover:bg-neutral-hover p-3 rounded-full cursor-pointer animate-main active:scale-95 shadow-small"
+                        className={`border-main bg-surface hover:bg-neutral-hover p-3 rounded-full cursor-pointer animate-main active:scale-95 shadow-small ${header?.hideClose && "hidden"}`}
                     >
                         <CloseIcon></CloseIcon>
-                    </button>
+                    </Button>
                 </div>
 
                 {/* Content */}
-                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pt-14 md:p-6 md:pt-22">
+                <div
+                    className={`${header?.hide ? "pt-auto" : header?.hideOnMobile ? "pt-auto md:pt-22" : header?.hideOnDesktop ? "pt-14 md:pt-auto" : "pt-14 md:pt-22"} min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 md:p-6`}
+                >
                     {children}
                 </div>
             </div>
