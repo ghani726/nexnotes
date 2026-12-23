@@ -32,7 +32,7 @@ const page = () => {
                     !imageError ? (
                         <Image
                             src={user?.avatarUrl ?? null}
-                            alt={`${user?.fullName}'s profile picture`}
+                            alt={`${user?.fullName}'s avatar`}
                             sizes="56px"
                             fill
                             className="object-cover w-full h-full"
