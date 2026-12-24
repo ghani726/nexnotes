@@ -582,16 +582,28 @@
   @apply relative flex justify-center items-center gap-xs rounded-full animate-main cursor-pointer disabled:cursor-not-allowed active:scale-95 disabled:active:scale-100 shrink-0 focus-visible:outline-2 focus-visible:outline-brand-hover;
 }
 
-@utility button-brand {
+@utility button-primary-solid {
   @apply button-base bg-brand disabled:bg-brand/50 hover:bg-brand-hover text-contrast font-semibold;
 }
 
-@utility button-secondary {
-  @apply button-base bg-brand disabled:bg-brand/50 hover:bg-brand-hover text-brand-text;
+@utility button-primary-outline {
+  @apply button-base bg-transparent disabled:text-neutral hover:bg-brand-hover/10 text-brand font-semibold border border-brand;
 }
 
-@utility button-tertiary {
-  @apply button-base bg-neutral disabled:bg-neutral/50 hover:bg-neutral-hover;
+@utility button-secondary-solid {
+  @apply button-base bg-surface disabled:text-neutral hover:bg-neutral-hover text-secondary-text;
+}
+
+@utility button-secondary-outline {
+  @apply button-base bg-transparent disabled:text-neutral hover:bg-neutral-hover text-secondary-text border-main;
+}
+
+@utility button-destructive-solid {
+  @apply button-base bg-status-error-solid-bg disabled:bg-status-error-solid-bg/50 hover:bg-status-error-solid-hover-bg text-contrast font-semibold focus-visible:outline-2 focus-visible:outline-status-error-solid-bg;
+}
+
+@utility button-destructive-outline {
+  @apply button-base bg-transparent disabled:text-neutral hover:bg-status-error-solid-hover-bg text-status-error-solid-text font-semibold border border-status-error-solid-bg focus-visible:outline-status-error-solid-bg;
 }
 
 /* #endregion */

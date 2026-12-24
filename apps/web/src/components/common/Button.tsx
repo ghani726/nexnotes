@@ -1,80 +1,112 @@
 "use client";
 
 import { LoaderIcon } from "@solar-icons/react/linear";
-import { redirect, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ReactNode } from "react";
 
 const Button = ({
-    onClick,
-    isSubmitting = false,
-    title = "Button",
-    type = "Primary",
-    size = "M",
+    // Design
+    intent = "PRIMARY",
+    variant = "SOLID",
+    size = "md",
+    isSquare = false,
     isWidthFull = false,
     showShadow = false,
     showBorder = false,
+
+    // Basic Details
+    title = "Button",
     id,
     className,
-    isSquare = false,
+    children,
+
+    // Functionality
+    isSubmitting = false,
+    onClick,
     redirectIt,
     href,
-    children,
 }: {
-    onClick?: () => void;
-    isSubmitting?: boolean;
-    title?: string;
-    type?: "Primary" | "Secondary" | "Tertiary";
-    size?: "S" | "M" | "L" | "XL" | "NULL";
+    // Design
+    intent?: "PRIMARY" | "SECONDARY" | "DESTRUCTIVE";
+    variant?: "SOLID" | "OUTLINE";
+    size?: "sm" | "md" | "lg" | "xl" | "null";
+    isSquare?: boolean;
     isWidthFull?: boolean;
     showShadow?: boolean;
     showBorder?: boolean;
-    isSquare?: boolean;
+
+    // Basic Details
+    title?: string;
     className?: string;
     id?: string;
+    children: ReactNode;
+
+    // Functionality
+    isSubmitting?: boolean;
+    onClick?: () => void;
     href?: string;
     redirectIt?: boolean;
-    children: ReactNode;
 }) => {
+    // 1. An array to store all the classes
     const styles = [];
 
-    if (size === "S") styles.push("px-md h-10 max-h-10 text-body-sm");
-    else if (size === "M") styles.push("px-lg h-12 max-h-12");
-    else if (size === "L") styles.push("px-xl h-14 max-h-14");
-    else if (size === "XL") styles.push("px-2xl h-16 max-h-16");
-    else if (size === "NULL") styles.push("");
+    // 2. Configure the size of the button
+    if (size === "sm") styles.push("px-md h-10 max-h-10 text-body-sm");
+    else if (size === "md") styles.push("px-lg h-12 max-h-12");
+    else if (size === "lg") styles.push("px-xl h-14 max-h-14");
+    else if (size === "xl") styles.push("px-2xl h-16 max-h-16");
+    else if (size === "null") styles.push("");
 
-    if (type === "Primary") styles.push("button-brand", "text-link");
-    else if (type === "Secondary") styles.push("button-secondary");
-    else if (type === "Tertiary") styles.push("button-tertiary");
+    // 3. Configure styling by intent and variant
+    if (intent === "PRIMARY")
+        variant === "SOLID"
+            ? styles.push("button-primary-solid", "text-link")
+            : styles.push("button-primary-outline");
+    else if (intent === "SECONDARY")
+        variant === "SOLID"
+            ? styles.push("button-secondary-solid", "text-link")
+            : styles.push("button-secondary-outline");
+    else if (intent === "DESTRUCTIVE")
+        variant === "SOLID"
+            ? styles.push("button-destructive-solid", "text-link")
+            : styles.push("button-destructive-outline");
 
-    if (isSquare) styles.push("px-0 aspect-square");
-    if (isWidthFull) styles.push("w-full");
+    // 4. Add conditional styles
+    if (isSquare) styles.push("p-0! aspect-square!");
+    if (isWidthFull) styles.push("w-full!");
     if (showShadow) styles.push("shadow-medium");
     if (showBorder) styles.push("border-main");
-    // if (isSquare) styles.push("px-0 aspect-square");
 
+    // 5. Get a router instance to perform routing
     const router = useRouter();
 
     return (
         <button
             id={id ?? ""}
             title={title}
+            // 6. Run the desired function conditionally or perform routing
             onClick={() =>
+                // 6.1 If href was provided then do it
                 href
-                    ? window.location.pathname === href
+                    ? // 6.1.1 If current pathname matches required one, then do a reload else
+                      window.location.pathname === href
                         ? window.location.reload()
-                        : redirectIt
-                          ? redirect(href ?? "/")
+                        : // 6.1.1.1 Check if it asks o redirect, if it asks to, then redirect else do a simple navigation
+                          redirectIt
+                          ? router.replace(href)
                           : router.push(href ?? "/")
-                    : onClick && onClick()
+                    : // 6.1.2 If there was no href, then run the required function
+                      onClick && onClick()
             }
             disabled={isSubmitting}
             className={`${styles.join(" ")} ${className ? className : ""}`}
         >
-            {isSubmitting && (
+            {/* 7. Only render either loader or the title */}
+            {isSubmitting ? (
                 <LoaderIcon size={20} className="animate-spin"></LoaderIcon>
+            ) : (
+                children
             )}
-            {children}
         </button>
     );
 };
