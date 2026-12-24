@@ -309,10 +309,12 @@ const Drawer = ({
                     </h2>
 
                     <Button
-                        type="Secondary"
-                        size="NULL"
+                        intent="SECONDARY"
                         onClick={closeDrawer}
-                        className={`border-main bg-surface hover:bg-neutral-hover p-sm rounded-full cursor-pointer animate-main active:scale-95 shadow-small ${header?.hideClose && "hidden"}`}
+                        showBorder={true}
+                        showShadow={true}
+                        isSquare={true}
+                        className={`${header?.hideClose && "hidden"}`}
                     >
                         <CloseIcon></CloseIcon>
                     </Button>

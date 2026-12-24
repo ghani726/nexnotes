@@ -591,11 +591,11 @@
 }
 
 @utility button-secondary-solid {
-  @apply button-base bg-surface disabled:text-neutral hover:bg-neutral-hover text-secondary-text;
+  @apply button-base bg-surface disabled:text-neutral hover:bg-gray-100 dark:hover:bg-gray-900 text-secondary-text;
 }
 
 @utility button-secondary-outline {
-  @apply button-base bg-transparent disabled:text-neutral hover:bg-neutral-hover text-secondary-text border-main;
+  @apply button-base bg-transparent disabled:text-neutral hover:bg-gray-100 dark:hover:bg-gray-900 text-secondary-text border-main;
 }
 
 @utility button-destructive-solid {

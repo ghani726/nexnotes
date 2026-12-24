@@ -145,8 +145,15 @@ const page = () => {
                             )}
                         </div>
                         <div className="flex justify-center items-center w-full gap-md">
-                            <Button type="Tertiary" className="w-full shrink md:w-auto">Remove</Button>
-                            <Button type="Primary" className="w-full shrink md:w-auto">Change</Button>
+                            <Button
+                                intent="SECONDARY"
+                                className="w-full shrink md:w-auto"
+                            >
+                                Remove
+                            </Button>
+                            <Button className="w-full shrink md:w-auto">
+                                Change
+                            </Button>
                         </div>
                     </div>
                 )}

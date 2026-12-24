@@ -149,25 +149,27 @@ const Sidebar = ({
             <Button
                 showShadow={true}
                 showBorder={true}
-                type="Secondary"
-                size="NULL"
-                className={`w-full h-14 ${hide ? "max-w-14" : "max-w-36"}`}
+                intent="SECONDARY"
+                size="lg"
+                className={`w-full ${hide ? "max-w-14" : "max-w-36"} p-0!`}
                 isSquare={hide}
                 onClick={() => setHide((prev) => !prev)}
             >
-                {hide ? (
-                    <PanelLeftOpenIcon
-                        className={`${iconClass} left-10`}
-                        size={20}
-                    />
-                ) : (
-                    <PanelLeftCloseIcon
-                        className={`${iconClass} left-10`}
-                        size={20}
-                    />
-                )}
+                <div className="flex justify-center items-center w-full! hover:bg-brand/10 h-full rounded-full">
+                    {hide ? (
+                        <PanelLeftOpenIcon
+                            className={`${iconClass} left-10`}
+                            size={20}
+                        />
+                    ) : (
+                        <PanelLeftCloseIcon
+                            className={`${iconClass} left-10`}
+                            size={20}
+                        />
+                    )}
 
-                {!hide && <span className={labelClass}>Close</span>}
+                    {!hide && <span className={labelClass}>Close</span>}
+                </div>
             </Button>
 
             {/* Main Navigation */}

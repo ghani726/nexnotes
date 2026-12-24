@@ -19,24 +19,24 @@ const Header = () => {
                     <Button
                         href={"/auth/login"}
                         className="hidden sm:flex hover:bg-transparent bg-transparent"
-                        size="S"
-                        type="Secondary"
+                        size="sm"
+                        intent="SECONDARY"
                     >
                         Sign in
                     </Button>
                     <Button
                         href={"/auth/register"}
                         className="hidden sm:flex"
-                        size="S"
-                        type="Primary"
+                        size="sm"
+                        intent="PRIMARY"
                     >
                         Get Started
                     </Button>
                     <Button
                         isSquare={true}
-                        size="NULL"
+                        size="sm"
                         className="sm:hidden h-10"
-                        type="Secondary"
+                        intent="SECONDARY"
                     >
                         <Widget3Icon size={20}></Widget3Icon>
                     </Button>

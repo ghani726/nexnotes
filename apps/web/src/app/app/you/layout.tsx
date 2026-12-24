@@ -1,5 +1,6 @@
 "use client";
 
+import Button from "@/components/common/Button";
 import { ArrowLeftIcon } from "@solar-icons/react/linear";
 import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
@@ -34,13 +35,16 @@ const YouLayout = ({ children }: { children: ReactNode }) => {
                     {/* Header */}
                     <div className="absolute top-0 bg-linear-to-b from-white dark:from-black to-transparent ms:from-transparent dark:ms:from-transparent flex justify-between gap-xs p-xs items-center w-full">
                         <div className="flex justify-center items-center gap-xs">
-                            <button
+                            <Button
+                                intent="SECONDARY"
+                                showBorder={true}
+                                isSquare={true}
                                 onClick={() => router.replace("/app/you")}
-                                className="border-main bg-surface hover:bg-neutral-hover p-xs rounded-full cursor-pointer animate-main active:scale-95 shadow-small"
+                                className="shadow-small"
                             >
                                 <ArrowLeftIcon></ArrowLeftIcon>
-                            </button>
-                            <h2 className="border-main bg-surface px-lg py-sm rounded-full text-h3 text-brand shadow-small line-clamp-1 wrap-anywhere">
+                            </Button>
+                            <h2 className="h-12 border-main bg-surface px-lg  rounded-full text-h3 text-brand shadow-small line-clamp-1 wrap-anywhere flex justify-center items-center">
                                 {pageName}
                             </h2>
                         </div>

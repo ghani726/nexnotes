@@ -84,7 +84,8 @@ export const GoogleButton = () => {
 
             <Button
                 isWidthFull={true}
-                type="Secondary"
+                intent="SECONDARY"
+                variant="OUTLINE"
                 onClick={() => clientRef.current?.requestCode()}
                 className="text-primary-text border-main"
             >
