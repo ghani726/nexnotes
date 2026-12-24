@@ -81,7 +81,7 @@ const Navbar = () => {
     return (
         <nav
             inert={isDesktop || !isTopLevelAppRoute}
-            className={`fixed bottom-3 left-1/2 -translate-x-1/2 md:translate-y-full md:pointer-events-none opacity-100 md:opacity-0 animate-main flex p-inset-2xs rounded-full justify-center items-center bg-surface shadow-large max-h-16 h-14`}
+            className={`fixed bottom-sm left-1/2 -translate-x-1/2 md:translate-y-full md:pointer-events-none opacity-100 md:opacity-0 animate-main flex p-2xs rounded-full justify-center items-center bg-surface shadow-large max-h-16 h-14`}
         >
             <div className="flex justify-around items-center h-full relative">
                 <div
@@ -95,7 +95,7 @@ const Navbar = () => {
                         key={e.number}
                         title={e.name}
                         href={e.to}
-                        className={`h-full w-18 p-inset-md flex justify-center items-center rounded-full cursor-pointer animate-main focus-visible:outline-brand ${slider === e.number ? "text-contrast" : "hover:bg-brand/10"}`}
+                        className={`h-full w-18 p-md flex justify-center items-center rounded-full cursor-pointer animate-main focus-visible:outline-brand ${slider === e.number ? "text-contrast" : "hover:bg-brand/10"}`}
                     >
                         {e.icon}
                     </Link>

@@ -82,10 +82,10 @@ const LoginForm = () => {
 
     // 6. Form
     return (
-        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-md p-inset-lg md:p-inset-xl rounded-5xl flex flex-col justify-center items-center gap-relaxed z-5 border-main">
+        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-112 p-lg md:p-xl rounded-5xl flex flex-col justify-center items-center gap-lg z-5 border-main">
             {!showEmailVerificationBanner && (
                 <>
-                    <div className="flex flex-col justify-center items-center gap-tight">
+                    <div className="flex flex-col justify-center items-center gap-xs">
                         <h1 className="text-h2 text-brand">
                             Nex
                             <span className="text-primary-text">Notes</span>
@@ -94,7 +94,7 @@ const LoginForm = () => {
                             Sign in to your account
                         </p>
                     </div>
-                    <div className="inputFields w-full flex flex-col gap-normal">
+                    <div className="inputFields w-full flex flex-col gap-md">
                         <Input
                             value={first}
                             setValue={setFirst}
@@ -112,10 +112,10 @@ const LoginForm = () => {
                             showError={validate}
                             error={""}
                         ></Input>
-                        <div className="w-full flex justify-between items-center text-body-sm text-secondary-text px-btn-xs">
+                        <div className="w-full flex justify-between items-center text-body-sm text-secondary-text px-xs">
                             <label
                                 htmlFor="remember-checkbox"
-                                className="flex gap-tight"
+                                className="flex gap-xs"
                             >
                                 <input
                                     onChange={(e) =>
@@ -135,7 +135,7 @@ const LoginForm = () => {
                             </Link>
                         </div>
                     </div>
-                    <div className="w-full flex flex-col justify-center items-center gap-tight">
+                    <div className="w-full flex flex-col justify-center items-center gap-xs">
                         <Button
                             isWidthFull={true}
                             isSubmitting={isSubmitting}
@@ -143,7 +143,7 @@ const LoginForm = () => {
                         >
                             Sign In
                         </Button>
-                        <div className="w-full flex gap-normal text-tertiary-text text-body-sm justify-center items-center">
+                        <div className="w-full flex gap-md text-tertiary-text text-body-sm justify-center items-center">
                             <div className="h-px w-full bg-neutral"></div>
                             <span>OR</span>
                             <div className="h-px w-full bg-neutral"></div>

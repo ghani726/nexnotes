@@ -19,11 +19,11 @@ const page = () => {
     const user = useDataStore((state) => state.user);
     const [imageError, setImageError] = useState(false);
     return (
-        <div className="flex flex-col items-center justify-start gap-normal">
+        <div className="flex flex-col items-center justify-start gap-md">
             {/* User Bar */}
             <Link
                 href={"/app/you/info"}
-                className="flex justify-start items-center p-4 rounded-3xl gap-normal bg-surface w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15 animate-main"
+                className="flex justify-start items-center p-md rounded-3xl gap-md bg-surface w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15 animate-main"
             >
                 <div className="relative w-14 aspect-square rounded-full bg-brand text-h2 text-contrast flex justify-center items-center shrink-0 overflow-hidden">
                     {user?.avatarSource !== "AUTO" &&
@@ -52,14 +52,14 @@ const page = () => {
             </Link>
 
             {/* The features not visible in Navbar on mobile devices, ONLY FOR MOBILE */}
-            <div className="flex flex-col w-full gap-tight md:hidden">
+            <div className="flex flex-col w-full gap-2xs md:hidden">
                 <div className="pl-2">
                     <h3 className="text-body-md">More Features</h3>
                 </div>
                 <div className="flex flex-col rounded-3xl w-full overflow-hidden gap-0.5">
                     <Link
                         href={"/app/trash"}
-                        className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
+                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
                     >
                         <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                             <TrashBinTrashIcon></TrashBinTrashIcon>
@@ -73,7 +73,7 @@ const page = () => {
                     </Link>
                     <Link
                         href={"/app/archived"}
-                        className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
+                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
                     >
                         <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                             <ArchiveDownMinimalisticIcon></ArchiveDownMinimalisticIcon>
@@ -89,14 +89,14 @@ const page = () => {
             </div>
 
             {/* Other Settings */}
-            <div className="flex flex-col w-full gap-tight">
+            <div className="flex flex-col w-full gap-2xs">
                 <div className="pl-2">
                     <h3 className="text-body-md">Settings</h3>
                 </div>
                 <div className="flex flex-col rounded-3xl w-full overflow-hidden gap-0.5">
                     <Link
                         href={"/app/you/info"}
-                        className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
+                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
                     >
                         <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                             <UserIdIcon></UserIdIcon>
@@ -110,7 +110,7 @@ const page = () => {
                     </Link>
                     <Link
                         href={"/app/you/security"}
-                        className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
+                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
                     >
                         <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                             <ShieldCheckIcon></ShieldCheckIcon>
@@ -124,7 +124,7 @@ const page = () => {
                     </Link>
                     <Link
                         href={"/app/you/sessions"}
-                        className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
+                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
                     >
                         <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                             <MonitorSmartphoneIcon></MonitorSmartphoneIcon>
@@ -138,7 +138,7 @@ const page = () => {
                     </Link>
                     <Link
                         href={"/app/you/preferences"}
-                        className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
+                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
                     >
                         <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                             <Tuning2Icon></Tuning2Icon>
@@ -152,7 +152,7 @@ const page = () => {
                     </Link>
                     <Link
                         href={"/app/you/data"}
-                        className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
+                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
                     >
                         <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                             <DatabaseIcon></DatabaseIcon>

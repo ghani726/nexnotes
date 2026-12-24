@@ -28,7 +28,7 @@ const AppShell = ({ children, user }: { children: ReactNode; user: IUser }) => {
             {/* Main Content */}
             <main className="flex-1 min-h-0 h-dvh w-full overflow-y-auto">
                 <div
-                    className={`animate-main w-full mx-auto lg:max-w-7/10 p-4 md:p-6 ${hide ? "md:pl-22" : "md:pl-44"} pb-20`}
+                    className={`animate-main w-full mx-auto lg:max-w-7/10 p-md md:p-lg ${hide ? "md:pl-22" : "md:pl-44"} pb-20`}
                 >
                     {children}
                 </div>

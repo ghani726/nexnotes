@@ -52,7 +52,7 @@ const Sidebar = ({
 
     // Classes
     const navElementClass = (num: number) =>
-        `relative w-full min-w-0 h-13.5 flex items-center shrink-0 rounded-full p-inset-md cursor-pointer animate-main ${hide ? "max-w-14 aspect-square" : "max-w-36 pl-13"} ${slider === num ? "text-contrast" : "hover:bg-brand/10"}`;
+        `relative w-full min-w-0 h-13.5 flex items-center shrink-0 rounded-full p-md cursor-pointer animate-main ${hide ? "max-w-14 aspect-square" : "max-w-36 pl-13"} ${slider === num ? "text-contrast" : "hover:bg-brand/10"}`;
 
     const navClass = `${hide ? "max-w-14" : "max-w-36"} w-full shrink-0 rounded-[1.75rem] flex flex-col justify-center items-center bg-surface shadow-medium relative border-main animate-main`;
 
@@ -143,7 +143,7 @@ const Sidebar = ({
     return (
         <aside
             inert={!isDesktop || !isTopLevelAppRoute}
-            className={`fixed flex flex-col justify-between items-start h-full ${hide ? "min-w-18 max-w-18" : "min-w-40"} p-inset-xs gap-normal -translate-x-18 md:translate-x-0 animate-main opacity-0 md:opacity-100 pointer-events-none md:pointer-events-auto`}
+            className={`fixed flex flex-col justify-between items-start h-full ${hide ? "min-w-18 max-w-18" : "min-w-40"} p-xs gap-md -translate-x-18 md:translate-x-0 animate-main opacity-0 md:opacity-100 pointer-events-none md:pointer-events-auto`}
         >
             {/* Expand / Collapse */}
             <Button
@@ -216,7 +216,7 @@ const Sidebar = ({
                         font: "inherit",
                         textAlign: "left",
                     }}
-                    className={`${navElementClass(-1)} appearance-none border-0 bg-transparent hover:text-status-error-text hover:bg-status-error-subtle/20`}
+                    className={`${navElementClass(-1)} appearance-none border-0 bg-transparent hover:text-status-error-subtle-text-text hover:bg-status-error-subtle/20`}
                 >
                     <LogoutIcon className={iconClass} size={iconSize} />
 

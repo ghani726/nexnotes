@@ -37,10 +37,10 @@ const Button = ({
 }) => {
     const styles = [];
 
-    if (size === "S") styles.push("px-btn-md h-10 max-h-10 text-body-sm");
-    else if (size === "M") styles.push("px-btn-lg h-12 max-h-12");
-    else if (size === "L") styles.push("px-btn-xl h-14 max-h-14");
-    else if (size === "XL") styles.push("px-btn-2xl h-16 max-h-16");
+    if (size === "S") styles.push("px-md h-10 max-h-10 text-body-sm");
+    else if (size === "M") styles.push("px-lg h-12 max-h-12");
+    else if (size === "L") styles.push("px-xl h-14 max-h-14");
+    else if (size === "XL") styles.push("px-2xl h-16 max-h-16");
     else if (size === "NULL") styles.push("");
 
     if (type === "Primary") styles.push("button-brand", "text-link");

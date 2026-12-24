@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const ForgotPasswordPage = () => {
     return (
         <div className="flex overflow-auto justify-center items-center w-full min-h-dvh h-auto py-btn-4xl">
-            <div className="fixed py-btn-sm w-full left-0 top-0 flex justify-center items-center z-0">
+            <div className="fixed py-sm w-full left-0 top-0 flex justify-center items-center z-0">
                 <ThemeSwitcher></ThemeSwitcher>
             </div>
             <ForgotPasswordForm></ForgotPasswordForm>

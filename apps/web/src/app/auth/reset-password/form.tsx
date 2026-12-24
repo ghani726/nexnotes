@@ -49,10 +49,10 @@ const ResetPasswordForm = ({
 
     // 4. Form
     return (
-        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 ms:min-w-md p-inset-lg md:p-inset-xl rounded-5xl flex flex-col justify-center items-center gap-relaxed z-5 border-main">
+        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 ms:min-w-112 p-lg md:p-xl rounded-5xl flex flex-col justify-center items-center gap-lg z-5 border-main">
             {!success && !error && (
                 <>
-                    <div className="flex flex-col justify-center items-center gap-tight">
+                    <div className="flex flex-col justify-center items-center gap-xs">
                         <h1 className="text-h2 text-brand">
                             Nex
                             <span className="text-primary-text">Notes</span>
@@ -62,7 +62,7 @@ const ResetPasswordForm = ({
                             Enter a new password to set to your account
                         </p>
                     </div>
-                    <div className="inputFields w-full flex flex-col gap-normal">
+                    <div className="inputFields w-full flex flex-col gap-md">
                         <Input
                             value={password}
                             setValue={setPassword}
@@ -97,7 +97,7 @@ const ResetPasswordForm = ({
             )}
             {!error && success && (
                 <>
-                    <div className="flex flex-col items-center text-center gap-tight">
+                    <div className="flex flex-col items-center text-center gap-xs">
                         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
                             <LockIcon size={30}></LockIcon>
                         </div>
@@ -124,7 +124,7 @@ const ResetPasswordForm = ({
             )}
             {error && (
                 <>
-                    <div className="flex flex-col items-center text-center gap-tight">
+                    <div className="flex flex-col items-center text-center gap-xs">
                         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
                             <LockIcon size={30}></LockIcon>
                         </div>

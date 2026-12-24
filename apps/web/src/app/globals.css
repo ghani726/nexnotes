@@ -555,11 +555,11 @@
 }
 
 @utility input-box-icon {
-  @apply pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 peer-focus:text-brand text-tertiary-text transition-colors;
+  @apply pointer-events-none absolute left-md top-1/2 z-10 -translate-y-1/2 peer-focus:text-brand text-tertiary-text transition-colors;
 }
 
 @utility input-box-icon-password {
-  @apply absolute peer-focus:text-brand right-4 top-1/2 -translate-y-1/2 text-tertiary-text;
+  @apply absolute peer-focus:text-brand right-md top-1/2 -translate-y-1/2 text-tertiary-text;
 }
 
 @utility input-box-error {
@@ -579,7 +579,7 @@
 /* #region --- BUTTONS UTILITIES --- */
 
 @utility button-base {
-  @apply relative flex justify-center items-center gap-2xs rounded-full animate-main cursor-pointer disabled:cursor-not-allowed active:scale-95 disabled:active:scale-100 shrink-0 focus-visible:outline-2 focus-visible:outline-brand-hover;
+  @apply relative flex justify-center items-center gap-xs rounded-full animate-main cursor-pointer disabled:cursor-not-allowed active:scale-95 disabled:active:scale-100 shrink-0 focus-visible:outline-2 focus-visible:outline-brand-hover;
 }
 
 @utility button-brand {

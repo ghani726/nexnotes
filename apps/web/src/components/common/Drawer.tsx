@@ -280,7 +280,7 @@ const Drawer = ({
             >
                 {/* Drag Handle */}
                 <div
-                    className="flex shrink-0 justify-center py-2 md:hidden"
+                    className="flex shrink-0 justify-center py-xs md:hidden"
                     aria-hidden="true"
                 >
                     <div
@@ -300,10 +300,10 @@ const Drawer = ({
 
                 {/* Header */}
                 <div
-                    className={`${header?.hide ? "hidden" : header?.hideOnMobile ? "hidden md:flex" : header?.hideOnDesktop ? "flex md:hidden" : "flex"} absolute top-6 left-0 px-4 md:px-6 justify-between gap-2 items-center w-full`}
+                    className={`${header?.hide ? "hidden" : header?.hideOnMobile ? "hidden md:flex" : header?.hideOnDesktop ? "flex md:hidden" : "flex"} absolute top-lg left-0 px-md md:px-lg justify-between gap-xs items-center w-full`}
                 >
                     <h2
-                        className={`border-main bg-surface px-6 py-2 rounded-full text-h3 text-brand shadow-small line-clamp-1 wrap-anywhere ${header?.hideTitle && "hidden"}`}
+                        className={`border-main bg-surface px-lg py-xs rounded-full text-h3 text-brand shadow-small line-clamp-1 wrap-anywhere ${header?.hideTitle && "hidden"}`}
                     >
                         {title}
                     </h2>
@@ -312,7 +312,7 @@ const Drawer = ({
                         type="Secondary"
                         size="NULL"
                         onClick={closeDrawer}
-                        className={`border-main bg-surface hover:bg-neutral-hover p-3 rounded-full cursor-pointer animate-main active:scale-95 shadow-small ${header?.hideClose && "hidden"}`}
+                        className={`border-main bg-surface hover:bg-neutral-hover p-sm rounded-full cursor-pointer animate-main active:scale-95 shadow-small ${header?.hideClose && "hidden"}`}
                     >
                         <CloseIcon></CloseIcon>
                     </Button>
@@ -320,7 +320,7 @@ const Drawer = ({
 
                 {/* Content */}
                 <div
-                    className={`${header?.hide ? "pt-auto" : header?.hideOnMobile ? "pt-auto md:pt-22" : header?.hideOnDesktop ? "pt-14 md:pt-auto" : "pt-14 md:pt-22"} min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 md:p-6`}
+                    className={`${header?.hide ? "pt-auto" : header?.hideOnMobile ? "pt-auto md:py-8xl" : header?.hideOnDesktop ? "pt-14 md:pt-auto" : "pt-14 md:py-8xl"} min-h-0 flex-1 overflow-y-auto overscroll-contain p-md md:p-lg`}
                 >
                     {children}
                 </div>

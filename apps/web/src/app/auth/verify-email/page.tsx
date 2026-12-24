@@ -38,14 +38,14 @@ const VerifyEmailPage = async ({ searchParams }: Props) => {
     }
 
     return (
-        <div className="flex overflow-auto justify-center items-center w-full min-h-dvh h-auto py-btn-4xl">
-            <div className="fixed py-btn-sm w-full left-0 top-0 flex justify-center items-center z-0">
+        <div className="flex overflow-auto justify-center items-center w-full min-h-dvh h-auto py-4xl">
+            <div className="fixed py-sm w-full left-0 top-0 flex justify-center items-center z-0">
                 <ThemeSwitcher></ThemeSwitcher>
             </div>
-            <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-md  p-inset-lg md:p-inset-xl rounded-5xl flex flex-col justify-center items-center gap-relaxed z-5 border-main">
+            <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-112  p-lg md:p-xl rounded-5xl flex flex-col justify-center items-center gap-lg z-5 border-main">
                 {isVerified ? (
                     <>
-                        <div className="flex flex-col items-center text-center gap-tight">
+                        <div className="flex flex-col items-center text-center gap-xs">
                             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-success/10 text-status-success">
                                 <LetterIcon size={30} />
                             </div>
@@ -60,7 +60,7 @@ const VerifyEmailPage = async ({ searchParams }: Props) => {
                             </p>
                         </div>
 
-                        <div className="w-full rounded-3xl bg-background p-inset-md text-left">
+                        <div className="w-full rounded-3xl bg-background p-md text-left">
                             <p className="text-body-lg">
                                 Verification complete
                             </p>
@@ -80,12 +80,12 @@ const VerifyEmailPage = async ({ searchParams }: Props) => {
                     </>
                 ) : (
                     <>
-                        <div className="flex flex-col items-center text-center gap-tight">
-                            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-error/10 text-status-error">
+                        <div className="flex flex-col items-center text-center gap-xs">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-error/10 text-status-error-subtle-text">
                                 <LetterIcon size={30} />
                             </div>
 
-                            <h2 className="text-h2 text-status-error">
+                            <h2 className="text-h2 text-status-error-subtle-text">
                                 Verification failed
                             </h2>
                             <p className="text-secondary-text text-center text-body-sm">
@@ -95,7 +95,7 @@ const VerifyEmailPage = async ({ searchParams }: Props) => {
                             </p>
                         </div>
 
-                        <div className="w-full rounded-3xl bg-background p-inset-md text-left">
+                        <div className="w-full rounded-3xl bg-background p-md text-left">
                             <p className="text-body-lg">What should you do?</p>
                             <p className="text-caption text-tertiary-text">
                                 Please log in to your account and request a new

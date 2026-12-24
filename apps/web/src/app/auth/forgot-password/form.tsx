@@ -34,10 +34,10 @@ const ForgotPasswordForm = () => {
 
     // 4. Form
     return (
-        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 ms:min-w-md p-inset-lg md:p-inset-xl rounded-5xl flex flex-col justify-center items-center gap-relaxed z-5 border-main">
+        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 ms:min-w-112 p-lg md:p-xl rounded-5xl flex flex-col justify-center items-center gap-lg z-5 border-main">
             {!emailSent && (
                 <>
-                    <div className="flex flex-col justify-center items-center gap-tight">
+                    <div className="flex flex-col justify-center items-center gap-xs">
                         <h1 className="text-h2 text-brand">
                             Nex
                             <span className="text-primary-text">Notes</span>
@@ -48,7 +48,7 @@ const ForgotPasswordForm = () => {
                             password reset link.
                         </p>
                     </div>
-                    <div className="inputFields w-full flex flex-col gap-normal">
+                    <div className="inputFields w-full flex flex-col gap-md">
                         <Input
                             value={email}
                             setValue={setEmail}
@@ -83,7 +83,7 @@ const ForgotPasswordForm = () => {
             )}
             {emailSent && (
                 <>
-                    <div className="flex flex-col items-center text-center gap-tight">
+                    <div className="flex flex-col items-center text-center gap-xs">
                         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
                             <LetterIcon size={30}></LetterIcon>
                         </div>
@@ -96,7 +96,7 @@ const ForgotPasswordForm = () => {
                         </p>
                     </div>
 
-                    <div className="w-full rounded-3xl bg-background p-inset-md text-left">
+                    <div className="w-full rounded-3xl bg-background p-md text-left">
                         <p className="text-body-lg">
                             Didn't receive the email?
                         </p>

@@ -36,15 +36,15 @@ const page = () => {
                 : "Username";
 
     return (
-        <div className="flex flex-col w-full gap-tight">
+        <div className="flex flex-col w-full gap-2xs">
             <div className="flex flex-col rounded-3xl w-full overflow-hidden gap-0.5">
                 <Link
                     href={"/app/you/info"}
                     onClick={() => showDrawer(0)}
-                    className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
+                    className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
                 >
                     <div className="flex justify-between items-center w-full">
-                        <div className="flex justify-center items-center gap-4">
+                        <div className="flex justify-center items-center gap-md">
                             <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                                 <CameraIcon></CameraIcon>
                             </div>
@@ -73,7 +73,7 @@ const page = () => {
                 <Link
                     href={"/app/you/info"}
                     onClick={() => showDrawer(1)}
-                    className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
+                    className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
                 >
                     <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                         <UserCircleIcon></UserCircleIcon>
@@ -88,7 +88,7 @@ const page = () => {
                 <Link
                     href={"/app/you/info"}
                     onClick={() => showDrawer(2)}
-                    className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
+                    className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
                 >
                     <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                         <LetterIcon></LetterIcon>
@@ -103,7 +103,7 @@ const page = () => {
                 <Link
                     href={"/app/you/info"}
                     onClick={() => showDrawer(3)}
-                    className="w-full bg-surface flex justify-start items-center px-4 py-3 gap-4 animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
+                    className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
                 >
                     <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
                         <MentionCircleIcon></MentionCircleIcon>
@@ -125,7 +125,7 @@ const page = () => {
                 header={{ hideOnMobile: true }}
             >
                 {selected === 0 && (
-                    <div className="w-full flex flex-col justify-center items-center gap-normal">
+                    <div className="w-full flex flex-col justify-center items-center gap-md">
                         <div className="relative w-32 aspect-square rounded-full bg-brand text-h2 text-contrast flex justify-center items-center shrink-0 overflow-hidden">
                             {user?.avatarSource !== "AUTO" &&
                             typeof user?.avatarUrl === "string" &&
@@ -144,7 +144,7 @@ const page = () => {
                                 user?.fullName?.[0]
                             )}
                         </div>
-                        <div className="flex justify-center items-center w-full gap-4">
+                        <div className="flex justify-center items-center w-full gap-md">
                             <Button type="Tertiary" className="w-full shrink md:w-auto">Remove</Button>
                             <Button type="Primary" className="w-full shrink md:w-auto">Change</Button>
                         </div>

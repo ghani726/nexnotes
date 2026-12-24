@@ -45,7 +45,7 @@ const Input = ({
 
     return (
         <div
-            className={`flex flex-col animate-main gap-tight ${className}`.trim()}
+            className={`flex flex-col animate-main gap-xs ${className}`.trim()}
         >
             <div className="relative w-full">
                 <input
@@ -80,7 +80,7 @@ const Input = ({
 
                 <label
                     htmlFor={id ?? label}
-                    className={`input-box-label ${Icon ? "left-11" : "left-4"} ${isError && "input-box-label-error"}`}
+                    className={`input-box-label ${Icon ? "left-11" : "left-md"} ${isError && "input-box-label-error"}`}
                 >
                     {label}
                 </label>
@@ -88,10 +88,10 @@ const Input = ({
 
             {isError && type === "password" && typeof value === "string" && (
                 <div
-                    className={`p-inset-md flex flex-col bg-background rounded-4xl border-main`}
+                    className={`p-md flex flex-col bg-background rounded-4xl border-main`}
                 >
                     <div
-                        className={`${value.length >= 8 && value.length <= 32 ? "text-status-success" : "text-status-error"} font-normal flex justify-start items-center gap-tight`}
+                        className={`${value.length >= 8 && value.length <= 32 ? "text-status-success" : "text-status-error-subtle-text"} font-normal flex justify-start items-center gap-xs`}
                     >
                         <span
                             className={`min-h-2 min-w-2 aspect-square rounded-full ${value.length >= 8 && value.length <= 32 ? "bg-status-success" : "bg-status-error"}`}
@@ -100,7 +100,7 @@ const Input = ({
                     </div>
 
                     <div
-                        className={`${/(?=.*[a-z])/.test(value) ? "text-status-success" : "text-status-error"} font-normal flex justify-start items-center gap-tight`}
+                        className={`${/(?=.*[a-z])/.test(value) ? "text-status-success" : "text-status-error-subtle-text"} font-normal flex justify-start items-center gap-xs`}
                     >
                         <span
                             className={`min-h-2 min-w-2 aspect-square rounded-full ${/(?=.*[a-z])/.test(value) ? "bg-status-success" : "bg-status-error"}`}
@@ -109,7 +109,7 @@ const Input = ({
                     </div>
 
                     <div
-                        className={`${/(?=.*[A-Z])/.test(value) ? "text-status-success" : "text-status-error"} font-normal flex justify-start items-center gap-tight`}
+                        className={`${/(?=.*[A-Z])/.test(value) ? "text-status-success" : "text-status-error-subtle-text"} font-normal flex justify-start items-center gap-xs`}
                     >
                         <span
                             className={`min-h-2 min-w-2 aspect-square rounded-full ${/(?=.*[A-Z])/.test(value) ? "bg-status-success" : "bg-status-error"}`}
@@ -118,7 +118,7 @@ const Input = ({
                     </div>
 
                     <div
-                        className={`${/(?=.*\d)/.test(value) ? "text-status-success" : "text-status-error"} font-normal flex justify-start items-center gap-tight`}
+                        className={`${/(?=.*\d)/.test(value) ? "text-status-success" : "text-status-error-subtle-text"} font-normal flex justify-start items-center gap-xs`}
                     >
                         <span
                             className={`min-h-2 min-w-2 aspect-square rounded-full ${/(?=.*\d)/.test(value) ? "bg-status-success" : "bg-status-error"}`}
@@ -127,7 +127,7 @@ const Input = ({
                     </div>
 
                     <div
-                        className={`${/(?=.*[!@#$%^&*_\-\.])/.test(value) ? "text-status-success" : "text-status-error"} font-normal flex justify-start items-center gap-tight`}
+                        className={`${/(?=.*[!@#$%^&*_\-\.])/.test(value) ? "text-status-success" : "text-status-error-subtle-text"} font-normal flex justify-start items-center gap-xs`}
                     >
                         <span
                             className={`min-h-2 min-w-2 aspect-square rounded-full ${/(?=.*[!@#$%^&*_\-\.])/.test(value) ? "bg-status-success" : "bg-status-error"}`}
@@ -136,7 +136,7 @@ const Input = ({
                         -, .)
                     </div>
                     <div
-                        className={`${value.length > 0 && !/^[A-Za-z\d!@#$%^&*_\-\. ]+$/.test(value) ? "text-status-error" : "hidden"} font-normal flex justify-start items-center gap-tight`}
+                        className={`${value.length > 0 && !/^[A-Za-z\d!@#$%^&*_\-\. ]+$/.test(value) ? "text-status-error-subtle-text" : "hidden"} font-normal flex justify-start items-center gap-xs`}
                     >
                         <span
                             className={`min-h-2 min-w-2 aspect-square rounded-full ${value.length > 0 && !/^[A-Za-z\d!@#$%^&*_\-\. ]+$/.test(value) ? "bg-status-error" : "hidden"}`}
@@ -146,7 +146,7 @@ const Input = ({
                 </div>
             )}
             {isError && type !== "password" && (
-                <p className="text-status-error px-btn-md">{error}</p>
+                <p className="text-status-error-subtle-text px-btn-md">{error}</p>
             )}
         </div>
     );

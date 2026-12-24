@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 const EmailVerificationDialog = () => {
     return (
         <>
-            <div className="flex flex-col items-center text-center gap-tight">
+            <div className="flex flex-col items-center text-center gap-xs">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
                     <LetterIcon size={30}></LetterIcon>
                 </div>
@@ -18,7 +18,7 @@ const EmailVerificationDialog = () => {
                 </p>
             </div>
 
-            <div className="w-full rounded-3xl bg-background p-inset-md text-left">
+            <div className="w-full rounded-3xl bg-background p-md text-left">
                 <p className="text-body-lg">Didn't receive the email?</p>
                 <p className="text-caption text-tertiary-text">
                     Check your spam folder or try again in a few minutes. Log in
