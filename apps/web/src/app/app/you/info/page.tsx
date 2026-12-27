@@ -1,5 +1,7 @@
 "use client";
 
+import ItemGroup from "@/components/app/item/ItemGroup";
+import ItemRow from "@/components/app/item/ItemRow";
 import Button from "@/components/common/Button";
 import Drawer from "@/components/common/Drawer";
 import useDataStore from "@/stores/useDataStore";
@@ -10,7 +12,6 @@ import {
     LetterIcon,
 } from "@solar-icons/react/linear";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 
 const page = () => {
@@ -20,8 +21,6 @@ const page = () => {
     const [imageError, setImageError] = useState(false);
 
     const showDrawer = (n: number) => {
-        console.log("SSS" + n);
-
         setSelected(n);
         setOpen(true);
     };
@@ -36,20 +35,13 @@ const page = () => {
                 : "Username";
 
     return (
-        <div className="flex flex-col w-full gap-2xs">
-            <div className="flex flex-col rounded-3xl w-full overflow-hidden gap-0.5">
-                <Link
-                    href={"/app/you/info"}
+        <>
+            <ItemGroup>
+                <ItemRow
+                    Icon={CameraIcon}
+                    title="Avatar"
                     onClick={() => showDrawer(0)}
-                    className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
-                >
-                    <div className="flex justify-between items-center w-full">
-                        <div className="flex justify-center items-center gap-md">
-                            <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                                <CameraIcon></CameraIcon>
-                            </div>
-                            <p className="text-body-md">Avatar</p>
-                        </div>
+                    children={
                         <div className="relative w-14 aspect-square rounded-full bg-brand text-h2 text-contrast flex justify-center items-center shrink-0 overflow-hidden">
                             {user?.avatarSource !== "AUTO" &&
                             typeof user?.avatarUrl === "string" &&
@@ -68,56 +60,29 @@ const page = () => {
                                 user?.fullName?.[0]
                             )}
                         </div>
-                    </div>
-                </Link>
-                <Link
-                    href={"/app/you/info"}
+                    }
+                ></ItemRow>
+                <ItemRow
+                    Icon={UserCircleIcon}
+                    title="Name"
+                    description={user?.fullName ?? ""}
                     onClick={() => showDrawer(1)}
-                    className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
-                >
-                    <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                        <UserCircleIcon></UserCircleIcon>
-                    </div>
-                    <div className="flex flex-col">
-                        <p className="text-body-md">Name</p>
-                        <span className="text-body-sm text-secondary-text">
-                            {user?.fullName}
-                        </span>
-                    </div>
-                </Link>
-                <Link
-                    href={"/app/you/info"}
+                ></ItemRow>
+                <ItemRow
+                    Icon={LetterIcon}
+                    title="Email"
+                    description={user?.email}
                     onClick={() => showDrawer(2)}
-                    className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
-                >
-                    <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                        <LetterIcon></LetterIcon>
-                    </div>
-                    <div className="flex flex-col">
-                        <p className="text-body-md">Email</p>
-                        <span className="text-body-sm text-secondary-text">
-                            {user?.email}
-                        </span>
-                    </div>
-                </Link>
-                <Link
-                    href={"/app/you/info"}
+                ></ItemRow>
+                <ItemRow
+                    Icon={MentionCircleIcon}
+                    title="Username"
+                    description={
+                        user?.userName ? user.userName : "No username set yet"
+                    }
                     onClick={() => showDrawer(3)}
-                    className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
-                >
-                    <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                        <MentionCircleIcon></MentionCircleIcon>
-                    </div>
-                    <div className="flex flex-col">
-                        <p className="text-body-md">Username</p>
-                        <span className="text-body-sm text-secondary-text">
-                            {user?.userName
-                                ? user.userName
-                                : "No username set yet"}
-                        </span>
-                    </div>
-                </Link>
-            </div>
+                ></ItemRow>
+            </ItemGroup>
             <Drawer
                 open={open}
                 onClose={() => setOpen(false)}
@@ -158,7 +123,7 @@ const page = () => {
                     </div>
                 )}
             </Drawer>
-        </div>
+        </>
     );
 };
 

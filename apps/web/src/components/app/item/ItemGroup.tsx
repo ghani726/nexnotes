@@ -5,12 +5,14 @@ const ItemGroup = ({
     title,
     description,
     hideIconBg,
+    className,
     childClassName,
     children,
 }: {
     title?: string;
     description?: string;
     hideIconBg?: boolean;
+    className?: string;
     childClassName?: string;
     children: ReactNode;
 }) => {
@@ -18,7 +20,7 @@ const ItemGroup = ({
         <ItemContext.Provider
             value={{ className: childClassName, hideIconBg: hideIconBg }}
         >
-            <div className="flex flex-col w-full gap-md">
+            <div className={`flex flex-col w-full gap-md ${className}`}>
                 {title && (
                     <div className="pl-xs">
                         <h2 className="text-body-md">{title}</h2>

@@ -1,5 +1,7 @@
 "use client";
 
+import ItemGroup from "@/components/app/item/ItemGroup";
+import ItemRow from "@/components/app/item/ItemRow";
 import env from "@/config/env";
 import useDataStore from "@/stores/useDataStore";
 import {
@@ -18,6 +20,7 @@ import { useState } from "react";
 const page = () => {
     const user = useDataStore((state) => state.user);
     const [imageError, setImageError] = useState(false);
+    
     return (
         <div className="flex flex-col items-center justify-start gap-md">
             {/* User Bar */}
@@ -52,120 +55,54 @@ const page = () => {
             </Link>
 
             {/* The features not visible in Navbar on mobile devices, ONLY FOR MOBILE */}
-            <div className="flex flex-col w-full gap-2xs md:hidden">
-                <div className="pl-2">
-                    <h3 className="text-body-md">More Features</h3>
-                </div>
-                <div className="flex flex-col rounded-3xl w-full overflow-hidden gap-0.5">
-                    <Link
-                        href={"/app/trash"}
-                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
-                    >
-                        <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                            <TrashBinTrashIcon></TrashBinTrashIcon>
-                        </div>
-                        <div className="flex flex-col">
-                            <p className="text-body-md">Trash</p>
-                            <span className="text-body-sm text-secondary-text">
-                                Deleted Notes
-                            </span>
-                        </div>
-                    </Link>
-                    <Link
-                        href={"/app/archived"}
-                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
-                    >
-                        <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                            <ArchiveDownMinimalisticIcon></ArchiveDownMinimalisticIcon>
-                        </div>
-                        <div className="flex flex-col">
-                            <p className="text-body-md">Archived</p>
-                            <span className="text-body-sm text-secondary-text">
-                                Archived Notes
-                            </span>
-                        </div>
-                    </Link>
-                </div>
-            </div>
+            <ItemGroup title="More Features" className="md:hidden">
+                <ItemRow
+                    title="Trash"
+                    description="Deleted Notes"
+                    Icon={TrashBinTrashIcon}
+                    href="/app/trash"
+                ></ItemRow>
+                <ItemRow
+                    title="Archived"
+                    description="Archived Notes"
+                    Icon={ArchiveDownMinimalisticIcon}
+                    href="/app/archived"
+                ></ItemRow>
+            </ItemGroup>
 
             {/* Other Settings */}
-            <div className="flex flex-col w-full gap-2xs">
-                <div className="pl-2">
-                    <h3 className="text-body-md">Settings</h3>
-                </div>
-                <div className="flex flex-col rounded-3xl w-full overflow-hidden gap-0.5">
-                    <Link
-                        href={"/app/you/info"}
-                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
-                    >
-                        <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                            <UserIdIcon></UserIdIcon>
-                        </div>
-                        <div className="flex flex-col">
-                            <p className="text-body-md">Personal Information</p>
-                            <span className="text-body-sm text-secondary-text">
-                                Name, Username, Email
-                            </span>
-                        </div>
-                    </Link>
-                    <Link
-                        href={"/app/you/security"}
-                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
-                    >
-                        <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                            <ShieldCheckIcon></ShieldCheckIcon>
-                        </div>
-                        <div className="flex flex-col">
-                            <p className="text-body-md">Sign-in & Security</p>
-                            <span className="text-body-sm text-secondary-text">
-                                Password, MFA, Connected Accounts
-                            </span>
-                        </div>
-                    </Link>
-                    <Link
-                        href={"/app/you/sessions"}
-                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl active:bg-brand/15"
-                    >
-                        <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                            <MonitorSmartphoneIcon></MonitorSmartphoneIcon>
-                        </div>
-                        <div className="flex flex-col">
-                            <p className="text-body-md">Sessions & Devices</p>
-                            <span className="text-body-sm text-secondary-text">
-                                Signed-in devices
-                            </span>
-                        </div>
-                    </Link>
-                    <Link
-                        href={"/app/you/preferences"}
-                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
-                    >
-                        <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                            <Tuning2Icon></Tuning2Icon>
-                        </div>
-                        <div className="flex flex-col">
-                            <p className="text-body-md">Preferences</p>
-                            <span className="text-body-sm text-secondary-text">
-                                Appearance, Theme & More
-                            </span>
-                        </div>
-                    </Link>
-                    <Link
-                        href={"/app/you/data"}
-                        className="w-full bg-surface flex justify-start items-center px-md py-sm gap-md animate-main hover:bg-brand-hover/10 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand focus-visible:rounded-3xl     active:bg-brand/15"
-                    >
-                        <div className="w-10 h-10 aspect-square rounded-full bg-brand/10 flex justify-center items-center shrink-0 text-brand">
-                            <DatabaseIcon></DatabaseIcon>
-                        </div>
-                        <div className="flex flex-col">
-                            <p className="text-body-md">Data & Account</p>
-                            <span className="text-body-sm text-secondary-text">
-                                Export data and account deletion
-                            </span>
-                        </div>
-                    </Link>
-                </div>
-            </div>
+            <ItemGroup title="Settings">
+                <ItemRow
+                    title="Personal Information"
+                    description="Name, Username, Email"
+                    Icon={UserIdIcon}
+                    href="/app/you/info"
+                ></ItemRow>
+                <ItemRow
+                    title="Sign-in & Security"
+                    description="Password, MFA, Connected Accounts"
+                    Icon={ShieldCheckIcon}
+                    href="/app/you/security"
+                ></ItemRow>
+                <ItemRow
+                    title="Sessions & Devices"
+                    description="Signed-in devices"
+                    Icon={MonitorSmartphoneIcon}
+                    href="/app/you/sessions"
+                ></ItemRow>
+                <ItemRow
+                    title="Preferences"
+                    description="Appearance, Theme & More"
+                    Icon={Tuning2Icon}
+                    href="/app/you/preferences"
+                ></ItemRow>
+                <ItemRow
+                    title="Data & Account"
+                    description="Export data and account deletion"
+                    Icon={DatabaseIcon}
+                    href="/app/you/data"
+                ></ItemRow>
+            </ItemGroup>
         </div>
     );
 };
