@@ -234,14 +234,10 @@ const Drawer = ({
             }`}
         >
             {/* Backdrop */}
-            <button
-                type="button"
-                tabIndex={-1}
+            <div
                 aria-label="Close dialog"
                 onClick={closeDrawer}
-                className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-500 ${
-                    open ? "opacity-100" : "opacity-0"
-                } motion-reduce:transition-none`}
+                className={`absolute inset-0 bg-black/50 backdrop-blur-sm animate-main ${open ? "opacity-100" : "opacity-0"}`}
             />
 
             {/* Drawer / Modal */}
@@ -256,7 +252,7 @@ const Drawer = ({
                     overflow-hidden rounded-t-4xl bg-background shadow-medium
                     pb-[env(safe-area-inset-bottom)]
 
-                    md:max-h-[85vh] md:max-w-lg md:rounded-4xl
+                    md:max-h-[85vh] md:max-w-128 md:rounded-4xl
 
                     [--drawer-closed-y:110%]
                     md:[--drawer-closed-y:24px]
@@ -322,7 +318,7 @@ const Drawer = ({
 
                 {/* Content */}
                 <div
-                    className={`${header?.hide ? "pt-auto" : header?.hideOnMobile ? "pt-auto md:py-8xl" : header?.hideOnDesktop ? "pt-14 md:pt-auto" : "pt-14 md:py-8xl"} min-h-0 flex-1 overflow-y-auto overscroll-contain p-md md:p-lg`}
+                    className={`${header?.hide ? "pt-auto" : header?.hideOnMobile ? "pt-auto md:pt-8xl" : header?.hideOnDesktop ? "pt-14 md:pt-auto" : "pt-14 md:pt-8xl"} min-h-0 flex-1 overflow-y-auto overscroll-contain p-md md:p-lg`}
                 >
                     {children}
                 </div>
