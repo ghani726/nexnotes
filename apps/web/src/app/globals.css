@@ -531,7 +531,7 @@
 }
 
 @utility animate-main {
-  @apply transition-all duration-300 ease-in-out;
+  @apply transition-all duration-300 ease-in-out motion-reduce:transition-none;
 }
 
 /* #region --- INPUT UTILITIES --- */
