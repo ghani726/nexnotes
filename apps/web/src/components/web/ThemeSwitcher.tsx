@@ -17,7 +17,14 @@ const ThemeSwitcher = ({
 
     useEffect(() => {
         setMounted(true); //eslint-disable-line
-        const savedTheme = localStorage.getItem("theme") || "system";
+        const theme = document.cookie
+            .split(";")
+            .find((e) => e.trim().split("=")[0] === "theme")
+            ?.trim()
+            .split("=")[1];
+        document.cookie;
+
+        const savedTheme = theme ?? "system";
 
         if (savedTheme === "light") setSlider(1);
         else if (savedTheme === "dark") setSlider(2);
@@ -34,25 +41,18 @@ const ThemeSwitcher = ({
                   ? "light"
                   : "dark";
 
-        localStorage.setItem("theme", newTheme);
+        document.cookie = `theme=${newTheme}; max-age=31536000; path=/`;
 
-        if (newTheme === "light") {
-            document.documentElement.classList.remove("dark");
-        } else if (newTheme === "dark") {
-            document.documentElement.classList.add("dark");
-        } else if (newTheme === "system") {
-            const isSystemDark = window.matchMedia(
-                "(prefers-color-scheme: dark)",
-            ).matches;
-
-            if (isSystemDark) document.documentElement.classList.add("dark");
-            else document.documentElement.classList.remove("dark");
-        }
+        if (newTheme === "light")
+            document.documentElement.setAttribute("data-theme", "light");
+        else if (newTheme === "dark")
+            document.documentElement.setAttribute("data-theme", "dark");
+        else document.documentElement.setAttribute("data-theme", "system");
     };
 
     const iconClass = `${
-        isCol ? "w-full aspect-square" : "h-full aspect-square shrink-0"
-    } flex justify-center items-center p-0 rounded-full z-1 cursor-pointer focus-visible:outline-1 focus-visible:outline-brand-hover`;
+        isCol ? "w-full" : "h-full shrink-0"
+    } aspect-square flex justify-center items-center p-0 rounded-full z-1 cursor-pointer focus-visible:outline-1 focus-visible:outline-brand-hover`;
 
     const divClass = `flex relative ${
         isCol
@@ -86,8 +86,8 @@ const ThemeSwitcher = ({
                     style={{ transform: "translate(0%)" }}
                 />
 
-                <button className={iconClass}>
-                    <DisplayIcon size={20} />
+                <button className={`${iconClass} text-white!`}>
+                    <DisplayIcon weight="Bold" size={20} />
                 </button>
 
                 <button className={iconClass}>
@@ -102,15 +102,10 @@ const ThemeSwitcher = ({
     }
 
     return (
-        <div suppressHydrationWarning className={divClass}>
-            <div
-                suppressHydrationWarning
-                className={sliderClass}
-                style={sliderStyle}
-            />
+        <div className={divClass}>
+            <div className={sliderClass} style={sliderStyle} />
 
             <button
-                suppressHydrationWarning
                 title="System Theme"
                 onClick={() => handleThemeChange(0)}
                 className={`${iconClass} ${
@@ -124,7 +119,6 @@ const ThemeSwitcher = ({
             </button>
 
             <button
-                suppressHydrationWarning
                 title="Light Theme"
                 onClick={() => handleThemeChange(1)}
                 className={`${iconClass} ${
@@ -135,7 +129,6 @@ const ThemeSwitcher = ({
             </button>
 
             <button
-                suppressHydrationWarning
                 title="Dark Theme"
                 onClick={() => handleThemeChange(2)}
                 className={`${iconClass} ${

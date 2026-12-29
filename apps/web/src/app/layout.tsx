@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Script from "next/script";
 import ToastProvider from "@/components/common/ToastProvider";
 import env from "@/config/env";
+import { cookies } from "next/headers";
 
 export const metadata: Metadata = {
     metadataBase: new URL(env.Frontend_URL),
@@ -21,50 +21,16 @@ export const metadata: Metadata = {
     },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+    const cookieStore = await cookies()
+    const theme = cookieStore.get("theme")?.value ?? "system"
+
     return (
         <html
             lang="en"
             className={`h-full antialiased`}
-            suppressHydrationWarning={true}
+            data-theme={theme}
         >
-            <head>
-                <Script
-                    id="Theme"
-                    dangerouslySetInnerHTML={{
-                        __html: `try {
-                                  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-
-                                  const applyTheme = () => {
-                                      const theme = localStorage.getItem("theme");
-
-                                      // If theme is explicitly "dark" or ({["if there is no theme and current is dark"]}) or ({["if theme is system and current them is dark"]})
-
-                                      const shouldBeDark = theme === "dark" || (!theme && mq.matches) || (theme === "system" && mq.matches)
-                                      if (shouldBeDark) {
-                                          document.documentElement.classList.add("dark");
-                                      } else {
-                                          document.documentElement.classList.remove("dark");
-
-                                      }
-                                  }
-
-                                  applyTheme()
-
-                                  mq.addEventListener("change", () => {
-                                      const theme = localStorage.getItem("theme");
-
-                                      if (!theme || theme === "system") {
-                                          applyTheme()
-                                      }
-                                  })
-                              } catch (e) {
-                                  console.log(e);
-                              }
-                      `,
-                    }}
-                ></Script>
-            </head>
             <body className="min-h-full w-full bg-background text-primary-text max-w-full flex flex-col">
                 {children}
 

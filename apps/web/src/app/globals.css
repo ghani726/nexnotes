@@ -4,162 +4,16 @@
   font-family: Helvetica, Arial, sans-serif;
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+
+  @media (prefers-color-scheme: dark) {
+    &:where([data-theme="system"], [data-theme="system"] *) { @slot; }
+  }
+}
 
 :root {
-  --background: var(--color-gray-100);
-  --surface: #ffffff;
-  --contrast: #ffffff;
-
-  /* BRAND */
-  --brand: var(--brand-600);
-  --brand-hover: var(--brand-700);
-
-  /* NEUTRALS / GRAYS */
-  --neutral: var(--color-gray-200);
-  --neutral-hover: var(--color-gray-300);
-
-  /* TEXT */
-  --text-primary: #000000;
-  --text-secondary: var(--color-gray-700);
-  --text-tertiary: var(--color-gray-500);
-  --text-brand: var(--brand-900);
-
-  /* #region --- STATUS COLORS --- */
-  
-  /* =========================
-      SUCCESS - GREEN
-  ========================= */
-
-  /* Solid */
-  --status-success-solid-bg: var(--color-green-700);
-  --status-success-solid-hover-bg: var(--color-green-800);
-  --status-success-solid-text: #ffffff;
-  
-  /* Subtle */
-  --status-success-subtle-bg: var(--color-green-50);
-  --status-success-subtle-hover-bg: var(--color-green-100);
-  --status-success-subtle-text: var(--color-green-900);
-  --status-success-subtle-border: var(--color-green-200);
-
-
-  /* =========================
-      ERROR - RED
-  ========================= */
-  
-  /* Solid */
-  --status-error-solid-bg: var(--color-red-700);
-  --status-error-solid-hover-bg: var(--color-red-800);
-  --status-error-solid-text: #ffffff;
-  
-  /* Subtle */
-  --status-error-subtle-bg: var(--color-red-50);
-  --status-error-subtle-hover-bg: var(--color-red-100);
-  --status-error-subtle-text: var(--color-red-900);
-  --status-error-subtle-border: var(--color-red-200);
-
-
-  /* =========================
-      WARNING - AMBER
-  ========================= */
-
-  /* Solid */
-  --status-warning-solid-bg: var(--color-amber-400);
-  --status-warning-solid-hover-bg: var(--color-amber-500);
-  --status-warning-solid-text: var(--color-amber-950);
-
-  /* Subtle */
-  --status-warning-subtle-bg: var(--color-amber-50);
-  --status-warning-subtle-hover-bg: var(--color-amber-100);
-  --status-warning-subtle-text: var(--color-amber-900);
-  --status-warning-subtle-border: var(--color-amber-200);
-
-
-  /* =========================
-      INFO - BRAND
-  ========================= */
-
-  /* Solid */
-  --status-info-solid-bg: var(--brand-600);
-  --status-info-solid-hover-bg: var(--brand-700);
-  --status-info-solid-text: #ffffff;
-
-  /* Subtle */
-  --status-info-subtle-bg: var(--brand-50);
-  --status-info-subtle-hover-bg: var(--brand-100);
-  --status-info-subtle-text: var(--brand-900);
-  --status-info-subtle-border: var(--brand-200);
-
-  /* #endregion */
-
-  /* #region --- TYPOGRAPHY --- */
-
-  /* Display / Hero -> Size: text-5xl | Line-height: custom tight */
-  --typo-display-size: 3rem; /* 3rem = text-5xl */
-  --typo-display-line: 1.1; /* Custom ultra-tight */
-  --typo-display-weight: 700; /* font-bold */
-
-  /* Heading 1 (Main Page Title) -> Size: text-4xl | Line-height: tight */
-  --typo-h1-size: 2.25rem; /* 2.25rem = text-4xl */
-  --typo-h1-line: 1.2; /* Close to leading-tight (1.25) */
-  --typo-h1-weight: 700; /* font-bold */
-
-  /* Heading 2 (Section Title) -> Size: text-3xl | Line-height: leading-tight */
-  --typo-h2-size: 1.875rem; /* 1.875rem = text-3xl */
-  --typo-h2-line: 1.25; /* Exactly leading-tight */
-  --typo-h2-weight: 600; /* font-semibold */
-
-  /* Heading 3 (Card / Modal Title) -> Size: text-2xl | Line-height: leading-snug */
-  --typo-h3-size: 1.5rem; /* 1.5rem = text-2xl */
-  --typo-h3-line: 1.3; /* Close to leading-snug (1.375) */
-  --typo-h3-weight: 600; /* font-semibold */
-
-  /* Heading 4 (Small Widget Header) -> Size: text-xl | Line-height: normal */
-  --typo-h4-size: 1.25rem; /* 1.25rem = text-xl */
-  --typo-h4-line: 1.3; /* Balanced for smaller headings */
-  --typo-h4-weight: 500; /* font-medium */
-
-  /* Body Large (Intro Paragraph) -> Size: text-lg | Line-height: relaxed */
-  --typo-body-lg-size: 1.125rem; /* 1.125rem = text-lg */
-  --typo-body-lg-line: 1.6; /* Close to leading-relaxed (1.625) */
-  --typo-body-lg-weight: 400; /* font-normal */
-
-  /* Body (Default Paragraph) -> Size: text-base | Line-height: leading-normal */
-  --typo-body-size: 1rem; /* 1rem = text-base */
-  --typo-body-line: 1.5; /* Exactly leading-normal */
-  --typo-body-weight: 400; /* font-normal */
-
-  /* Body Small (Form Labels) -> Size: text-sm | Line-height: compact */
-  --typo-body-sm-size: 0.875rem; /* 0.875rem = text-sm */
-  --typo-body-sm-line: 1.4; /* Compact line height */
-  --typo-body-sm-weight: 500; /* font-medium */
-
-  /* Caption (Metadata) -> Size: text-xs | Line-height: tight */
-  --typo-caption-size: 0.75rem; /* 0.75rem = text-xs */
-  --typo-caption-line: 1.3; /* Compact for metadata */
-  --typo-caption-weight: 400; /* font-normal */
-
-  /* #endregion */
-
-  /* #region --- SPACING --- */
-
-  --space-2xs: 0.25rem; /* 4px */
-  --space-xs: 0.5rem; /* 8px */
-  --space-sm: 0.75rem; /* 12px */
-  --space-md: 1rem; /* 16px */
-  --space-lg: 1.5rem; /* 24px */
-  --space-xl: 2rem; /* 32px */
-  --space-2xl: 2.5rem; /* 40px */
-  --space-3xl: 3rem; /* 48px */
-  --space-4xl: 3.5rem; /* 56px */
-  --space-5xl: 4rem; /* 64px */
-  --space-6xl: 4.5rem; /* 72px */
-  --space-7xl: 5rem; /* 80px */
-  --space-8xl: 5.5rem; /* 88px */
-  --space-9xl: 6rem; /* 96px */
-  --space-10xl: 6.5rem; /* 104px */
-
-  /* #endregion */
+  color-scheme: light dark;
 
   /* BRAND SCALE */
   --brand-50: #f2f0ff;
@@ -174,92 +28,160 @@
   --brand-900: #3309b3;
   --brand-950: #1e058a;
 
-}
-
-.dark {
-  --background: var(--color-gray-900);
-  --surface: var(--color-gray-800);
+  /* SURFACES & CONTRAST */
+  --background: light-dark(var(--color-gray-100), var(--color-gray-900));
+  --surface: light-dark(#ffffff, var(--color-gray-800));
+  --contrast: #ffffff;
 
   /* BRAND */
-  --brand: var(--brand-400);
-  --brand-hover: var(--brand-500);
+  --brand: light-dark(var(--brand-600), var(--brand-400));
+  --brand-hover: light-dark(var(--brand-700), var(--brand-500));
 
   /* NEUTRALS / GRAYS */
-  --neutral: var(--color-gray-700);
-  --neutral-hover: var(--color-gray-800);
+  --neutral: light-dark(var(--color-gray-200), var(--color-gray-700));
+  --neutral-hover: light-dark(var(--color-gray-300), var(--color-gray-800));
 
   /* TEXT */
-  --text-primary: #ffffff;
-  --text-secondary: var(--color-gray-300);
-  --text-tertiary: var(--color-gray-500);
-  --text-brand: var(--brand-100);
+  --text-primary: light-dark(#000000, #ffffff);
+  --text-secondary: light-dark(var(--color-gray-700), var(--color-gray-300));
+  --text-tertiary: light-dark(var(--color-gray-500), var(--color-gray-500));
+  --text-brand: light-dark(var(--brand-900), var(--brand-100));
 
   /* #region --- STATUS COLORS --- */
 
   /* =========================
-    SUCCESS - GREEN
+      SUCCESS - GREEN
   ========================= */
 
   /* Solid */
-  --status-success-solid-bg: var(--color-green-400);
-  --status-success-solid-hover-bg: var(--color-green-300);
-  --status-success-solid-text: var(--color-green-950);
+  --status-success-solid-bg: light-dark(var(--color-green-700), var(--color-green-400));
+  --status-success-solid-hover-bg: light-dark(var(--color-green-800), var(--color-green-300));
+  --status-success-solid-text: light-dark(#ffffff, var(--color-green-950));
 
   /* Subtle */
-  --status-success-subtle-bg: var(--color-green-950);
-  --status-success-subtle-hover-bg: var(--color-green-900);
-  --status-success-subtle-text: var(--color-green-200);
-  --status-success-subtle-border: var(--color-green-800);
-
+  --status-success-subtle-bg: light-dark(var(--color-green-50), var(--color-green-950));
+  --status-success-subtle-hover-bg: light-dark(var(--color-green-100), var(--color-green-900));
+  --status-success-subtle-text: light-dark(var(--color-green-900), var(--color-green-200));
+  --status-success-subtle-border: light-dark(var(--color-green-200), var(--color-green-800));
 
   /* =========================
-    ERROR - RED
+      ERROR - RED
   ========================= */
 
   /* Solid */
-  --status-error-solid-bg: var(--color-red-400);
-  --status-error-solid-hover-bg: var(--color-red-300);
-  --status-error-solid-text: var(--color-red-950);
+  --status-error-solid-bg: light-dark(var(--color-red-700), var(--color-red-400));
+  --status-error-solid-hover-bg: light-dark(var(--color-red-800), var(--color-red-300));
+  --status-error-solid-text: light-dark(#ffffff, var(--color-red-950));
 
   /* Subtle */
-  --status-error-subtle-bg: var(--color-red-950);
-  --status-error-subtle-hover-bg: var(--color-red-900);
-  --status-error-subtle-text: var(--color-red-200);
-  --status-error-subtle-border: var(--color-red-800);
-
+  --status-error-subtle-bg: light-dark(var(--color-red-50), var(--color-red-950));
+  --status-error-subtle-hover-bg: light-dark(var(--color-red-100), var(--color-red-900));
+  --status-error-subtle-text: light-dark(var(--color-red-900), var(--color-red-200));
+  --status-error-subtle-border: light-dark(var(--color-red-200), var(--color-red-800));
 
   /* =========================
-    WARNING - AMBER
+      WARNING - AMBER
   ========================= */
 
   /* Solid */
-  --status-warning-solid-bg: var(--color-amber-400);
-  --status-warning-solid-hover-bg: var(--color-amber-300);
-  --status-warning-solid-text: var(--color-amber-950);
+  --status-warning-solid-bg: light-dark(var(--color-amber-400), var(--color-amber-400));
+  --status-warning-solid-hover-bg: light-dark(var(--color-amber-500), var(--color-amber-300));
+  --status-warning-solid-text: light-dark(var(--color-amber-950), var(--color-amber-950));
 
   /* Subtle */
-  --status-warning-subtle-bg: var(--color-amber-950);
-  --status-warning-subtle-hover-bg: var(--color-amber-900);
-  --status-warning-subtle-text: var(--color-amber-200);
-  --status-warning-subtle-border: var(--color-amber-800);
-
+  --status-warning-subtle-bg: light-dark(var(--color-amber-50), var(--color-amber-950));
+  --status-warning-subtle-hover-bg: light-dark(var(--color-amber-100), var(--color-amber-900));
+  --status-warning-subtle-text: light-dark(var(--color-amber-900), var(--color-amber-200));
+  --status-warning-subtle-border: light-dark(var(--color-amber-200), var(--color-amber-800));
 
   /* =========================
-    INFO - BRAND
+      INFO - BRAND
   ========================= */
 
   /* Solid */
-  --status-info-solid-bg: var(--brand-300);
-  --status-info-solid-hover-bg: var(--brand-200);
-  --status-info-solid-text: var(--brand-950);
+  --status-info-solid-bg: light-dark(var(--brand-600), var(--brand-300));
+  --status-info-solid-hover-bg: light-dark(var(--brand-700), var(--brand-200));
+  --status-info-solid-text: light-dark(#ffffff, var(--brand-950));
 
   /* Subtle */
-  --status-info-subtle-bg: var(--brand-950);
-  --status-info-subtle-hover-bg: var(--brand-900);
-  --status-info-subtle-text: var(--brand-200);
-  --status-info-subtle-border: var(--brand-800);
+  --status-info-subtle-bg: light-dark(var(--brand-50), var(--brand-950));
+  --status-info-subtle-hover-bg: light-dark(var(--brand-100), var(--brand-900));
+  --status-info-subtle-text: light-dark(var(--brand-900), var(--brand-200));
+  --status-info-subtle-border: light-dark(var(--brand-200), var(--brand-800));
 
   /* #endregion */
+
+  /* #region --- TYPOGRAPHY --- */
+
+  --typo-display-size: 3rem;
+  --typo-display-line: 1.1;
+  --typo-display-weight: 700;
+
+  --typo-h1-size: 2.25rem;
+  --typo-h1-line: 1.2;
+  --typo-h1-weight: 700;
+
+  --typo-h2-size: 1.875rem;
+  --typo-h2-line: 1.25;
+  --typo-h2-weight: 600;
+
+  --typo-h3-size: 1.5rem;
+  --typo-h3-line: 1.3;
+  --typo-h3-weight: 600;
+
+  --typo-h4-size: 1.25rem;
+  --typo-h4-line: 1.3;
+  --typo-h4-weight: 500;
+
+  --typo-body-lg-size: 1.125rem;
+  --typo-body-lg-line: 1.6;
+  --typo-body-lg-weight: 400;
+
+  --typo-body-size: 1rem;
+  --typo-body-line: 1.5;
+  --typo-body-weight: 400;
+
+  --typo-body-sm-size: 0.875rem;
+  --typo-body-sm-line: 1.4;
+  --typo-body-sm-weight: 500;
+
+  --typo-caption-size: 0.75rem;
+  --typo-caption-line: 1.3;
+  --typo-caption-weight: 400;
+
+  /* #endregion */
+
+  /* #region --- SPACING --- */
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 2.5rem;
+  --space-3xl: 3rem;
+  --space-4xl: 3.5rem;
+  --space-5xl: 4rem;
+  --space-6xl: 4.5rem;
+  --space-7xl: 5rem;
+  --space-8xl: 5.5rem;
+  --space-9xl: 6rem;
+  --space-10xl: 6.5rem;
+
+  /* #endregion */
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="system"] {
+  color-scheme: light dark;
 }
 
 @theme inline {
