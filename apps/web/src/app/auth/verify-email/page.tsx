@@ -1,10 +1,8 @@
 import { Verify_Email_Action } from "@/api/auth";
 import Button from "@/components/common/Button";
-import ThemeSwitcher from "@/components/web/ThemeSwitcher";
 import env from "@/config/env";
 import { LetterIcon } from "@solar-icons/react/linear";
 import { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
     title: "Verify your email address",
@@ -26,7 +24,9 @@ export const metadata: Metadata = {
         type: "website",
     },
 };
+
 type Props = { searchParams: Promise<{ token?: string }> };
+
 const VerifyEmailPage = async ({ searchParams }: Props) => {
     const { token } = await searchParams;
     let isVerified = false;
@@ -37,83 +37,61 @@ const VerifyEmailPage = async ({ searchParams }: Props) => {
         if (data.success) isVerified = true;
     }
 
-    return (
-        <div className="flex overflow-auto justify-center items-center w-full min-h-dvh h-auto py-5xl">
-            <div className="fixed py-sm w-full left-0 top-0 flex justify-center items-center z-0">
-                <ThemeSwitcher></ThemeSwitcher>
+    return isVerified ? (
+        <>
+            <div className="flex flex-col items-center text-center gap-xs">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-success/10 text-status-success">
+                    <LetterIcon size={30} />
+                </div>
+
+                <h2 className="text-h2 text-status-success">Email verified!</h2>
+
+                <p className="text-secondary-text text-center text-body">
+                    Your email address has been successfully verified. Your
+                    account is now ready to use.
+                </p>
             </div>
-            <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-112  p-lg md:p-xl rounded-5xl flex flex-col justify-center items-center gap-lg z-5 border-main">
-                {isVerified ? (
-                    <>
-                        <div className="flex flex-col items-center text-center gap-xs">
-                            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-success/10 text-status-success">
-                                <LetterIcon size={30} />
-                            </div>
 
-                            <h2 className="text-h2 text-status-success">
-                                Email verified!
-                            </h2>
+            <div className="w-full rounded-3xl bg-background p-md text-left">
+                <p className="text-body-lg">Verification complete</p>
 
-                            <p className="text-secondary-text text-center text-body">
-                                Your email address has been successfully
-                                verified. Your account is now ready to use.
-                            </p>
-                        </div>
-
-                        <div className="w-full rounded-3xl bg-background p-md text-left">
-                            <p className="text-body-lg">
-                                Verification complete
-                            </p>
-
-                            <p className="text-caption text-tertiary-text">
-                                You can now sign in to your NexNotes account.
-                            </p>
-                        </div>
-
-                        <Button
-                            isWidthFull={true}
-                            href="/auth/login"
-                            redirectIt={true}
-                        >
-                            Go to Sign In
-                        </Button>
-                    </>
-                ) : (
-                    <>
-                        <div className="flex flex-col items-center text-center gap-xs">
-                            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-error/10 text-status-error-subtle-text">
-                                <LetterIcon size={30} />
-                            </div>
-
-                            <h2 className="text-h2 text-status-error-subtle-text">
-                                Verification failed
-                            </h2>
-                            <p className="text-secondary-text text-center text-body-sm">
-                                We couldn't verify your email address. Your
-                                verification link may have expired or is
-                                invalid.
-                            </p>
-                        </div>
-
-                        <div className="w-full rounded-3xl bg-background p-md text-left">
-                            <p className="text-body-lg">What should you do?</p>
-                            <p className="text-caption text-tertiary-text">
-                                Please log in to your account and request a new
-                                verification email.
-                            </p>
-                        </div>
-
-                        <Button
-                            isWidthFull={true}
-                            href="/auth/login"
-                            redirectIt={true}
-                        >
-                            Go to Sign In
-                        </Button>
-                    </>
-                )}
+                <p className="text-caption text-tertiary-text">
+                    You can now sign in to your NexNotes account.
+                </p>
             </div>
-        </div>
+
+            <Button isWidthFull={true} href="/auth/login" redirectIt={true}>
+                Go to Sign In
+            </Button>
+        </>
+    ) : (
+        <>
+            <div className="flex flex-col items-center text-center gap-xs">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-status-error/10 text-status-error-subtle-text">
+                    <LetterIcon size={30} />
+                </div>
+
+                <h2 className="text-h2 text-status-error-subtle-text">
+                    Verification failed
+                </h2>
+                <p className="text-secondary-text text-center text-body-sm">
+                    We couldn't verify your email address. Your verification
+                    link may have expired or is invalid.
+                </p>
+            </div>
+
+            <div className="w-full rounded-3xl bg-background p-md text-left">
+                <p className="text-body-lg">What should you do?</p>
+                <p className="text-caption text-tertiary-text">
+                    Please log in to your account and request a new verification
+                    email.
+                </p>
+            </div>
+
+            <Button isWidthFull={true} href="/auth/login" redirectIt={true}>
+                Go to Sign In
+            </Button>
+        </>
     );
 };
 

@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import toast from "react-hot-toast";
 import Button from "@/components/common/Button";
 import { passwordSchema } from "@packages/validation";
-import { Forgot_Password_Action, Reset_Password_POST_Action } from "@/api/auth";
+import { Reset_Password_POST_Action } from "@/api/auth";
 import {
-    LetterIcon,
     LockIcon,
     ShieldCheckIcon,
 } from "@solar-icons/react/linear";
@@ -49,7 +47,7 @@ const ResetPasswordForm = ({
 
     // 4. Form
     return (
-        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 ms:min-w-112 p-lg md:p-xl rounded-5xl flex flex-col justify-center items-center gap-lg z-5 border-main">
+        <>
             {!success && !error && (
                 <>
                     <div className="flex flex-col justify-center items-center gap-xs">
@@ -148,7 +146,7 @@ const ResetPasswordForm = ({
                     </Button>
                 </>
             )}
-        </div>
+        </>
     );
 };
 

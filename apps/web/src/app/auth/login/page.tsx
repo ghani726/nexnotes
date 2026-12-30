@@ -1,8 +1,6 @@
 import LoginForm from "@/app/auth/login/form";
-import ThemeSwitcher from "@/components/web/ThemeSwitcher";
 import env from "@/config/env";
 import { Metadata } from "next";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
     title: "Sign In to your NexNotes account and explore your workspace.",
@@ -24,17 +22,6 @@ export const metadata: Metadata = {
     },
 };
 
-const LoginPage = () => {
-    return (
-        <div className="flex overflow-auto justify-center items-center w-full min-h-dvh h-auto py-5xl">
-            <div className="fixed py-sm w-full left-0 top-0 flex justify-center items-center z-0">
-                <ThemeSwitcher></ThemeSwitcher>
-            </div>
-            <Suspense fallback={<div></div>}>
-                <LoginForm></LoginForm>
-            </Suspense>
-        </div>
-    );
-};
+const LoginPage = () => <LoginForm></LoginForm>;
 
 export default LoginPage;

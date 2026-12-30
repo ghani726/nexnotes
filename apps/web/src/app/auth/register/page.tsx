@@ -1,5 +1,4 @@
 import RegisterForm from "@/app/auth/register/form";
-import ThemeSwitcher from "@/components/web/ThemeSwitcher";
 import env from "@/config/env";
 import { Metadata } from "next";
 
@@ -23,15 +22,6 @@ export const metadata: Metadata = {
     },
 };
 
-const RegisterPage = () => {
-    return (
-        <div className="flex overflow-auto justify-center items-center w-full min-h-dvh h-auto py-5xl">
-            <div className="fixed py-sm w-full left-0 top-0 flex justify-center items-center z-0">
-                <ThemeSwitcher></ThemeSwitcher>
-            </div>
-            <RegisterForm></RegisterForm>
-        </div>
-    );
-};
+const RegisterPage = () => <RegisterForm></RegisterForm>;
 
 export default RegisterPage;

@@ -81,91 +81,78 @@ const LoginForm = () => {
           : userNameSchema.safeParse(first).error?.issues[0].message;
 
     // 6. Form
-    return (
-        <div className="bg-surface shadow-medium animate-main h-auto min-w-80 max-w-9/10 w-9/10 ms:w-auto ms:max-w-130 lg:max-w-140 ms:min-w-112 p-lg md:p-xl rounded-5xl flex flex-col justify-center items-center gap-lg z-5 border-main">
-            {!showEmailVerificationBanner && (
-                <>
-                    <div className="flex flex-col justify-center items-center gap-xs">
-                        <h1 className="text-h2 text-brand">
-                            Nex
-                            <span className="text-primary-text">Notes</span>
-                        </h1>
-                        <p className="text-body-sm text-tertiary-text">
-                            Sign in to your account
-                        </p>
-                    </div>
-                    <div className="inputFields w-full flex flex-col gap-md">
-                        <Input
-                            value={first}
-                            setValue={setFirst}
-                            label="Email or Username"
-                            Icon={MentionCircleIcon}
-                            showError={validate}
-                            error={validateFirst}
-                        ></Input>
-                        <Input
-                            value={password}
-                            setValue={setPassword}
-                            type="password"
-                            label="Password"
-                            Icon={LockIcon}
-                            showError={validate}
-                            error={""}
-                        ></Input>
-                        <div className="w-full flex justify-between items-center text-body-sm text-secondary-text px-xs">
-                            <label
-                                htmlFor="remember-checkbox"
-                                className="flex gap-xs"
-                            >
-                                <input
-                                    onChange={(e) =>
-                                        setRemember(e.target.checked)
-                                    }
-                                    id="remember-checkbox"
-                                    type="checkbox"
-                                    className="accent-brand"
-                                />
-                                Remember me
-                            </label>
-                            <Link
-                                href="/auth/forgot-password"
-                                className="text-brand text-link"
-                            >
-                                Forgot password?
-                            </Link>
-                        </div>
-                    </div>
-                    <div className="w-full flex flex-col justify-center items-center gap-xs">
-                        <Button
-                            isWidthFull={true}
-                            isSubmitting={isSubmitting}
-                            onClick={handleSubmit}
-                        >
-                            Sign In
-                        </Button>
-                        <div className="w-full flex gap-md text-tertiary-text text-body-sm justify-center items-center">
-                            <div className="h-px w-full bg-neutral"></div>
-                            <span>OR</span>
-                            <div className="h-px w-full bg-neutral"></div>
-                        </div>
-                        <GoogleButton></GoogleButton>
-                    </div>
-                    <div className="flex justify-center items-center text-body-sm text-secondary-text">
-                        <p>{"Don't have an account?"}</p>
-                        <pre> </pre>
-                        <Link
-                            href="/auth/register"
-                            className="text-brand text-link"
-                        >
-                            Create One
-                        </Link>
-                    </div>
-                </>
-            )}
-            {showEmailVerificationBanner && (
-                <EmailVerificationDialog></EmailVerificationDialog>
-            )}
-        </div>
+    return !showEmailVerificationBanner ? (
+        <>
+            <div className="flex flex-col justify-center items-center gap-xs">
+                <h1 className="text-h2 text-brand">
+                    Nex
+                    <span className="text-primary-text">Notes</span>
+                </h1>
+                <p className="text-body-sm text-tertiary-text">
+                    Sign in to your account
+                </p>
+            </div>
+            <div className="inputFields w-full flex flex-col gap-md">
+                <Input
+                    value={first}
+                    setValue={setFirst}
+                    label="Email or Username"
+                    Icon={MentionCircleIcon}
+                    showError={validate}
+                    error={validateFirst}
+                ></Input>
+                <Input
+                    value={password}
+                    setValue={setPassword}
+                    type="password"
+                    label="Password"
+                    Icon={LockIcon}
+                    showError={validate}
+                    error={""}
+                ></Input>
+                <div className="w-full flex justify-between items-center text-body-sm text-secondary-text px-xs">
+                    <label htmlFor="remember-checkbox" className="flex gap-xs">
+                        <input
+                            onChange={(e) => setRemember(e.target.checked)}
+                            id="remember-checkbox"
+                            type="checkbox"
+                            className="accent-brand"
+                        />
+                        Remember me
+                    </label>
+                    <Link
+                        href="/auth/forgot-password"
+                        className="text-brand text-link"
+                    >
+                        Forgot password?
+                    </Link>
+                </div>
+            </div>
+            <div className="w-full flex flex-col justify-center items-center gap-xs">
+                <Button
+                    isWidthFull={true}
+                    isSubmitting={isSubmitting}
+                    onClick={handleSubmit}
+                >
+                    Sign In
+                </Button>
+                <div className="w-full flex gap-md text-tertiary-text text-body-sm justify-center items-center">
+                    <div className="h-px w-full bg-neutral"></div>
+                    <span>OR</span>
+                    <div className="h-px w-full bg-neutral"></div>
+                </div>
+                <GoogleButton></GoogleButton>
+            </div>
+            <div className="flex justify-center items-center text-body-sm text-secondary-text">
+                <p>{"Don't have an account?"}</p>
+                <pre> </pre>
+                <Link href="/auth/register" className="text-brand text-link">
+                    Create One
+                </Link>
+            </div>
+        </>
+    ) : (
+        <EmailVerificationDialog></EmailVerificationDialog>
     );
 };
 
