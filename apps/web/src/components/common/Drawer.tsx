@@ -296,7 +296,7 @@ const Drawer = ({
 
                 {/* Header */}
                 <div
-                    className={`${header?.hide ? "hidden" : header?.hideOnMobile ? "hidden md:flex" : header?.hideOnDesktop ? "flex md:hidden" : "flex"} absolute top-lg left-0 px-md md:px-lg justify-between gap-xs items-center w-full`}
+                    className={`${header?.hide ? "hidden" : header?.hideOnMobile ? "hidden md:flex" : header?.hideOnDesktop ? "flex md:hidden" : "flex"} absolute top-md left-0 px-md justify-between gap-xs items-center w-full`}
                 >
                     <h2
                         className={`border-main bg-surface px-lg py-xs rounded-full text-h3 text-brand shadow-small line-clamp-1 wrap-anywhere ${header?.hideTitle && "hidden"}`}
@@ -318,7 +318,7 @@ const Drawer = ({
 
                 {/* Content */}
                 <div
-                    className={`${header?.hide ? "pt-auto" : header?.hideOnMobile ? "pt-auto md:pt-8xl" : header?.hideOnDesktop ? "pt-14 md:pt-auto" : "pt-14 md:pt-8xl"} min-h-0 flex-1 overflow-y-auto overscroll-contain p-md md:p-lg`}
+                    className={`${header?.hide ? "pt-auto" : header?.hideOnMobile ? "pt-auto md:pt-8xl" : header?.hideOnDesktop ? "pt-14 md:pt-auto" : "pt-14 md:pt-8xl"} min-h-0 flex-1 overflow-y-auto overscroll-contain p-md`}
                 >
                     {children}
                 </div>
