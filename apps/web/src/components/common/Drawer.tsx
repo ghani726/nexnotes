@@ -249,7 +249,7 @@ const Drawer = ({
                 onTransitionEnd={handleTransitionEnd}
                 className={`
                     relative z-10 flex w-full max-h-[90dvh] flex-col
-                    overflow-hidden rounded-t-4xl bg-background shadow-medium
+                    overflow-hidden rounded-t-4xl bg-surface shadow-medium
                     pb-[env(safe-area-inset-bottom)]
 
                     md:max-h-[85vh] md:max-w-128 md:rounded-4xl
@@ -287,7 +287,7 @@ const Drawer = ({
                         className="flex h-4 w-16 touch-none cursor-grab items-center justify-center rounded-full active:cursor-grabbing"
                     >
                         <span
-                            className={`h-1 w-10 rounded-full bg-neutral-hover transition-all duration-200 ${
+                            className={`h-1 w-10 rounded-full bg-neutral transition-all duration-200 ${
                                 isDragging ? "w-14" : ""
                             }`}
                         />
