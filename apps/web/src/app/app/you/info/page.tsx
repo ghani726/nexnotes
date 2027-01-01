@@ -1,9 +1,11 @@
 "use client";
 
+import AvatarModal from "@/app/app/you/info/Avatar";
 import ItemGroup from "@/components/app/item/ItemGroup";
 import ItemRow from "@/components/app/item/ItemRow";
 import Button from "@/components/common/Button";
 import Drawer from "@/components/common/Drawer";
+import Input from "@/components/common/Input";
 import useDataStore from "@/stores/useDataStore";
 import {
     CameraIcon,
@@ -89,39 +91,7 @@ const page = () => {
                 title={title}
                 header={{ hideOnMobile: true }}
             >
-                {selected === 0 && (
-                    <div className="w-full flex flex-col justify-center items-center gap-md">
-                        <div className="relative w-32 aspect-square rounded-full bg-brand text-h2 text-contrast flex justify-center items-center shrink-0 overflow-hidden">
-                            {user?.avatarSource !== "AUTO" &&
-                            typeof user?.avatarUrl === "string" &&
-                            user?.avatarUrl &&
-                            !imageError ? (
-                                <Image
-                                    src={user?.avatarUrl ?? null}
-                                    alt={`${user?.fullName}'s avatar`}
-                                    sizes="128px"
-                                    fill
-                                    className="object-cover w-full h-full"
-                                    onError={() => setImageError(true)}
-                                    unoptimized
-                                />
-                            ) : (
-                                user?.fullName?.[0]
-                            )}
-                        </div>
-                        <div className="flex justify-center items-center w-full gap-md">
-                            <Button
-                                intent="SECONDARY"
-                                className="w-full shrink md:w-auto"
-                            >
-                                Remove
-                            </Button>
-                            <Button className="w-full shrink md:w-auto">
-                                Change
-                            </Button>
-                        </div>
-                    </div>
-                )}
+                {selected === 0 && <AvatarModal />}
             </Drawer>
         </>
     );
